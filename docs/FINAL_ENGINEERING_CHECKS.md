@@ -1,5 +1,7 @@
 # Final engineering checks
 
+November 28 update: implementation `33d373d` is published and its [clean Git checkout](FINAL_PUBLISHED_CHECK.md) passed. The fingerprints and diagnostic findings below preserve the preceding engineering checkpoint.
+
 Updated November 27, 2026. These changes follow the [frozen reviewer findings](FINAL_REVIEW_FINDINGS.md). The original candidate lists, source captures, six agent runs, and reviewer submissions remain unchanged. No further reviewer input is requested, and the revised product has not received a new reviewer assessment.
 
 ## Implemented changes
@@ -62,5 +64,5 @@ The final runtime-source SHA-256 is `346265caeb4d8ae4f9cce3cc15a7e91c247bee1b1cb
 
 - Automated Playwright tests could not start a page because macOS denied Chromium's process bootstrap. No automated browser-workflow pass is claimed. Direct browser observations above are separate.
 - The project license is still an owner decision. [Release readiness](RELEASE_READINESS.md) also records source-access/distribution qualifications.
-- A clean checkout of the eventual published revision, final video recording, and submission remain separate from local completion.
+- Published-implementation checkout verification is complete; final video recording and roster submission remain separate.
 - Broader retrieval/citator coverage, automatic memory, webhooks, and extra providers remain deferred.

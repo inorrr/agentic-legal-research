@@ -1,5 +1,7 @@
 # Current-source installation check — November 27, 2026
 
+Historical checkpoint: the later [published implementation checkout](FINAL_PUBLISHED_CHECK.md) passed on November 28. Fingerprints and “current source” references below describe the November 27 checkpoint, not later publication/documentation edits.
+
 **Passed for the final runtime fingerprint below.** This check uses an explicit source copy of the current working tree, a new Python virtual environment, a new npm dependency directory/cache, fresh downloads of the six official demo PDFs, and disposable local workspaces. No existing dependencies, credentials, research databases, source caches, or downloaded PDFs were copied.
 
 This is **not a clean Git checkout of a published final revision**. The working tree contains unpublished changes and local Git metadata does not identify them. The source manifest records the exact tested contents. A final published-checkout check remains a separate release task. The [earlier clean checkout](FRESH_INSTALL_CHECK.md) applies only to its recorded published commit.

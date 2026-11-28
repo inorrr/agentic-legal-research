@@ -6,7 +6,7 @@ Confirmed by Yinuo on November 28, 2026. The [official final-project requirement
 
 | Deliverable | Requirement | Current status |
 |---|---|---|
-| Repository | Push completed implementation and everything required to build and run it. | Public source update being prepared; the exact published revision and checkout check will be recorded after execution. |
+| Repository | Push completed implementation and everything required to build and run it. | Implementation published as `33d373d`; [clean-checkout verification](FINAL_PUBLISHED_CHECK.md) passed. Later status/report changes are documentation-only. |
 | README | Explain what Casework does, setup/run steps, important design choices, and external libraries/data/models/resources. | Revised README covers each item, with source/test provenance and known limits. |
 | Video | Approximately 3:30 covering the problem, technology, important code, a working demo, and main risks/limitations. | [Timed script](FINAL_VIDEO_SCRIPT.md) and [screen sequence](FINAL_DEMO_OUTLINE.md) prepared. Final recording/URL not yet supplied. |
 | Roster repository | Project Final (Repo), **J15**. | Read November 28: correct public application repository URL already present. |
@@ -21,9 +21,9 @@ Private course-email and roster URLs are retained only in the local handoff reco
 - [x] Include clear README setup, architecture choices, provider/data flows, external-resource attribution, and limitations.
 - [x] Preserve the original reviewer/evaluation baseline locally and publish attributed summaries without private raw responses, databases, cached queries, full opinion/PDF captures, or API keys.
 - [x] Reconcile the current implementation with the actual GitHub main branch before publication; local Git metadata is stale.
-- [ ] Publish the reviewed source update as a normal descendant of the current public branch; record its SHA.
-- [ ] Follow the README from a clean checkout of that published implementation and record exact outcomes.
-- [ ] Verify the published tree contains all required files and excludes configured credentials and local-only artifacts.
+- [x] Publish the reviewed source update as a normal descendant of the current public branch: `33d373db86b1c0065812a1741e867b16a1b6a02d`.
+- [x] Follow the README from a clean checkout of that published implementation: 289 backend/nine frontend checks, build, fresh import, HTTP scenarios, failure/recovery, and launcher passed.
+- [x] Verify the published tree against the audited 117-file manifest; configured credentials and local-only artifacts are absent. Preserve the executable launcher mode.
 
 A project license remains unselected. This does not change the supplied course deliverables, but the repository must not be represented as MIT-licensed or as a completed open-source release until the owner chooses one. Each user supplies their own source/model access; publishing this source code does not establish provider entitlements for every future use.
 

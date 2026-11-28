@@ -121,7 +121,7 @@ npm run test:e2e
 
 They build the app and use a disposable server on port 5185, with providers disabled and the local corpus imported. Override the port with `CASEWORK_E2E_PORT`. Automated Chromium bootstrap was blocked in the development environment; direct browser observations are recorded separately and are not an automated browser pass.
 
-**Recorded evidence:** 289 backend tests, nine frontend checks, production builds, fresh dependency/source installation, local HTTP scenarios, and direct browser search/feedback/save/export/persistence and simulated outage/recovery checks passed. See [engineering checks](docs/FINAL_ENGINEERING_CHECKS.md) and [installation scope](docs/FINAL_INSTALL_CHECK.md) for tested revisions and limitations.
+**Recorded evidence:** Published implementation `33d373d` passed a clean Git-checkout installation, 289 backend tests, nine frontend checks, production build, six fresh PDF imports, local HTTP scenarios, simulated outage/recovery, and launcher checks. Separate direct browser checks covered search, feedback, saving, export, and persistence. See [engineering checks](docs/FINAL_ENGINEERING_CHECKS.md) and [published clean-checkout verification](docs/FINAL_PUBLISHED_CHECK.md) for tested revisions and limitations.
 
 The frozen five-versus-twenty comparison has six real agent attempts, including one token-limit failure. Two reviewers supplied preparation/selection feedback; only one completed the final assessment. Both human conditions yielded 8/9 relevant selections; the evidence does not establish a general list-size winner. [Final findings](docs/FINAL_REVIEW_FINDINGS.md) distinguish reviewer judgments, exact quotation checks, and source qualifications.
 

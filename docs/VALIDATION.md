@@ -1,5 +1,11 @@
 # Validation Record
 
+## Published implementation checkout — 2026-11-28
+
+Implementation `33d373db86b1c0065812a1741e867b16a1b6a02d` was published as a normal descendant of the existing main branch. Its exact clean Git checkout passed fresh locked dependency installation, editable install, 289 backend tests, nine frontend checks, production build, pip consistency, six fresh PDF imports (175 pages / 378,221 characters), three real local HTTP scenarios with restart, synthetic source outage/recovery with retained work/export, and the normal launcher/API/assets. Git stayed clean and temporary servers stopped. There were zero model and zero real CourtListener calls; import/dependency downloads used the network. Existing TestClient/HTTPX and default-pip-cache warnings were nonblocking.
+
+The audited implementation has 117 tracked files and preserves launcher mode100755; private raw reviews, reviewer-derived working reference/intake files, credential files, and runtime state are excluded. These are reproducibility checks, not new browser or legal-quality judgments. The known mixed-PDF attribution error remains. See [FINAL_PUBLISHED_CHECK.md](FINAL_PUBLISHED_CHECK.md) for procedure, evidence, and limits. Later verification/status commits change documentation only. Final video recording/URL and K15 placement remain pending; the roster was read but not changed.
+
 ## Post-review engineering revision — 2026-11-27
 
 Implemented structured analysis with same-case evidence links and attribution, factual/disposition context selection, conservative duplicate-decision aliases, repeated-read reuse, bounded completion/correction, and clearer UI controls. Valid cases survive another item's structural failure. One tools-disabled correction may use existing evidence within remaining limits. Original reviewer/evaluation artifacts remain unchanged; these fixes have no new reviewer assessment.

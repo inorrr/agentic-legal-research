@@ -52,7 +52,7 @@ Automated Playwright could not create a page because macOS denied Chromium boots
 - [ ] Resolve source-provider access/distribution requirements appropriate to the intended release; a personal working token does not establish product distribution terms.
 - [x] Record the supplied final requirements: about 3½ minutes; problem, technology, code, working demo, risks; final video in K15, repo in J15, midpoint H15 unchanged. See [final submission](docs/FINAL_SUBMISSION.md). No deadline or final URL has been supplied.
 - [ ] Record the final video: open the actual revealing passage, show implemented fixes, summarize every assessed question, and identify the demonstrated revision.
-- [ ] Complete the now-authorized publication to the intended public remote and test a clean checkout of the exact published implementation. Preserve remote history and exclude private reviewer/runtime artifacts.
+- [x] Publish implementation `33d373d` to the intended public remote and verify its exact clean Git checkout. All 289 backend/nine frontend checks, build, import, HTTP scenarios, failure/recovery, and launcher passed. See [published check](docs/FINAL_PUBLISHED_CHECK.md).
 - [ ] Record/upload the final video, add its real URL to the README and K15, and verify H15/J15 remain correct. No placeholder final link.
 
 See [RELEASE_READINESS.md](docs/RELEASE_READINESS.md). Existing Demo 1 remains an incomplete prototype recording. Local implementation/testing does not imply publication or course submission.
