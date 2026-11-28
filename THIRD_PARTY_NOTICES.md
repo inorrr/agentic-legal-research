@@ -1,6 +1,6 @@
 # Third-party notices and source inventory
 
-Recorded November 27, 2026. This file identifies reused services, data, and dependencies. It is an inventory, not a new license grant or a substitute for upstream copyright/license notices. Casework's own project-license selection remains pending. Retain each dependency's complete LICENSE/NOTICE files when distributing its code or a bundle containing it.
+Dependency inventory recorded November 27, 2026; project-license status updated November 28. This file identifies reused services, data, and dependencies. It is an inventory, not a new license grant or a substitute for upstream copyright/license notices. Casework's original code and documentation use the [MIT License](LICENSE); third-party materials retain their own terms. Retain each dependency's complete LICENSE/NOTICE files when distributing its code or a bundle containing it.
 
 ## Project and external assistance
 
@@ -140,7 +140,7 @@ All 57 package entries have a license field. Direct application libraries are Re
 | ReportLab open-source toolkit | PDF generation | [Official licensing FAQ](https://docs.reportlab.com/developerfaqs/) identifies BSD licensing; retain the installed distribution's exact notice. |
 | Pillow | Image handling | [Upstream MIT-CMU license](https://github.com/python-pillow/Pillow/blob/main/LICENSE). |
 | PyMuPDF / MuPDF | Optional rendering/inspection of generated slides | [Official licensing](https://pymupdf.io/licensing): AGPLv3 or commercial. No commercial license is asserted. Review the actual redistribution/use arrangement before packaging this tool with the app. |
-| Arial, Georgia, Courier New | Slide builder reads macOS Supplemental fonts | System-provided fonts, not repo-owned font files. Their use/embedding rights are separate from a future application license; do not redistribute the font binaries with source code. |
+| Arial, Georgia, Courier New | Slide builder reads macOS Supplemental fonts | System-provided fonts, not repo-owned font files. Their use/embedding rights are separate from the application license; do not redistribute the font binaries with source code. |
 
 These upstream presentation references were consulted November 27, 2026. Exact versions from the former temporary presentation environment are not established by the current app dependency inventory. No presentation libraries, font binaries, or third-party license texts were silently relicensed by this document.
 
@@ -149,6 +149,6 @@ These upstream presentation references were consulted November 27, 2026. Exact v
 - Backend lock SHA-256: `d66a973c7af38ca05d881a853e516fa0371e4731b01bb3da35f446b3a54d518f`.
 - Frontend lock SHA-256: `a44478297e81cd7fdd7c55dbab3680823f75f838f1a341ab37f8c8deaf474af1`.
 - Checked: 31 Python lock entries against installed versions/licenses; 57 npm lock entries and their declared license fields; current source/asset references.
-- Not established: a project license grant, blanket source redistribution rights, a dependency vulnerability audit, exhaustive notice compliance of a future packaged release, or compatibility on untested systems.
+- Not established by this inventory: blanket source redistribution rights, a dependency vulnerability audit, exhaustive notice compliance of a future packaged release, or compatibility on untested systems. The separate root LICENSE grants rights to Casework's original code and documentation.
 
 When dependencies or distribution format change, refresh this inventory and retain all applicable copyright, license, attribution, and NOTICE material in the actual delivered artifact.

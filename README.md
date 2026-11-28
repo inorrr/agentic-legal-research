@@ -143,4 +143,8 @@ The frozen five-versus-twenty comparison has six real agent attempts, including 
 
 [Development guide](docs/DEVELOPMENT.md) · [Architecture](docs/ARCHITECTURE.md) · [Checklist](PROJECT_TODO.md) · [Final delivery requirements](docs/FINAL_SUBMISSION.md) · [Final video script](docs/FINAL_VIDEO_SCRIPT.md) · [Validation history](docs/VALIDATION.md) · [Existing-tools comparison](docs/EXISTING_TOOLS_COMPARISON.md)
 
-Individual course project by Yinuo Zhao. The public source repository is [inorrr/agentic-legal-research](https://github.com/inorrr/agentic-legal-research). Open-source distribution is intended, but a project license has not yet been selected; MIT is only a proposal. Source/data and dependency licenses remain separate.
+## License
+
+Casework's original code and documentation are available under the [MIT License](LICENSE), copyright © 2026 Yinuo Zhao. Third-party code, data, excerpts, and other materials retain their own terms; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The software license does not include source/model service access or API usage costs.
+
+Individual course project by Yinuo Zhao. The public source repository is [inorrr/agentic-legal-research](https://github.com/inorrr/agentic-legal-research).

@@ -17,7 +17,7 @@
 - Broader coverage and live pagination checks. CourtListener authentication and actual limits are verified; public-distribution/product-access arrangements remain unresolved. See docs/DATA_SOURCE.md.
 - Reviewer walkthrough and findings; the user confirms a reviewer is available. Record relevant expertise and completed assessment before claiming professional validation.
 - Broader model evidence quality, feedback-driven repeat rounds, and cost evaluation. Initial model choice, credential integration, and live checks are complete as recorded below.
-- License (MIT proposed), release/install packaging, and local Git synchronization with the published application remote.
+- Release/install packaging and local Git synchronization with the published application remote. The owner selected MIT on November 28; see the license decision below.
 - Official midpoint/final deadlines and submission rules. The approximately four-minute video target and seven required sections were supplied on 2026-11-18.
 
 ## Superseded
@@ -103,3 +103,7 @@ Because local Git metadata does not identify all current edits, the new installa
 ## Final delivery scope — 2026-11-28
 
 Apply the user's confirmed final requirements: push the completed implementation and all build/run dependencies, explain product/setup/design/external resources in README, and target about 3½ minutes covering problem, technology, code, a working demo, and risks. Preserve the midpoint recording separately. The owner authorizes the public repository update and final URL placement in roster K15 once a real final recording URL exists; retain J15 and leave H15 unchanged. No deadline is inferred. Original reviewer submissions and working reference/intake records remain local, with public attributed findings. License choice remains pending and no license is silently applied.
+
+## MIT license selected — 2026-11-28
+
+After reviewing the license's permissions and conditions, the owner explicitly chose MIT. Apply the standard root [LICENSE](../LICENSE) with copyright © 2026 Yinuo Zhao to original Casework code and documentation, and include it in source snapshots. Third-party code, data, quotations, and assets retain their own terms; external source/model access and charges remain separate. This supersedes earlier pending-license notes. Package publishing and desktop distribution remain outside the current source-install release.

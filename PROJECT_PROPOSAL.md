@@ -6,7 +6,7 @@
 
 Build a usable local case-research product for lawyers. A user enters a fact pattern and legal question, inspects cases and supporting passages, refines searches through optional feedback, and assembles an exportable collection. The goal is reliable end-to-end software, not a novel algorithm or a formal comparative research contribution.
 
-The intended distribution is source code and setup instructions on GitHub or another code host. Users run their own instance and supply their own model access. The software should have no subscription fee; external model and source costs remain the user's responsibility. A license must be selected before an open-source release. Open source and local execution are product choices, not claims of uniqueness.
+The distribution is source code and setup instructions on GitHub under the [MIT License](LICENSE), selected by the owner on November 28, 2026. Users run their own instance and supply their own model access. The software has no subscription fee; external model and source costs remain the user's responsibility. Third-party materials retain their own terms. Open source and local execution are product choices, not claims of uniqueness.
 
 ## First release scope
 

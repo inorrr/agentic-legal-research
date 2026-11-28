@@ -21,7 +21,7 @@ Final requirements were supplied November 28: publish the completed implementati
 ## Publication and remaining decisions
 
 - The intended [public repository](https://github.com/inorrr/agentic-legal-research) now contains implementation `33d373d`, published November 28 as a normal descendant of the existing branch. Its clean Git checkout passed the README checks; see FINAL_PUBLISHED_CHECK.md. A later documentation-only commit records these results. Local Git metadata is still older/read-only; inspect actual remote state before another publication. Do not use the course assignment URL by default.
-- Choose an open-source license (MIT proposed). No license has been applied yet.
+- License decision completed November 28: the owner chose MIT, now recorded in the root [LICENSE](../LICENSE). Source/data and dependency terms remain separate.
 - Two reviewers supplied question/reference reviews, selections, and owner-reported interface feedback. Reviewer collection is now closed; report Reviewer 2's complete final response, its source-access limits, and Reviewer 1's unavailable final assessment without asking for additional responses.
 - Record a new final video using FINAL_VIDEO_SCRIPT.md (about 3:30) and supply its uploaded URL. Preserve the midpoint in H15; the final belongs in K15. Publishing source alone does not complete that video submission.
 

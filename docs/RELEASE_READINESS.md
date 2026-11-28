@@ -26,7 +26,7 @@ The initial failed live diagnostic and the later structurally successful run are
 
 These do not stop local engineering work.
 
-- **Project license:** No project LICENSE is present at this checkpoint. MIT was proposed but not selected. Add the owner's chosen license before representing the source as released under it. Dependency licenses do not license Casework's original code.
+- **Project license — completed:** The owner selected MIT on November 28, 2026. The root [LICENSE](../LICENSE) covers Casework's original code and documentation, with copyright attributed to Yinuo Zhao. Third-party materials retain their own terms.
 - **CourtListener product access:** The [current terms](https://wiki.free.law/c/terms/courtlistener/courtlistenercom-terms-of-service-and-policies) direct product/team users to Free Law Project about commercial arrangements. Existing personal access does not demonstrate a blanket arrangement for a distributed product. Record any confirmed arrangement or clearly delimit personal-source setup; do not promise universal free production access. No outreach or account change is performed by this checklist.
 - **Publication and submission:** Implementation publication and exact published-checkout verification are complete. The final video URL/submission remains pending. Confirm actual remote state before any subsequent push/release. The application repository is `https://github.com/inorrr/agentic-legal-research`, not the course assignment remote. Publish or submit only when requested; then verify a clean checkout of that actual published revision rather than substituting the current-source-copy check.
 - **Final delivery:** The owner supplied about 3½ minutes covering problem, technology, code, working demo, and risks; final URL goes in K15, repo remains J15, midpoint remains H15. The deadline and actual final recording URL are still absent. Source publication is now authorized; video placement waits for the actual URL.
@@ -37,7 +37,7 @@ CourtListener's automated-client rules make credential owners responsible for re
 
 The public source distribution should contain code, synthetic scenarios, seed metadata, source links, and selected evaluation summaries. Full opinion/PDF captures, reviewer packages, databases, and cached queries remain local ignored artifacts unless a separately reviewed distribution is intended. Document visibility does not automatically establish permission to redistribute every embedded work.
 
-The optional slide builder is separate from the app installation. It uses presentation libraries and system fonts not included in the application lockfile. In particular, PyMuPDF is offered under AGPLv3 or commercial licensing; do not silently add it to a packaged application or assume the proposed MIT license covers it. See [third-party notices](../THIRD_PARTY_NOTICES.md) for sources and limits.
+The optional slide builder is separate from the app installation. It uses presentation libraries and system fonts not included in the application lockfile. In particular, PyMuPDF is offered under AGPLv3 or commercial licensing; do not silently add it to a packaged application or assume Casework's MIT license covers it. See [third-party notices](../THIRD_PARTY_NOTICES.md) for sources and limits.
 
 ## Deferred scope
 

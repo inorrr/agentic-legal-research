@@ -17,7 +17,7 @@ import shutil
 
 ROOT = Path(__file__).resolve().parents[1]
 ROOT_FILES = {
-    '.env.example', '.gitignore', 'AGENTS.md', 'ATTRIBUTION.md',
+    '.env.example', '.gitignore', 'AGENTS.md', 'ATTRIBUTION.md', 'LICENSE',
     'MIDTERM_DEMO_CHECKLIST.md', 'PROJECT_PROPOSAL.md', 'PROJECT_TODO.md',
     'README.md', 'Start-Casework.command', 'THIRD_PARTY_NOTICES.md', 'reviews/README.md',
 }

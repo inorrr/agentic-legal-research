@@ -329,3 +329,9 @@ A separate genuine Git checkout of that exact implementation used fresh Python/n
 The configured-key scan covered the 117 published file blobs. A subsequent attempt to expand the shallow checkout's Git history failed with a connection reset; no full-history scan is claimed and installation results are unaffected. The failed history-fetch record is preserved locally.
 
 A documentation-only follow-up records successful checks and clears completed repository tasks. It does not change the tested application/build files. The final video URL is still unavailable, so no roster cell or video link was fabricated or submitted. H15/J15 remain unchanged; K15 awaits the new uploaded recording. License choice remains open, and no further reviewer input is requested.
+
+## 2026-11-28 — Adopted the owner's selected MIT license
+
+The owner explicitly selected MIT after reviewing its permissions and conditions. Added the standard root LICENSE with Copyright (c) 2026 Yinuo Zhao, a README license section, and consistent current planning/handoff/attribution notes. Original Casework code and documentation are covered; third-party code, data, excerpts, fonts, and external service terms remain separate. Historical decision and validation entries are preserved. Dependency manifests, versions, and application behavior are unchanged.
+
+Added LICENSE to the source-snapshot allowlist. A temporary 117-file snapshot included an exact copy of LICENSE and preserved exclusions for credentials and private reviewer records; Python syntax validation passed. Full application suites were not repeated for this documentation and allowlist change. Publication is prepared as a normal descendant of verified remote main `8a29458246db78c2cbb6a1eaf819625438f25e89`; inspect the remote for the resulting revision. No reviewer input, paid provider calls, or final video submission is involved. The remaining final delivery task is the recording and its real URL.

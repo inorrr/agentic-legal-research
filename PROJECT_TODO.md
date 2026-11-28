@@ -48,7 +48,7 @@ Automated Playwright could not create a page because macOS denied Chromium boots
 - [x] Document the implemented stack, supported runtime, locked dependencies, and local/cloud data flows.
 - [x] Add [third-party notices](THIRD_PARTY_NOTICES.md) and a dated, qualified [comparison with existing tools](docs/EXISTING_TOOLS_COMPARISON.md).
 - [x] Reconcile active status/handoff documents with the verified revision.
-- [ ] Owner: choose a project license. MIT remains a proposal; the public repository currently has no project license.
+- [x] Owner selected the [MIT License](LICENSE) on November 28, 2026. Added the standard license with Yinuo Zhao's copyright notice; third-party materials retain their own terms.
 - [ ] Resolve source-provider access/distribution requirements appropriate to the intended release; a personal working token does not establish product distribution terms.
 - [x] Record the supplied final requirements: about 3½ minutes; problem, technology, code, working demo, risks; final video in K15, repo in J15, midpoint H15 unchanged. See [final submission](docs/FINAL_SUBMISSION.md). No deadline or final URL has been supplied.
 - [ ] Record the final video: open the actual revealing passage, show implemented fixes, summarize every assessed question, and identify the demonstrated revision.

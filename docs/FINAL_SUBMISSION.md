@@ -25,7 +25,7 @@ Private course-email and roster URLs are retained only in the local handoff reco
 - [x] Follow the README from a clean checkout of that published implementation: 289 backend/nine frontend checks, build, fresh import, HTTP scenarios, failure/recovery, and launcher passed.
 - [x] Verify the published tree against the audited 117-file manifest; configured credentials and local-only artifacts are absent. Preserve the executable launcher mode.
 
-A project license remains unselected. This does not change the supplied course deliverables, but the repository must not be represented as MIT-licensed or as a completed open-source release until the owner chooses one. Each user supplies their own source/model access; publishing this source code does not establish provider entitlements for every future use.
+The owner selected the [MIT License](../LICENSE) on November 28, 2026 for Casework's original code and documentation. Third-party materials retain their own terms. Each user supplies their own source/model access; publishing this source code does not establish provider entitlements for every future use.
 
 ## Video and submission checklist
 

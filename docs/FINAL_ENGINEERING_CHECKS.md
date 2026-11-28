@@ -63,6 +63,6 @@ The final runtime-source SHA-256 is `346265caeb4d8ae4f9cce3cc15a7e91c247bee1b1cb
 ## Verification limits and remaining release tasks
 
 - Automated Playwright tests could not start a page because macOS denied Chromium's process bootstrap. No automated browser-workflow pass is claimed. Direct browser observations above are separate.
-- The project license is still an owner decision. [Release readiness](RELEASE_READINESS.md) also records source-access/distribution qualifications.
+- The owner selected the [MIT License](../LICENSE) on November 28, 2026. [Release readiness](RELEASE_READINESS.md) records the separate source-access/distribution qualifications.
 - Published-implementation checkout verification is complete; final video recording and roster submission remain separate.
 - Broader retrieval/citator coverage, automatic memory, webhooks, and extra providers remain deferred.
