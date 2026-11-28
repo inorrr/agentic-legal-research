@@ -1,102 +1,73 @@
 # Development Checklist
 
-Check items only after verifying them. This project prioritizes a working local product; a novel algorithm and formal three-condition study are not required.
+Updated November 28, 2026. This checklist supersedes the earlier overlapping midpoint task lists. The goal is a working local product, not a novel research algorithm. Historical checkpoints remain in [DEVELOPMENT_LOG.md](docs/DEVELOPMENT_LOG.md) and [MIDTERM_DEMO_CHECKLIST.md](MIDTERM_DEMO_CHECKLIST.md).
 
-## Current priority: validate and demonstrate broader discovery
+## Current status
 
-Live CourtListener search is implemented and exercised beyond the six original cases. Product scope is U.S. case discovery with explicit filters; the demonstration/evaluation topic remains Fourth Amendment vehicle and container searches. The six PDFs are regression/demo fixtures.
+Reviewer collection is permanently closed. Two reviewers supplied initial reviews, selections, and owner-reported interface feedback; only Reviewer 2 supplied a complete final assessment. No further reviewer input is needed. Keep the five-candidate default and preserve the original comparison unchanged.
 
-- [x] Configure personal CourtListener API access and verify search → full opinion text. Authenticated source retrieval and a model-assisted feedback round passed.
-- [x] Add live search with lazy full-opinion retrieval, pagination, stable identities, and a local evidence cache. Pagination behavior is tested offline; live checks have used the first page's candidates.
-- [x] Make source selection and supported court/date filters explicit instead of hardcoding the demo collection.
-- [x] Support source-specific evidence locators and opinion types; retain exact-text checks without inventing PDF page numbers for HTML text.
-- [x] Apply provider request limits and disclose source-query sharing separately from model consent. Observed account limits match the conservative local defaults.
-- [ ] Verify multiple distinct questions and at least three user-started rounds. Three rounds of the public passenger-belongings question returned new cases; additional live questions and browser demonstration remain pending.
+The planned developer-owned hardening and verification are complete for this revision. Known legal-accuracy limits and release tasks remain below. See [engineering checks](docs/FINAL_ENGINEERING_CHECKS.md) for exact outcomes, including unsuccessful attempts. New fixes have developer checks, not a new legal review.
 
-Keep existing matter history, optional feedback, selections, and export. A larger imported public corpus remains a fallback if live access is unavailable; index larger local collections instead of rescanning every page per request.
+## 1. Evaluation and findings — complete within available evidence
 
-## 0. Foundation
+- [x] Preserve approved questions, both preparatory reviews, 36 written selections, frozen five/twenty metadata pools, and HTML/plain-text review packages.
+- [x] Capture all 18 selected source records; retain original source text, identifiers, and hashes.
+- [x] Record six genuine paired agent attempts with equal maximum three-opinion allowances. Preserve the token-limit failure and duplicate JJV outputs without quality reruns.
+- [x] Normalize Reviewer 2's complete response: 18 rated slots / 15 unique opinion records, ten explanation assessments, and seven qualified reference responses.
+- [x] Separate exact quote integrity from explanation support. Record Griffin's material sequence error and other source/attribution qualifications without editing reviewer judgments.
+- [x] Summarize all questions and self-reported effort. Both conditions yield 8/9 relevant selections; no general winner, comprehensive recall, causal speed gain, or final inter-reviewer agreement is established.
+- [x] Record both reviewers' interface feedback without requesting another walkthrough.
+- [x] Prepare an [example-first final outline](docs/FINAL_DEMO_OUTLINE.md) using the delayed-search authority contrast and Griffin's actual source.
 
-- [x] Rewrite product scope around local-first, user-supplied model access, and iterative case collection.
-- [x] Choose the stack and document architecture and module responsibilities.
-- [x] Create a backend/frontend development scaffold and agent handoff instructions.
-- [ ] Resolve and lock dependencies; verify startup and build from a clean checkout.
-- [ ] Choose a license (MIT proposed) and application repository name/remote before publication.
-- [ ] Confirm midpoint/final deadlines, video length, and repository-access requirements.
+Evidence: [final findings](docs/FINAL_REVIEW_FINDINGS.md), [paired runs](docs/PAIRED_AGENT_RUNS.md), and [selection findings](docs/SELECTION_REVIEW.md). Source-access limits and unresolved legal interpretations remain limitations, not requests for more reviewer work.
 
-## 1. Validate the data path — next priority
+## 2. Product changes in response to findings
 
-- [x] Test CourtListener credentials with real search and opinion retrieval; inspect actual account limits. Public-distribution/product-access terms remain a separate release gate.
-- [ ] Extend coverage checks across more questions and live pagination. Case/opinion IDs, dates/courts, source links, exact text, and account limits were checked on live samples; pagination safeguards have offline tests.
-- [x] Choose one legal topic, court subset, and date window; record coverage in docs/DATA_SOURCE.md. Vehicle/container searches; SCOTUS; 1980–2020; six official PDFs inspected through public web research.
-- [x] Confirm reviewer availability. The user confirms they have a reviewer; the walkthrough and review findings remain pending.
-- [x] Prepare two or three public/synthetic scenarios; add permitted fixtures and their provenance. Three original scenarios and six metadata-only seeds in examples/vehicle_search/.
+- [x] Separate source facts/reasoning from comparisons/limitations and associate each analysis point with same-case source passages. Retain exact-text checks and explicit attribution; semantic support remains unverified.
+- [x] Include available factual/disposition context alongside query-matched evidence. Use captured Griffin text as a selector diagnostic without replacing the evaluated output.
+- [x] Group duplicate decisions conservatively; retain original source records, separate opinions, and known aliases across rounds.
+- [x] Reuse already-read evidence and reserve capacity for finalization within existing model/source limits.
+- [x] Reduce repeated interface text, expose Evidence/Save/Export actions, show source previews, and retain visible data-sharing permissions and actionable errors.
+- [x] Preserve older round rendering and independent saving versus relevance feedback.
+- [x] Add bounded recovery from structurally invalid model output, inspect a recorded live diagnostic, and verify the revised point-to-passage interface. The live check returned three results; correction was exercised in automated tests, not needed in that live run. Mixed-PDF attribution remains unresolved.
 
-Exit: a documented, reproducible path from a query to usable real opinion text.
+## 3. Engineering verification
 
-**Initial source-access gate passed.** CourtListener now supplies real cases and opinion text to the application. Broader coverage, professional review, and live pagination beyond the first response remain to validate.
+- [x] Verify the earlier published revision from a fresh Git checkout; retain its exact commit and historical test counts separately.
+- [x] Install current allowlisted source in a separate directory with fresh Python/npm dependencies and fresh official-PDF downloads. Run tests/build/launcher and local HTTP scenarios. This is a source copy, not a final published Git checkout.
+- [x] Directly exercise three local browser rounds, evidence inspection, saving independently, adding/removing feedback, history navigation, and reload persistence.
+- [x] Directly observe a simulated uncached CourtListener failure, retained history/collection, CSV download, and recovery after a new round. Record browser observations separately from API/unit checks and use zero external provider calls.
+- [x] Kill an isolated server during a synthetic source request, restart, and verify prior work and the request ledger survive; same-ID retry completes and subsequent retries are idempotent. Unfinished rounds are not resumed.
+- [x] Refresh the installation runtime fingerprint and full-suite results: 289 backend tests, nine frontend checks, build, and launcher passed. The final card-preview correction received new builds and a direct browser check.
+- [x] Complete current-source credential/link and baseline-preservation audits. This does not audit remote history or final video frames, or authorize publication of raw reviewer material.
 
-## Current implementation update
+Automated Playwright could not create a page because macOS denied Chromium bootstrap; no automated browser pass is claimed. Direct browser QA above is separate. Details: [FINAL_INSTALL_CHECK.md](docs/FINAL_INSTALL_CHECK.md), [FINAL_ENGINEERING_CHECKS.md](docs/FINAL_ENGINEERING_CHECKS.md), and [SOURCE_FAILURE_CHECK.md](docs/SOURCE_FAILURE_CHECK.md).
 
-Live CourtListener search and optional model research are implemented. The official-PDF collection remains a separate fallback. See docs/VALIDATION.md for real versus simulated checks; browser validation is still pending.
+## 4. Release and final presentation
 
-## 2. Build the first vertical slice
+- [x] Document the implemented stack, supported runtime, locked dependencies, and local/cloud data flows.
+- [x] Add [third-party notices](THIRD_PARTY_NOTICES.md) and a dated, qualified [comparison with existing tools](docs/EXISTING_TOOLS_COMPARISON.md).
+- [x] Reconcile active status/handoff documents with the verified revision.
+- [ ] Owner: choose a project license. MIT remains a proposal; the public repository currently has no project license.
+- [ ] Resolve source-provider access/distribution requirements appropriate to the intended release; a personal working token does not establish product distribution terms.
+- [x] Record the supplied final requirements: about 3½ minutes; problem, technology, code, working demo, risks; final video in K15, repo in J15, midpoint H15 unchanged. See [final submission](docs/FINAL_SUBMISSION.md). No deadline or final URL has been supplied.
+- [ ] Record the final video: open the actual revealing passage, show implemented fixes, summarize every assessed question, and identify the demonstrated revision.
+- [ ] Complete the now-authorized publication to the intended public remote and test a clean checkout of the exact published implementation. Preserve remote history and exclude private reviewer/runtime artifacts.
+- [ ] Record/upload the final video, add its real URL to the README and K15, and verify H15/J15 remain correct. No placeholder final link.
 
-- [x] Define Pydantic records and versioned SQLite schema/migrations.
-- [x] Implement the official-PDF local corpus and CourtListener adapters, stable identities, filtering, and attributable text loading.
-- [x] Add query entry, results, and a source viewer; label unavailable text/metadata.
-- [x] Add the provider adapter and bounded single-agent loop with exact source checks. A live CourtListener feedback round passed; broader legal-quality review remains pending.
-- [x] Keep secrets server-side; validate provider access without logging credentials. Confirmed key saved in ignored owner-only configuration; model listing and direct/HTTP research checks passed.
-- [x] Implement separate save/remove selection and CSV export with formula-injection protection.
-- [x] Complete one real question → source passage → saved case → export HTTP walkthrough (three scenarios). Browser demonstration pending.
+See [RELEASE_READINESS.md](docs/RELEASE_READINESS.md). Existing Demo 1 remains an incomplete prototype recording. Local implementation/testing does not imply publication or course submission.
 
-## 3. Iteration and persistence
+## Implemented foundation and retained behavior
 
-- [x] Persist matters, rounds, constraints, source references, votes/reasons, and selected cases.
-- [x] Implement feedback revision/removal and snapshot the feedback used for each round.
-- [x] Implement unlimited user-initiated Search again with bounded per-round work. Both modes implemented; initial model round live-verified.
-- [x] Prefer new cases, deduplicate, retain earlier results, and report no-new-case rounds.
-- [x] Show queries/actions and retain the feedback snapshot used by each round. A live follow-up used a revised query and returned new candidates; this does not prove improved legal relevance.
-- [ ] Preserve explicit filters and relevant contrary cases; do not conflate saving with voting.
-- [ ] Handle interrupted rounds, retries, partial results, and duplicate submissions. Request-ID idempotency and model failed/partial states implemented; process-kill recovery and full retry UX remain to test.
+- [x] React/TypeScript UI, FastAPI backend, SQLite persistence, local official-PDF corpus, and authenticated CourtListener search with lazy opinion reads.
+- [x] Explicit source/court/date filters; optional model assistance; bounded single-agent search/read loop; unlimited user-started rounds subject to per-round and provider limits.
+- [x] Matter/round history, optional revisable feedback and reasons, separate saved-case collection, and protected CSV export.
+- [x] Local display/summary preferences, browser-managed downloads, matter deletion, server-side credentials, and separate source/model consent. No telemetry service is implemented.
+- [x] Persistent source cache/request ledger, missing-text expiry, provider error handling, request-ID idempotency, and automated constraint/state/export tests.
 
-## 4. Settings and local control
+## Deferred product work
 
-- [x] Add theme, font size, density, and summary-length setting. CSV is the sole export format; browser controls download location.
-- [ ] Add explicit global preferences separately from matter-specific context.
-- [ ] Support inspect/edit/delete/reset for preferences and local matters.
-- [ ] Explain external data flows before external requests; disable telemetry by default.
-- [x] Provide browser-based downloads; do not promise an arbitrary export folder yet.
-- [ ] Add optional keyring-backed credential setup if time permits.
-
-## 5. Validation and midpoint
-
-- [x] Test filters, feedback revisions, deduplication, persistence, selection independence, and CSV output.
-- [x] Test missing text, source timeout/rate limit, model failure, and budget exhaustion using simulated failures. Missing-text checks are cached for 24 hours, and available candidates remain searchable.
-- [ ] Audit quotations and explanation support separately, including contrary cases.
-- [ ] Run a fresh installation and a real integration scenario; separate mocks/replay from live runs.
-- [x] Record measured latency, calls, usage, and cost estimates where available. Two successful live checks recorded in docs/VALIDATION.md; monetary estimates omitted because pricing is not configured.
-- [ ] Complete MIDTERM_DEMO_CHECKLIST.md; state unfinished work honestly.
-
-## 6. Release preparation
-
-- [ ] Complete reviewer walkthroughs and summarize findings/fixes in docs/VALIDATION.md.
-- [ ] Add license, third-party attribution, dependency locks, and supported runtime instructions.
-- [ ] Verify repository contains no credentials, private matters, or unlicensed datasets.
-- [ ] Reconcile README and screenshots with implemented features.
-- [ ] Publish only to the intended remote when authorized; record demonstrated commit and submission links.
-
-## Next steps from faculty feedback
-
-These are planned follow-up tasks to mention in the midpoint demo. They do not reinstate the three-condition study or add new recording prerequisites under the current product plan; official assignment requirements still need confirmation. Reviewer availability is confirmed, but no completed legal review is recorded.
-
-- [ ] Document a brief comparison with existing tools, including Harvey, using dated official product sources. Compare case discovery, source inspection, feedback, saved collections, and local execution; distinguish documented capabilities from unknowns without claiming uniqueness.
-- [ ] Prepare a short reviewer guide defining relevance through the legal issue, material facts, selected court/date scope, and supporting passages. Record favorable/unfavorable outcomes separately from relevance, and allow uncertain judgments with reasons. Verify explanation support separately from exact quotation matching.
-- [ ] Run a walkthrough with the available reviewer. Record their role/relevant expertise, task completion, confusing interactions, usefulness, and misleading or unsupported explanations. Summarize findings and follow-up fixes in docs/VALIDATION.md; availability alone does not establish professional validation.
-- [ ] Record human effort: time spent reading cases, judging relevance, entering feedback, and correcting explanations, separately from system waiting time, model usage, and API costs. Include that effort in any efficiency comparison.
-- [ ] Keep final assessment independent of search-steering feedback. Reserve unused public/synthetic questions, freeze the outputs before assessment, and keep final evaluation judgments out of search inputs during the assessed run. Label reused demonstration questions as development examples rather than independent evidence of improvement.
-- [ ] Assess actual discovery of relevant contrary cases with the reviewer. Identify a small set of relevant favorable and unfavorable examples, inspect retrieved and missed cases, and report limits. Eligibility safeguards and a small reviewed sample do not establish comprehensive legal recall.
-- [ ] Test a larger candidate shortlist: compare the current limit of five metadata records per model search call with approximately twenty, using the same reserved questions and filters for both settings and the independent assessment above. Keep opinion-reading and source-request budgets bounded; assess relevance (including contrary cases), new relevant discoveries, human effort, latency, and model usage/cost where available. Document review results before choosing a new default. This remains future work, not a demonstrated improvement.
+Known accuracy work: segment mixed majority/concurrence PDF pages and verify claim attribution. The live Houghton diagnostic still misattributes concurrence reasoning to the court; source linking alone does not fix it. Broader live coverage and pagination checks beyond sampled questions; stronger factual/holding verification; subsequent-treatment/citator coverage; source-cache cleanup/refresh controls; settings reset; credential keyring setup; large local-corpus indexing; and packaging across more operating systems. These are documented limitations/extensions, not reasons to reopen the reviewer study. Arbitrary global preference learning is deferred; current settings are explicit and matter feedback stays matter-specific.
 
 ## Potential extension: research monitoring
 

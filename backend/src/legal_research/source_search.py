@@ -5,6 +5,7 @@ import time
 
 from .corpus import excerpt, terms
 from .courtlistener import SourceError
+from .decision_identity import deduplicate_decisions, is_seen_decision
 
 
 def in_scope(case, matter):
@@ -55,9 +56,10 @@ def run_source_search(source, matter, feedback, seen_ids, search_query=''):
         # Feedback changes order; it never excludes a case because of its outcome.
         def order(case):
             vote = feedback.get(case['id'], {}).get('relevance')
-            return (case.get('text_status') == 'unavailable', case['id'] in seen_ids,
+            return (case.get('text_status') == 'unavailable', is_seen_decision(case, seen_ids),
                     {'relevant':-1, 'not_relevant':1}.get(vote, 0))
         found.sort(key=order)
+        found = deduplicate_decisions(found)
         actions.append({'tool':'courtlistener_search', 'detail':f'Query: {query}. Found {len(found)} candidates within unchanged court/date filters.'})
         actions.append({'tool':'feedback', 'detail': 'Used the explicit search terms when supplied; otherwise built visible keyword alternatives from the question and positive feedback reasons. Votes adjust ordering only; negative reasons are not interpreted without the model.'})
         unavailable_count = 0
@@ -84,7 +86,7 @@ def run_source_search(source, matter, feedback, seen_ids, search_query=''):
             if short_record:
                 explanation += ' The retrieved text is short and may be only a procedural entry; do not assume it contains substantive reasoning.'
             selected.append({**candidate, 'passages':passages, 'explanation':explanation,
-                'explanation_kind':'source_search_not_legal_analysis', 'is_new':candidate['id'] not in seen_ids,
+                'explanation_kind':'source_search_not_legal_analysis', 'is_new':not is_seen_decision(candidate, seen_ids),
                 'text_status':'short_record' if short_record else 'retrieved', 'treatment_status':'not_checked'})
             actions.append({'tool':'read_case', 'detail':f"Read the available opinion for {candidate['id']}; saved {len(passages)} exact text excerpts."})
         new_count = sum(case['is_new'] for case in selected)

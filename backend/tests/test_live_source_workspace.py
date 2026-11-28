@@ -168,3 +168,28 @@ def test_pagination_limit_surfaces_with_cached_results():
     assert len(result['results'])==3
     assert 'Pagination paused' in result['stop_reason']
     assert result['error']['retry_after']==30
+
+
+def test_keyword_round_reads_distinct_decisions_and_keeps_alias_provenance():
+    from legal_research.source_search import run_source_search
+
+    class DuplicateSource(FakeSource):
+        def search(self, *args, **kwargs):
+            found = super().search(*args, **kwargs)
+            for item in found:
+                item['source_provider'] = 'CourtListener'
+                item['opinions'] = [{'id': int(item['id'][3:]), 'type': 'lead-opinion'}]
+                item['citation'] = f"{item['id'][3:]} TEST 100"
+                if item['id'] == 'cl-2':
+                    item['case_name'] = 'Synthetic case 1'
+                    item['citation'] = '1 TEST 100'
+            return found
+
+    source = DuplicateSource()
+    source.failure_after = None
+    result = run_source_search(source, {'question': 'passenger vehicle', 'court': 'all',
+        'date_from': '1900-01-01', 'date_to': '2026-01-01'}, {}, set())
+    assert result['status'] == 'completed'
+    assert [item['id'] for item in result['results']] == ['cl-1', 'cl-3', 'cl-4']
+    assert source.reads == 3
+    assert result['results'][0]['duplicate_records'][0]['id'] == 'cl-2'

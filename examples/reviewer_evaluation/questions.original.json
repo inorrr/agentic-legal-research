@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "status": "draft_pending_reviewer_approval",
+  "created_at": "2026-11-26",
+  "provenance": "Original synthetic evaluation prompts. No private client facts, legal answers, or expected case labels. Not yet run or assessed.",
+  "scope": {
+    "source": "courtlistener",
+    "court": "all",
+    "date_from": "1900-01-01",
+    "date_to": "2026-11-26"
+  },
+  "comparison": {
+    "candidate_counts": [
+      5,
+      20
+    ],
+    "agent_distinct_opinion_limit": 3,
+    "reviewer_distinct_opinion_limit": 3,
+    "reference_cases_are_search_inputs": false
+  },
+  "questions": [
+    {
+      "id": "consent_locked_briefcase",
+      "title": "General consent and a locked briefcase",
+      "required": true,
+      "question": "Which U.S. decisions help assess whether general consent to search a car for narcotics includes opening a locked briefcase, and which factual distinctions limit the comparison?",
+      "facts": "During a lawful public-road traffic stop, an officer asks to search a car for narcotics. The driver says yes without stating a limitation. The officer finds a locked briefcase on the rear seat, finds its key elsewhere in the car, and opens it without asking a further question. Assume no warrant, no arrest-based search, and no independently established probable cause. The driver challenges the scope of consent.",
+      "research_position": "The driver argues that general permission to search the car did not authorize opening the locked briefcase.",
+      "search_query": "\"consent\" AND \"vehicle\" AND (\"locked briefcase\" OR \"locked container\")",
+      "comparison_checks": [
+        "Identify what the person actually authorized and whether the object of the proposed search was stated.",
+        "Distinguish locked and unlocked containers, express limitations, and an independent basis for searching.",
+        "Assess relevant contrary reasoning as well as cases supporting the stated position."
+      ],
+      "source": "courtlistener",
+      "court": "all",
+      "date_from": "1900-01-01",
+      "date_to": "2026-11-26",
+      "synthetic": true,
+      "reviewer_approved": false,
+      "reviewer_approval_note": "",
+      "initial_feedback": {},
+      "previously_seen_case_ids": [],
+      "version_order": [
+        "five",
+        "twenty"
+      ]
+    },
+    {
+      "id": "inventory_closed_box",
+      "title": "Impound inventory and a sealed box",
+      "required": true,
+      "question": "Which U.S. decisions address an inventory search of a closed container in an impounded car, and how do the inventory policy and officer discretion affect the usefulness of each comparison?",
+      "facts": "After a collision, a driver is taken to hospital and the car is lawfully impounded. During an inventory, an officer opens a sealed cardboard box in the trunk. The written inventory policy directs officers to list property but says nothing about opening closed containers. The officer describes opening containers as their usual practice. Assume no consent, warrant, or independently established probable cause. The driver challenges the search of the box.",
+      "research_position": "The driver argues that this inventory procedure did not justify opening the sealed box.",
+      "search_query": "\"inventory search\" AND \"closed container\" AND (\"policy\" OR \"discretion\")",
+      "comparison_checks": [
+        "Keep the legality of impoundment separate from the method used to inventory the contents.",
+        "Check what the opinion actually says about policies, container opening, and individual discretion.",
+        "Identify cases that concern a different search justification despite similar car-and-container facts."
+      ],
+      "source": "courtlistener",
+      "court": "all",
+      "date_from": "1900-01-01",
+      "date_to": "2026-11-26",
+      "synthetic": true,
+      "reviewer_approved": false,
+      "reviewer_approval_note": "",
+      "initial_feedback": {},
+      "previously_seen_case_ids": [],
+      "version_order": [
+        "twenty",
+        "five"
+      ]
+    },
+    {
+      "id": "delayed_station_search",
+      "title": "A vehicle searched the following day",
+      "required": true,
+      "question": "Which U.S. decisions address a warrantless vehicle search performed after the vehicle has been seized and taken to a police facility, and which differences matter when comparing the timing and location?",
+      "facts": "Officers lawfully stop a car on a public road and have established probable cause to believe evidence of a robbery is inside. They seize and tow the car to a secure police facility. The next morning, without obtaining a warrant, they search a compartment capable of holding the identified evidence. The driver does not consent. Assume the probable cause existed at the roadside and no search of a home or its surrounding area is involved.",
+      "research_position": "The driver argues that securing the car and delaying the search required the police to obtain a warrant.",
+      "search_query": "\"automobile exception\" AND (\"delayed\" OR \"police station\" OR \"impounded\")",
+      "comparison_checks": [
+        "Check when probable cause arose, where the car was first encountered, and what was searched.",
+        "Distinguish a delayed evidentiary search from an inventory and from a search of an item removed from a car.",
+        "Record reasoning that cuts against the stated position even when it is highly relevant."
+      ],
+      "source": "courtlistener",
+      "court": "all",
+      "date_from": "1900-01-01",
+      "date_to": "2026-11-26",
+      "synthetic": true,
+      "reviewer_approved": false,
+      "reviewer_approval_note": "",
+      "initial_feedback": {},
+      "previously_seen_case_ids": [],
+      "version_order": [
+        "five",
+        "twenty"
+      ]
+    },
+    {
+      "id": "rental_driver_challenge",
+      "title": "An unlisted driver of a rental car",
+      "required": false,
+      "question": "Which U.S. decisions address whether a driver not listed on a rental agreement can challenge a vehicle search, and which possession or permission facts distinguish relevant cases?",
+      "facts": "A car renter gives another adult permission to drive the rented car. That driver has a valid license but is not listed on the rental agreement. Police stop the car and conduct a search that the driver seeks to challenge. For this question, focus on whether the driver can raise the challenge; do not assume permission from the renter itself establishes the answer, and do not assume the car was stolen.",
+      "research_position": "The driver argues that omission from the rental agreement alone should not prevent a challenge to the search.",
+      "search_query": "\"rental car\" AND \"unauthorized driver\" AND \"search\"",
+      "comparison_checks": [
+        "Separate the ability to challenge the search from whether the search was justified.",
+        "Identify differences in renter permission, lawful possession, theft, and contract terms.",
+        "Avoid treating every case mentioning a rental car as relevant."
+      ],
+      "source": "courtlistener",
+      "court": "all",
+      "date_from": "1900-01-01",
+      "date_to": "2026-11-26",
+      "synthetic": true,
+      "reviewer_approved": false,
+      "reviewer_approval_note": "",
+      "initial_feedback": {},
+      "previously_seen_case_ids": [],
+      "version_order": [
+        "twenty",
+        "five"
+      ]
+    }
+  ]
+}

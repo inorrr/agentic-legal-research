@@ -1,79 +1,117 @@
-# Agentic Legal Case Research
+# Casework — Agentic Legal Case Research
 
-An open-source, local-first case-research workspace for lawyers: discover cases, inspect source evidence, refine searches through feedback, and save an exportable collection.
+Casework is a local case-research workspace for lawyers. Enter a question and fact pattern, find U.S. cases, inspect the source passages behind an explanation, refine later searches with optional feedback, and save an exportable collection.
 
-## Demo 1 — work in progress
+The course-project implementation supports live CourtListener search and optional OpenAI assistance. It also includes a reproducible six-case local demo. **It remains a prototype: authentic source passages do not guarantee correct legal interpretation or current law.**
 
-[Watch Demo 1 on YouTube](https://youtu.be/doyNzaxG2VA).
+[Demo 1 — incomplete early prototype](https://youtu.be/doyNzaxG2VA) · [Final video script — about 3½ minutes](docs/FINAL_VIDEO_SCRIPT.md) · [Engineering checks](docs/FINAL_ENGINEERING_CHECKS.md)
 
-**The product is still incomplete and under active development.** This first demo presents the current prototype; features, reliability, and evaluation are still being improved. It is not a finished legal-research product. See the [development checklist](PROJECT_TODO.md) for remaining work.
+The final recording has not yet been supplied. Demo 1 is retained as a historical recording, not presented as the final submission.
 
-**Current status:** Working local workspace with live CourtListener case search, cached opinion text, optional bounded OpenAI research, persistent matters/rounds/feedback/selections, CSV export, and appearance settings. A real source search and model-assisted feedback round returned cases beyond the six-case PDF demo; exact source excerpts, export, and request idempotency passed checks. Court/date filters apply to the larger source. The six PDFs remain an independent local demo. This does not establish legal correctness. The browser UI builds successfully; browser execution remains unverified. See [validation](docs/VALIDATION.md).
+## What you can do
 
-**Product scope:** U.S. case search using the available CourtListener collection and user-selected filters. **Demo/test topic:** Fourth Amendment warrantless vehicle and container searches. This topic makes the midpoint examples consistent; it does not restrict the product to six cases or to that subject.
+1. Create a matter with a research question, facts, source, and court/date filters.
+2. Search available CourtListener cases or the imported local opinions. Turn on model assistance when configured.
+3. Open a case's evidence, inspect exact excerpts and source links, and distinguish source reasoning from model comparisons or limitations.
+4. Optionally mark a result relevant or not relevant, add a reason, or remove feedback. **Search again** uses the current feedback and preserves earlier rounds.
+5. Save useful cases independently of feedback, including contrary authorities, and export the collection as CSV.
+6. Set appearance, text size, spacing, and preferred explanation length. Settings and matter history persist locally.
 
-## Product workflow
+There is no product limit on user-started rounds. Each round has a work budget, and provider quotas can require waiting. Feedback is a research aid, not permission to suppress relevant contrary cases.
 
-1. Create a research matter with a fact pattern, question, and supported court/date filters.
-2. Inspect real cases, relevance explanations, material differences, and linked opinion passages.
-3. Optionally mark relevance and supply a reason; revise or remove feedback later.
-4. Click **Search again** as many times as desired. Each round has a work budget, while prior results remain accessible.
-5. Save cases independently of relevance votes and export the selection as CSV.
-6. Configure appearance and explicit preferences stored locally. Automatic behavioral learning is deferred.
+## Install and run
 
-Relevant cases can challenge the user's position. Saving is not a relevance vote. Explicit filters must never change silently.
-
-## Local-first and costs
-
-The planned application stores research history, selections, and preferences on the user's device. Cloud model calls and database searches still send necessary information to external services. Free software does not mean free API usage. The initial integration will use a user-supplied OpenAI API key; do not assume a ChatGPT subscription provides unrestricted API access. Source access may also require credentials or payment.
-
-## Run the local app
-
-After the initial dependency setup below, configure CourtListener access for live search, or import the six PDFs for local demo mode. Double-click **Start-Casework.command** on macOS, or run from the project directory:
+Requires Python 3.12+ and Node.js 22.12+ with npm. Verification used macOS arm64, Python 3.14, and Node 22.20; other platforms have not been independently verified. The commands below use a macOS/Linux shell.
 
 ```bash
-python3 scripts/start_local.py
-```
-
-This builds the frontend and serves both UI and API at http://127.0.0.1:5173 from one server. If 5173 is occupied, the launcher chooses the next free port through 5183 and prints/opens that URL. Keep the terminal open; Ctrl+C stops the app without deleting research. The macOS launcher opens the browser automatically. Use the URL printed by the launcher. An explicit port can be selected with `--port 5175`.
-
-If the page says the local app is unreachable, restart the launcher and select **Retry connection**, or refresh the page. A browser tab can remain visible after its server has stopped. No API key is required for the local collection.
-
-## Development quick start
-
-Prerequisites: Python 3.12+ and Node.js 22.12+ with npm. Run from this directory. No credentials are needed for local corpus mode. Model mode requires separately configured OpenAI access and explicit in-app consent.
-
-```bash
+git clone https://github.com/inorrr/agentic-legal-research.git
+cd agentic-legal-research
 python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r backend/requirements-dev.lock
-python -m pip install --no-deps -e ./backend
-python scripts/import_demo_corpus.py
-python -m uvicorn legal_research.main:app --host 127.0.0.1 --port 8000 --reload
+.venv/bin/python -m pip install -r backend/requirements-dev.lock
+.venv/bin/python -m pip install --no-deps -e ./backend
+npm ci --prefix frontend
+.venv/bin/python scripts/import_demo_corpus.py
+python3 scripts/start_local.py --open
 ```
 
-For the two-process development mode, in another terminal:
+The importer downloads six official U.S. Reports PDFs from GovInfo/Library of Congress into ignored `data/corpus/`. This local mode needs no API key and makes no model requests. Choose a synthetic example, create the matter, and select **Search collection**.
+
+The launcher builds the frontend and serves UI/API together on loopback, starting at `http://127.0.0.1:5173`. If occupied, it chooses the next free port through 5183; use the printed URL. Keep the terminal open. Ctrl+C stops the app without deleting research. After dependencies are installed, macOS users can also double-click `Start-Casework.command`. Select a port with `--port 5175` if needed.
+
+If the browser says the app is unreachable, restart the launcher and choose **Retry connection** or refresh. A browser tab can outlive its server.
+
+### Optional: live CourtListener search
+
+Obtain your own [CourtListener API token](https://www.courtlistener.com/profile/api-token/), then run:
 
 ```bash
-cd frontend
-npm ci
-npm run dev
+.venv/bin/python scripts/configure_courtlistener.py
 ```
 
-Open http://127.0.0.1:5173. The frontend proxies `/api` to the local backend. Check http://127.0.0.1:8000/api/health directly if the status is unavailable. These commands start the local research workspace. The importer downloads six official PDFs from GovInfo/LOC into ignored local storage. Local searches make no model calls. The optional cloud checkbox remains unavailable until `OPENAI_API_KEY` and `OPENAI_MODEL` are configured. The single-server launcher reads these from the ignored project-root `.env.local`, with existing process-environment values taking precedence. Two-process development still reads the process environment unless Uvicorn is explicitly started with `--env-file .env.local`. It does not prove those credentials work until a live round succeeds.
+Enter the token at the hidden terminal prompt. The script preserves existing OpenAI settings, writes owner-only `.env.local`, and checks one public search and one opinion, with no model calls. Restart Casework, create a new matter using **CourtListener · broader U.S. case search**, choose filters, and accept the source-query disclosure.
 
-Checks:
+Live source search does not require the six PDFs. Existing local matters retain their original source. Available court choices include the Supreme Court, federal circuits, and all available U.S. courts; the last option can return state cases. Source coverage is incomplete and source access/usage terms apply to each user's account.
+
+### Optional: model assistance
+
+Use your own OpenAI API key and an available model. The verified project configuration used `gpt-4.1-mini`. A ChatGPT subscription is separate from API access and usage costs.
+
+In a fresh checkout, copy `.env.example` to `.env.local` with your editor. If CourtListener setup already created `.env.local`, edit that existing file and preserve its token. Fill these backend-only settings privately:
+
+```dotenv
+OPENAI_API_KEY=
+OPENAI_MODEL=gpt-4.1-mini
+```
+
+Put your actual key after `OPENAI_API_KEY=` in the local file; do not paste it into chat, source code, or frontend variables. On macOS/Linux, restrict the file with `chmod 600 .env.local`. Restart the launcher, enable **Use AI assistance**, and accept the separate OpenAI disclosure. Model assistance is optional for either source. The launcher loads the allowlisted settings from `.env.local`; existing process environment values take precedence. The template is never loaded automatically.
+
+## Key design choices
+
+| Choice | Purpose |
+|---|---|
+| React/TypeScript/Vite UI + FastAPI/Pydantic backend | A small browser interface with typed request boundaries; one loopback server for normal use. |
+| SQLite and immutable round snapshots | Keep matters, used feedback/settings, results, and saved cases inspectable across restarts. Saving and relevance votes are separate records. |
+| One bounded agent loop using OpenAI Responses | Plan queries, search, read promising opinions, and finalize with explicit limits rather than unrestricted automatic research. |
+| CourtListener metadata first, opinions on demand | Search a larger collection without downloading every opinion. Reuse attributable local snapshots and a persistent request ledger. |
+| Same-case evidence IDs and exact source slices | Associate each analysis point with text actually delivered to the model. Reference integrity is checked; semantic support and speaker attribution are not proved. |
+| Conservative duplicate grouping | Require agreeing court, date, full caption, and shared citation; retain original records and separate opinions. |
+| Explicit scope and provider permissions | Preserve user court/date filters. Ask separately before sending source queries and model inputs outside the device. |
+
+The default is **five metadata candidates per model search**, at most three distinct opinions read, and at most three final results. A round allows six model calls, eight tool calls, a 90-second deadline, and token/context guards. One correction may repair invalid structured output using already delivered sources within the remaining budget. Valid cases survive a partial failure. These limits do not guarantee completion or a hard dollar cap.
+
+CourtListener allows up to four uncached requests per round in this implementation. A conservative persistent limiter tracks 5/minute, 50/hour, and 125/day; provider responses take precedence. Search pages and confirmed missing-text responses are cached for 24 hours. Positive opinion snapshots persist without automatic refresh. Deleting a matter does not clear the shared source cache. See [architecture](docs/ARCHITECTURE.md) for details.
+
+No vector database, training pipeline, automatic cross-matter memory, or multi-agent framework is required. Explicit display/summary settings are the implemented personalization.
+
+## Data, models, and external resources
+
+- **Case discovery:** CourtListener / Free Law Project API supplies live metadata and opinion text. Users configure their own access; no shared token or full-text dataset is distributed.
+- **Local demo:** six linked official Supreme Court PDFs—Ross, Acevedo, Knowles, Houghton, Gant, and Collins—downloaded by the importer. Fourth Amendment vehicle/container searches are the demo/evaluation topic, not the live product's topic restriction.
+- **Model:** optional OpenAI Responses API through the official Python SDK. Model and source usage may incur costs.
+- **Libraries:** React, TypeScript, Vite, FastAPI, Pydantic, HTTPX, python-dotenv, pypdf, FontTools, SQLite, pytest, and Playwright. Exact application/test resolutions are in the Python and npm lockfiles.
+- **Assistance and provenance:** [ATTRIBUTION.md](ATTRIBUTION.md) identifies AI assistance and reused resources; [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) records dependency/source notices. Synthetic questions and fixtures are separate from real source and reviewer evidence.
+
+Local-first is not offline: CourtListener receives opted-in queries; OpenAI receives opted-in questions, facts, feedback, and selected passages. Credentials remain backend-side. Runtime databases, cached queries, imported PDFs, full transcripts, and original reviewer submissions are excluded from the source release. No telemetry service is implemented. This is a single-user loopback application, not a publicly hosted multi-user service.
+
+## Test and evaluate
+
+From the project root after installation:
 
 ```bash
-python -m pytest backend/tests
-python scripts/smoke_local_workspace.py
-cd frontend
-npm run test:transport
-npm run test:source
-npm run build
+.venv/bin/python -m pytest backend/tests -q
+npm run test:transport --prefix frontend
+npm run test:source --prefix frontend
+npm run build --prefix frontend
+.venv/bin/python scripts/smoke_local_workspace.py
 ```
 
-Optional browser workflow test (requires permission to launch Chromium):
+Backend tests create synthetic fixtures and require no provider keys or private review files. The HTTP smoke test uses the imported official corpus and a disposable workspace on port 8011. For a simulated source outage/recovery check, with no external provider traffic:
+
+```bash
+.venv/bin/python scripts/serve_failure_demo.py --check --report data/failure-check.json
+```
+
+Optional Playwright checks require a Chromium installation and permission to launch it:
 
 ```bash
 cd frontend
@@ -81,47 +119,28 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-The test uses a disposable workspace, requires the imported corpus, and never calls OpenAI. It needs ports 8000 and 5173 free. If your environment cannot write the browser cache, set `PLAYWRIGHT_BROWSERS_PATH` to a writable directory for both install and test commands.
+They build the app and use a disposable server on port 5185, with providers disabled and the local corpus imported. Override the port with `CASEWORK_E2E_PORT`. Automated Chromium bootstrap was blocked in the development environment; direct browser observations are recorded separately and are not an automated browser pass.
 
-See [development instructions](docs/DEVELOPMENT.md) for configuration and module boundaries. Dependency lockfiles and actual validation results are tracked in [the development log](docs/DEVELOPMENT_LOG.md).
+**Recorded evidence:** 289 backend tests, nine frontend checks, production builds, fresh dependency/source installation, local HTTP scenarios, and direct browser search/feedback/save/export/persistence and simulated outage/recovery checks passed. See [engineering checks](docs/FINAL_ENGINEERING_CHECKS.md) and [installation scope](docs/FINAL_INSTALL_CHECK.md) for tested revisions and limitations.
 
-## Configure broader case-data access
+The frozen five-versus-twenty comparison has six real agent attempts, including one token-limit failure. Two reviewers supplied preparation/selection feedback; only one completed the final assessment. Both human conditions yielded 8/9 relevant selections; the evidence does not establish a general list-size winner. [Final findings](docs/FINAL_REVIEW_FINDINGS.md) distinguish reviewer judgments, exact quotation checks, and source qualifications.
 
-After obtaining your own CourtListener API token, run this in a new Terminal window from the project root:
+## Main limitations
 
-```bash
-.venv/bin/python scripts/configure_courtlistener.py
-```
+- Explanations can misstate facts or attribution despite authentic passages. A later Houghton diagnostic attributed concurrence reasoning to the court on a mixed PDF page. Inspect the actual opinion; the fixes have no new reviewer assessment.
+- Retrieval is bounded and not exhaustive. Missing text, short records, provider outages/quotas, and model limits can produce partial or failed rounds.
+- Subsequent treatment and current-law validity are not checked. Source text may include syllabi or separate opinions; PDF pages are not reporter pinpoints.
+- An interrupted in-flight round is not resumable. Completed work and source-request accounting persist; retrying is not an exactly-once billing guarantee.
+- Automatic memory, memos, webhooks, desktop installers, additional providers, and arbitrary export folders remain deferred.
 
-Paste the token at the hidden prompt. The script preserves existing OpenAI settings, saves the new setting in owner-only `.env.local`, and checks a public search plus one opinion. It makes at most two CourtListener requests and no model calls. Only sanitized diagnostic metadata is reported. See [script instructions](scripts/README.md) for details.
+## Project map and documentation
 
-Restart the app after configuration. Create a **new matter** with **CourtListener · broader U.S. case search**, select courts/dates, and accept the source-query disclosure. Enable the optional model and its separate disclosure for agent-assisted research. Existing local matters keep their original demo scope; they are not silently converted. Live search works without importing the six PDFs.
+- `backend/src/legal_research/`: API, SQLite workspace, source adapters, decision identity, and bounded model loop.
+- `frontend/src/`: workspace, source inspector, settings, and browser transport.
+- `scripts/`: launcher, corpus importer, configuration, validation, and optional evaluation tooling.
+- `examples/`: public synthetic scenarios, seed metadata, and review templates.
+- `data/`: local generated state; only its README is distributed.
 
-Each round permits up to four uncached CourtListener requests. After finding candidates, the agent prioritizes reading opinions before further searches; optional pagination reserves requests for those reads. A round can finish with fewer than three supported cases when its request allowance is used. Cached pages and opinions remain reusable. Search pages are cached for 24 hours; fetched opinion snapshots remain local for reuse. The app conservatively tracks 5 requests/minute, 50/hour, and 125/day; provider limits also apply. A stopped round displays its reason and any suggested wait. Missing opinion text is handled per case. Matter deletion does not clear the shared source cache. See [architecture](docs/ARCHITECTURE.md) for retention and source limitations.
+[Development guide](docs/DEVELOPMENT.md) · [Architecture](docs/ARCHITECTURE.md) · [Checklist](PROJECT_TODO.md) · [Final delivery requirements](docs/FINAL_SUBMISSION.md) · [Final video script](docs/FINAL_VIDEO_SCRIPT.md) · [Validation history](docs/VALIDATION.md) · [Existing-tools comparison](docs/EXISTING_TOOLS_COMPARISON.md)
 
-## Documentation
-
-- [Data source and initial topic](docs/DATA_SOURCE.md): Fourth Amendment vehicle searches, U.S. Supreme Court, 1980–2020; verified primary PDFs, access blockers, and reproduction steps.
-- [Proposal](PROJECT_PROPOSAL.md): product scope and acceptance criteria.
-- [Development checklist](PROJECT_TODO.md): ordered implementation steps.
-- [Midpoint checklist](MIDTERM_DEMO_CHECKLIST.md): video and working-repo readiness.
-- [Architecture](docs/ARCHITECTURE.md): stack, state, data flows, and boundaries.
-- [Decisions](docs/DECISIONS.md): accepted choices and unresolved dependencies.
-- [Agent handoff](AGENTS.md): rules for future development sessions.
-- [Faculty feedback](feedback_abel.md) and [additional feedback](feedback_John.md): preserved original feedback.
-
-## Search modes and limitations
-
-- **Local collection:** deterministic keyword search over the six imported opinions. Positive feedback reasons expand the query, votes adjust order, and unseen matches are preferred. Negative reason text is retained but not interpreted. Keyword matches are not legal relevance judgments.
-- **CourtListener search:** live case discovery with fixed court/date filters, pagination, unseen-case preference, and on-demand text retrieval. Without the model, optional search terms are used directly; otherwise a visible keyword query is built from the question and positive feedback. Source ranking is not a legal relevance judgment. Source-query sharing needs separate consent.
-- **Optional model research:** available with either source. The model chooses search/read tools within fixed filters and round budgets, then selects delivered evidence IDs. The app copies exact excerpts from the stored source snapshot. CourtListener excerpts identify the opinion and application text section; PDF excerpts retain PDF pages. The UI requires consent to send the matter, feedback, and passages to OpenAI. Initial and feedback-driven live rounds passed; broader legal review remains pending.
-- Source excerpts can include syllabi or separate opinions. Verify attribution and legal support in the linked PDF; exact text matching alone does not validate reasoning.
-- Summary-length preferences affect model prompts; local keyword explanations do not change length. Automatic behavioral memory is not implemented.
-
-Start the demo using the passenger-purse synthetic example. Follow [the walkthrough](docs/MIDTERM_WALKTHROUGH.md). See [what is needed from the owner](docs/OWNER_INPUTS.md) to close remaining submission blockers.
-
-## Boundaries and attribution
-
-Product scope: U.S. case discovery through CourtListener, one model provider, one local user. Demonstration questions concern vehicle/container searches; live search is not restricted to that topic. Specific court choices currently include the Supreme Court and federal circuits; **All available U.S. courts** also searches state courts. Records may include short procedural entries or separate opinions. No claim of exhaustive coverage, verified subsequent treatment, professional readiness, or algorithmic novelty. Desktop installers, local models, generated memos, collaboration, and automatic preference learning are later work.
-
-This is an individual course project. The author remains responsible for understanding the system. See [ATTRIBUTION.md](ATTRIBUTION.md) for external resources and AI assistance. Source is available in the [public GitHub repository](https://github.com/inorrr/agentic-legal-research). An MIT license is proposed; license selection remains pending.
+Individual course project by Yinuo Zhao. The public source repository is [inorrr/agentic-legal-research](https://github.com/inorrr/agentic-legal-research). Open-source distribution is intended, but a project license has not yet been selected; MIT is only a proposal. Source/data and dependency licenses remain separate.

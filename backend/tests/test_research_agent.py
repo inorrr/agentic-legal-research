@@ -34,7 +34,13 @@ def call(name,args):
     return {'status':'completed','output':[{'type':'function_call','name':name,'arguments':json.dumps(args),'call_id':f'{name}-id'}], 'usage':{'input_tokens':40,'output_tokens':20}}
 
 def final(evidence_id='synthetic:p2:e1',case_id='synthetic'):
-    return {'status':'completed','output':[], 'output_text':json.dumps({'cases':[{'case_id':case_id,'explanation':'A synthetic explanation.', 'evidence_ids':[evidence_id]}]}), 'usage':{'input_tokens':80,'output_tokens':30}}
+    return {'status':'completed','output':[], 'output_text':json.dumps({'cases':[{
+        'case_id':case_id, 'analysis_points':[
+            {'kind':'court_reasoning', 'text':'The synthetic source addresses vehicle access.',
+             'attribution':'court', 'evidence_ids':[evidence_id]},
+            {'kind':'comparison', 'text':'The stated facts still require comparison.',
+             'attribution':'analyst', 'evidence_ids':[evidence_id]},
+        ]}]}), 'usage':{'input_tokens':80,'output_tokens':30}}
 
 def sequence(last=None):
     return [call('search_cases',{'query':'vehicle'}),call('read_case',{'case_id':'synthetic','pdf_pages':[2]}),last or final()]

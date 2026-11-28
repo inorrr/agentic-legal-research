@@ -1,4 +1,83 @@
-# Validation Record — 2026-11-13
+# Validation Record
+
+## Post-review engineering revision — 2026-11-27
+
+Implemented structured analysis with same-case evidence links and attribution, factual/disposition context selection, conservative duplicate-decision aliases, repeated-read reuse, bounded completion/correction, and clearer UI controls. Valid cases survive another item's structural failure. One tools-disabled correction may use existing evidence within remaining limits. Original reviewer/evaluation artifacts remain unchanged; these fixes have no new reviewer assessment.
+
+| Verification | Actual outcome |
+|---|---|
+| Fresh current-source installation | New Python/npm dependencies and six fresh official PDFs imported; three real local HTTP scenarios and launcher/assets passed. This is an allowlisted source copy, not a final published Git checkout. |
+| Final backend / frontend checks | 289 backend tests and nine frontend unit checks passed. Production build passed in both environments; one final card-preview fallback edit was followed by fresh builds and a direct browser check. Existing TestClient/HTTPX deprecation warning remains. |
+| Direct browser local workflow | Three rounds, source inspection, save independent of voting, add/remove feedback, history navigation, and reload persistence observed. |
+| Direct browser simulated outage | Uncached failure message, retained history/selection, downloaded CSV, new recovered round, and reload observed; zero external source/model calls. HTTP supplements are separate. |
+| Process interruption | Real isolated server killed during synthetic source transport; prior work and request ledger survived restart; same-ID retry completed and later retries were idempotent. Unfinished round is not resumable. |
+| First new live attempt | Failed final validation, zero results; five model calls, 15,035 input / 973 output tokens, 22.255 seconds. Report retained. Exact failure cause unavailable from that report. |
+| Recorded follow-up | Completed three cases / nine points / six passages; five calls, four tools, 15,031 input / 881 output tokens, 22.582 seconds. Actual model-output equality, delivered same-case evidence, and exact text checked. Correction not invoked; deterministic tests cover it. |
+| Recorded-output browser check | Actual result playback in isolated workspace verified analysis points, attribution labels, exact passage focus, independent saving, and reload. No new provider call through the browser. |
+| Independent review and preservation | No blocking code regression after fixes; complete reviewer response, all 96 baseline files, and both final ZIP hashes unchanged. |
+| Credential checks | Zero configured credential matches in 123 prospective source/docs/review files and 115 installation-copy files. This is not a remote-history or video audit. |
+
+The runtime-source fingerprint is `346265caeb4d8ae4f9cce3cc15a7e91c247bee1b1cb816433fe5158da5d93e60`. It covers backend/frontend/scripts/examples and is independent of later status-document edits. All temporary QA tabs/servers were closed; existing user workspaces and servers were untouched.
+
+**Accuracy limitation observed in the new run:** Houghton's second point attributes reasoning to the court while its cited excerpt continues Breyer's concurrence on a mixed PDF page. The source link is real and the attribution remains wrong. Source-reference success is not entailment, correct speaker attribution, or legal validation. Do not imply the old Griffin error is solved solely by better context selection or that model quality improved based on this one diagnostic.
+
+Artifacts: `data/live-checks/20261128T034716.json` (failed), `20261128T040614201532.json` (recorded follow-up), and `data/release-validation/2026-11-27/` reports/screenshots. [Engineering checks](FINAL_ENGINEERING_CHECKS.md) and [installation record](FINAL_INSTALL_CHECK.md) provide scope and reproducibility. Automated Playwright remains blocked before page creation; direct CUA browser observations are separate. Default five and the frozen six-run evaluation are unchanged. No reviewer outreach, publication, or course submission occurred.
+
+## Complete final reviewer intake — 2026-11-27
+
+Reviewer collection is closed. The canonical `reviews/reviewer2_final.txt` is the complete 84,659-byte submission (SHA-256 `06e0a57ec94942fc1693fc7b86400d559dfcb0558847117b87c5fe159317cea6`). Reviewer 1's final assessment is unavailable. No further reviewer input is requested.
+
+Part A contains 18 read/rated slots representing 15 opinion records, all matching fixed selections and source identities. Reviewer 2 finds 8/9 relevant selected cases in each condition; Q3 twenty has two strict contrary ratings versus five's two mixed ratings. Times sum to 59 reading + 31 judgment minutes, self-reported and affected by repeat readings. Q3 selection order is confirmed as five then twenty; reading was twenty then five. Freeze/no-extra-reading confirmations are submitted statements, not observed telemetry.
+
+Part B assesses all ten explanations across six runs: one supported, one cannot verify, eight partial/overstated. Citation ratings cover ten output groups (five supported, five partial), not 28 individual passages. The engineering baseline still verifies 28 exact source passages. Developer source checks confirm Griffin's factual sequence error and separately flag other imprecision, including Fenimore's model timing phrase, JJV's district, Snoddy's attribution, and quote transcription issues. Part C has seven responses but no directly inspected bundled PDFs according to the reviewer. See [FINAL_REVIEW_FINDINGS.md](FINAL_REVIEW_FINDINGS.md).
+
+Normalized records/CSV and checks are under `data/reviewer-evaluation/2026-11-27-final-intake/`. This update verifies the raw hash, coverage, fixed choices, canonical source hashes, CSV round trips, source flags, documentation links, and preserved baselines. No application changes, new model/source calls, reviewer contact, commit, push, or submission. No application tests were rerun; the prior 240 backend tests remain the latest executed full suite.
+
+## Final combined package and actual agent runs — 2026-11-27
+
+The owner requested one last package per reviewer and then confirmed interface feedback was already received from both. Recorded that feedback as owner-reported qualitative input and removed the redundant interface task. Final ZIPs are under `data/reviewer-evaluation/2026-11-27-final/`; one `REVIEW_RESPONSE.txt` covers fixed-choice reading, actual explanation checks, and seven reference clarifications. Original HTML and text versions remain preserved.
+
+Six actual model runs produced five completed rounds and one partial token-limit stop, with ten explanations and 28 cited passages. Independent checks matched actual SDK responses, source identities/hashes/offsets, equal candidate prefixes and execution limits. Usage: 28 model calls, 124,696 input / 2,560 output tokens, 3 CourtListener requests / 14 cache hits. No quality reruns; details and limitations are in [PAIRED_AGENT_RUNS.md](PAIRED_AGENT_RUNS.md).
+
+**240 backend tests passed**, with the existing Starlette TestClient/HTTPX deprecation warning. No frontend changes or new frontend test/build run. Independent ZIP audits verified 56/59 files, unchanged own-reviewer Part A, blank response fields, all six outputs including the partial run, exact passages/full sources, nine reference PDF hashes, and relative links. All 115 archive entries had zero in-memory matches for either configured credential. All 96 baseline files across earlier submissions and packages remain byte-identical.
+
+Limited browser QA on temporary loopback port 5182 observed Reviewer 1's final index, Part B actual explanations/passages and explicit partial/no-output message, return navigation, and Part C reference material. No reviewer judgments, direct `file://`, browser export, or main-app/outage workflow was tested in this check. Temporary tab/server were closed. The superseded optional app-session preparation also stopped its short-lived server and is excluded from the final ZIPs. No reviewer contact, publication, or submission occurred.
+
+This prepares the final assessment; completed legal-quality judgments remain pending. See `final_manifest.json` and `final_preparation_check.json` in the final artifact directory.
+
+## Selection intake and reading preparation — 2026-11-27
+
+Both reviewers returned plain-text choices: 36 selection events across 12 lists and 18 source IDs. Both now self-report over ten years of relevant U.S. legal practice; credentials and selection times are submitted information. [Selection findings](SELECTION_REVIEW.md) preserve the written-rank/checkbox discrepancies, Reviewer 2's question-3 order uncertainty, and metadata feedback. This establishes candidate selections, not completed opinion reading or legal-quality outcomes.
+
+| Evidence category | Observed result | Limit |
+|---|---|---|
+| Selected-opinion retrieval | All 18 selected records have canonical opinion text. 21 CourtListener requests, zero cache hits, zero model calls; one network failure and two provider 429 responses were retried after applicable waits. | Source retrieval and identity/hash checks do not establish legal correctness or current validity. Preparation calls are not reviewer or agent reading effort. |
+| Reading bundles | Two ZIPs include blank text rating sheets, 12/15 selected opinion files, and optional HTML pages with choices-only imports. All six task identities, source metadata/order, raw submissions, and 23 earlier artifact hashes are unchanged. | No legal judgments, reading times, or openings are prefilled. Original HTML and text selection artifacts remain available. |
+| Focused automated checks | **46 tests passed** across reading-bundle, capture, and evaluation tests. | No new full backend/frontend run; these checks do not constitute reviewer use. |
+| Browser QA on temporary loopback origin | Reviewer 1's consent page imported three choices with zero opened; Start enabled the fixed choices; JJV's frozen opinion displayed with source identity/hash; closing showed three chosen and one opened. All rating fields remained unassessed. | Developer QA only. No ratings, Finish, export, direct `file://` check, or reviewer outcome. Main-app and outage browser workflows remain pending. Temporary tab/server closed. |
+| Archive credential check | All 51 ZIP entries checked in memory against both configured provider credential values; zero matches. | Scoped to these generated bundles; not a new Git-history audit. |
+
+Artifacts: `data/reviewer-evaluation/2026-11-27-selection-intake/{selection_intake,opinion_capture_report,reading_preparation_check}.json` and `data/reviewer-evaluation/2026-11-27-reading/reading_manifest.json`. Send each reviewer their own bundle as described in the [handoff](REVIEWER_HANDOFF.md). Human reading/stance/passage judgments and paired-agent explanation support remain pending. No five-versus-twenty winner is established.
+
+## Earlier reviewer preparation checkpoint — 2026-11-27
+
+Received two reviewer submissions and incorporated the revised wording explicitly approved by Reviewer 2. Reviewer 1 approved the original wording and shared scope. The owner clarified that “AI pilot” names Casework, not the reviewer. The working reference CSV contains Reviewer 2's 16 submitted records, with attribution normalized and all other fields preserved; Reviewer 1's 12 table rows remain separate. See [review intake](REVIEW_INTAKE.md) for provenance, immutable source hashes, question versions, disagreements, and a limited five-opinion primary-source spot-check.
+
+This completes question review and initial reference intake, not a product evaluation. All pool/opening/agent-result/miss fields remain blank. Full reference identity/quotation checks, independent walkthroughs, paired agent runs, and explanation-support assessment remain pending. Three source requests captured 20 metadata records for each required question; six reviewer pages and two archives were prepared with identical candidate pools and reversed first-version order. Limited CUA browser observations confirmed both landing pages and the first question's 5/20 switch, with zero choices/ratings entered. Export/import, file:// behavior, selected-text reading, and the main-app/outage browser workflow were not checked. These snapshots have no snippets, and possible duplicate decisions remain a source-quality limitation. Reviewer 2's relevant experience is not described in the file and can be recorded at the session. No change to the product's default five-candidate limit or three-opinion allowance was made. The 36 existing focused capture/evaluation tests passed; data checks verified exact revised wording, unchanged raw submissions, preserved scope/queries, separate attribution, blank outcome fields, archive integrity, and absence of configured secrets from the reviewer files. No new full-suite or completed legal-assessment result is claimed.
+
+## Previous engineering checkpoint — 2026-11-26
+
+| Evidence category | Observed result | Limit |
+|---|---|---|
+| Current working-tree automated checks | **209 backend tests, 7 frontend tests, and TypeScript/Vite production build passed.** New checks cover configurable 5/20 candidate capture, unchanged three-opinion limits, frozen-list identity, source/opinion binding, selected-text enrichment, and isolated failure/recovery. | Synthetic external responses are used in these tests. Existing TestClient/HTTPX deprecation warning remains. |
+| Fresh Git checkout | Published revision `23b459c2c5cab69327c198d76fbbe545edb8ae3c` installed into a new directory with new dependencies; all six official PDFs imported; 168 backend/7 frontend checks and build passed. Three original local HTTP scenarios passed including restart, evidence, feedback, and export. | This published revision does not contain the new evaluation tooling. macOS arm64 only; repeat after final publication. See [fresh-install evidence](FRESH_INSTALL_CHECK.md). |
+| Actual loopback HTTP with injected source failure | Uncached simulated 503 used one transport attempt and zero cache hits; prior round, saved case, and CSV remained available. Simulated recovery used two attempts and created a completed round while preserving earlier history. | Zero real CourtListener/model calls. Clearly synthetic rehearsal records; this is not a live outage. See [failure check](SOURCE_FAILURE_CHECK.md). |
+| Manual browser observations | **Pending.** The app serves UI/assets and the rehearsal HTML contains its simulation banner. | Returned HTML/API checks do not establish visible browser behavior. Current browser-control capability is unavailable. |
+| Reviewer and paired comparison | Three required fresh synthetic question drafts, one optional draft, reference/rating templates, and an offline shortlist review tool are prepared. | No question approval, real evaluation snapshots, professional findings, paired agent runs, or improved-relevance claim yet. Explanation audit is separate from discovery. |
+
+The normal app still uses five metadata candidates per model search call. Twenty is an internal evaluation option; no default change was made. The controlled human task uses the same frozen list and at most three chosen opinions per version. It is distinct from comparing two full agent runs. New documentation and code remain local; no publication or coursework submission occurred.
+
+## Historical checkpoint — 2026-11-13
 
 ## Verified
 
@@ -28,7 +107,7 @@ Each next round displayed three previously unseen lexical matches from the six-c
 - **Browser UI:** Playwright workflow exists, but Chromium could not launch due to macOS sandbox Mach-port permissions. No screenshot, visual validation, or completed browser test is claimed. Its backend/Vite servers did start successfully. Run it outside this execution restriction or manually follow MIDTERM_WALKTHROUGH.md.
 - **Broader evaluation:** Live CourtListener search and a model-assisted feedback round passed on one synthetic passenger-belongings question. Additional live questions and quality assessment remain open; new results alone do not establish improved legal relevance.
 - **CourtListener pagination/coverage:** Authentication, actual limits, first-page search, and substantive opinion retrieval are verified. Pagination behavior has offline tests; live traversal beyond the first response, source updates, and collection completeness remain unverified.
-- **Legal quality:** the user confirms a reviewer is available, but relevant expertise, the walkthrough, and findings have not yet been recorded. Exact quotation matching does not establish that the passage supports a legal interpretation, accurately attributes an opinion, or states current law. A reviewer guide, human-effort measurements, independent final assessment, and contrary-case discovery checks are planned in [PROJECT_TODO.md](../PROJECT_TODO.md#next-steps-from-faculty-feedback).
+- **Legal quality:** two question/reference reviews are now recorded, including Reviewer 1's self-reported litigation experience. Actual product walkthroughs, independent candidate-list judgments, and explanation audits remain pending; Reviewer 2's relevant expertise can be recorded at the session. Exact quotation matching does not establish that a passage supports an interpretation, accurately attributes an opinion, or states current law. See [review intake](REVIEW_INTAKE.md) and the [current checklist](../PROJECT_TODO.md#current-priority-final-validation-from-the-november-26-feedback).
 - **Delivery:** license, Git remote/commit, video, course requirements, and submission still pending.
 
 ## Reproduction

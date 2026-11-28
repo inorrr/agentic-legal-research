@@ -1,6 +1,6 @@
 # Midpoint Walkthrough and Recording Plan
 
-Status: rehearsal plan, not a recorded or submitted video. Official video length remains unknown. Live CourtListener search, a model-assisted feedback round, and three-round persistence/export checks passed through the API. Browser demonstration remains pending. Product scope is general U.S. case discovery; the repeatable demo topic is Fourth Amendment vehicle/container searches. Never describe keyword-only retrieval as an autonomous LLM agent.
+Status: updated 2026-11-18 for the supplied approximately four-minute, seven-section video requirements. The existing [Demo 1](https://youtu.be/doyNzaxG2VA) is linked as an incomplete prototype; it has not been independently checked against the new format. Use the [timed script with screen actions](MIDTERM_VIDEO_SCRIPT.md) for recording and this longer walkthrough for rehearsal. Live CourtListener search, a model-assisted feedback round, and three-round persistence/export checks passed through the API. Product scope is general U.S. case discovery; the repeatable demo topic is Fourth Amendment vehicle/container searches. Never describe keyword-only retrieval as an autonomous LLM agent.
 
 ## Prepare
 
@@ -21,16 +21,21 @@ Status: rehearsal plan, not a recorded or submitted video. Official video length
 7. Refresh and reopen the matter. Demonstrate retained history, feedback, and selections. Consent resets on refresh; review the mode and reaccept the disclosures before another external round.
 8. Change appearance/text size and refresh. Explain that these are explicit preferences; automatic behavioral learning is not implemented.
 
-## Suggested narration outline (adjust to official limit)
+## Required recording structure
 
-- 20 seconds: lawyers need to find cases and inspect why they matter; introduce the local-first workspace.
-- 40 seconds: create the synthetic matter, explain limited collection coverage, search.
-- 40 seconds: inspect a source passage and save a case independently of relevance.
-- 45 seconds: provide feedback, repeat search, inspect action history and unchanged filters.
-- 25 seconds: export, persistence, settings.
-- 35 seconds: actual implementation status, limitations, and the planned follow-up below.
+The section durations supplied by the user total 4:10. This replaces the previous 3:25 outline; the full rehearsal above does not need to fit into the one-minute product-demo segment.
 
-This totals approximately three minutes and twenty-five seconds. It is not a course-mandated limit. Describe observed live model actions, and label edited wait time or cached inputs. Show no keys, account IDs, private facts, or local credential files in the recording. State that one lead/combined or available opinion is read per case; separate opinions and subsequent treatment are not comprehensively checked.
+| Time | Section | Screen content |
+|---|---|---|
+| 0:00–0:10 | Introduction | Yinuo Zhao; individual project; Casework |
+| 0:10–0:40 | Pitch | Lawyer workflow and the problem being addressed |
+| 0:40–1:10 | Technology | React/TypeScript, FastAPI/Python, SQLite, CourtListener, GPT-4.1 mini/Responses API |
+| 1:10–2:10 | Code | Search endpoint, agent policy/evidence checks, source adapter |
+| 2:10–3:10 | Demo | Completed rounds, source passage, feedback trace, saved case, CSV |
+| 3:10–3:40 | Risks | Interpretation errors, missed cases, API limits; incomplete prototype |
+| 3:40–4:10 | Next steps | Reviewer assessment, candidate experiment, reliability and clean install |
+
+Use [MIDTERM_VIDEO_SCRIPT.md](MIDTERM_VIDEO_SCRIPT.md) for the complete narration and square-bracket actions. Pre-open the three code files and relevant symbols. Prepare two genuine completed rounds with feedback saved between them; confirm the second round used that feedback. Label the demo as completed history rather than an instantaneous live search. If using live footage instead, label shortened waits. Show no keys, account IDs, private facts, or local credential files in the recording. One lead/combined or available opinion is read per case; separate opinions and subsequent treatment are not comprehensively checked.
 
 ## Next steps to mention in the demo
 
@@ -46,11 +51,11 @@ Keep these items explicitly labeled as future work:
 - **Candidate shortlist:** compare up to five versus approximately twenty candidate metadata records per query without expanding full-opinion reading or source-request budgets.
 - **Potential research monitoring:** explore an opt-in **Watch this research** feature for new query matches or citations to saved cases. Begin with email alerts; consider webhook delivery if the additional hosting and reliability work is justified. This remains exploratory and is outside the midpoint scope; see the [monitoring plan](../PROJECT_TODO.md#potential-extension-research-monitoring).
 
-Optional extra closing line, if time permits (about ten seconds beyond the outline):
+Optional material for a longer presentation, outside the approximately four-minute script:
 
 > Another potential extension is research monitoring: notifying lawyers about new matching cases or citations to their saved cases through CourtListener alerts.
 
-The detailed tasks are in [PROJECT_TODO.md](../PROJECT_TODO.md#next-steps-from-faculty-feedback). These follow-up tasks do not add new midpoint recording prerequisites under the current product plan. Browser rehearsal and repository/video delivery remain open.
+The detailed tasks are in [PROJECT_TODO.md](../PROJECT_TODO.md#next-steps-from-faculty-feedback). The short script prioritizes the reviewer, retrieval experiment, and product reliability; there is no need to narrate every future item. These tasks do not add new midpoint recording prerequisites. Review of the revised recording and course submission remain open.
 
 Currently, each model search call receives up to five candidate records selected from CourtListener's relevance-ranked results, with available-text and unseen-case preferences. Five is an initial cost/latency setting, not a validated optimum. The planned experiment expands candidate metadata, not full-opinion reading: keep existing reading and request budgets, compare the five- and approximately twenty-candidate settings on the same public questions and filters, and record relevance judgments, newly discovered relevant cases, latency, and model usage/cost where available. Include relevant contrary cases in that assessment. This is future work; no improved relevance or comprehensive search is established.
 

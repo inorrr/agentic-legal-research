@@ -21,6 +21,8 @@ from urllib.parse import parse_qs, urlencode, urlsplit
 
 import httpx
 
+from .decision_identity import deduplicate_decisions, is_seen_decision, same_decision
+
 
 BASE = 'https://www.courtlistener.com'
 SEARCH_PATH = '/api/rest/v4/search/'
@@ -339,6 +341,19 @@ class CourtListenerSource:
                 'text_availability': 'unavailable' if missing else 'cached' if available else 'not_fetched',
                 'unavailable_opinion_ids': unavailable}
 
+    def _seen_case_metadata(self, excluded):
+        """Read known identities locally; never fetch opinions just to deduplicate."""
+        ids = sorted(value for value in excluded
+                     if isinstance(value, str) and re.fullmatch(r'cl-[1-9][0-9]*', value))
+        records = []
+        with self._db() as db:
+            for offset in range(0, len(ids), 500):
+                batch = ids[offset:offset + 500]
+                placeholders = ','.join('?' for _ in batch)
+                records.extend(json.loads(row[0]) for row in db.execute(
+                    f'SELECT body FROM source_cases WHERE id IN ({placeholders})', batch))
+        return records
+
     def search(self, query, court, date_from, date_to, excluded_ids=None, limit=5):
         if not isinstance(query, str) or not query.strip() or len(query) > 1200:
             raise ValueError('Search query must contain one to 1200 characters.')
@@ -353,7 +368,9 @@ class CourtListenerSource:
             parameters['court'] = court
         url = BASE + SEARCH_PATH + '?' + urlencode(parameters)
         excluded = set(excluded_ids or [])
+        seen_records = self._seen_case_metadata(excluded)
         found, visited = {}, set()
+        distinct = []
         usable_new = 0
         self.last_search = {'count': None, 'has_more': False, 'pages_examined': 0}
         while url and len(visited) < 25:
@@ -379,17 +396,26 @@ class CourtListenerSource:
                 # Cached search pages are keyed by the entire immutable query/filter URL.
                 if (court != 'all' and case['court'] != court) or not date_from <= case['decision_date'] <= date_to:
                     raise _error('filter_mismatch', 'A cached result does not match the fixed filters.')
-                found.setdefault(case['id'], {**case, **self._text_availability(case)})
+                found.setdefault(case['id'], {**case, **self._text_availability(case),
+                    'previously_seen_decision': case['id'] in excluded or any(
+                        same_decision(case, previous) for previous in seen_records)})
             url = page['next']
-            usable_new = sum(key not in excluded and case['text_status'] != 'unavailable' for key, case in found.items())
+            # Prefer an available record within a duplicate group, retaining each
+            # original identity rather than merging or relabeling opinion text.
+            distinct = deduplicate_decisions(sorted(found.values(),
+                key=lambda case: case['text_status'] == 'unavailable'))
+            usable_new = sum(not is_seen_decision(case, excluded) and case['text_status'] != 'unavailable'
+                             for case in distinct)
             self.last_search['has_more'] = bool(url) or usable_new > limit
             if usable_new >= limit:
                 break
         if url and len(visited) >= 25:
             self.last_search.update(has_more=True, stopped_reason='Stopped at the bounded pagination scan limit.')
-        ordered = sorted(found.values(), key=lambda case: (case['text_status'] == 'unavailable', case['id'] in excluded))
+        ordered = sorted(distinct, key=lambda case: (case['text_status'] == 'unavailable',
+                                                    is_seen_decision(case, excluded)))
         self.last_search['known_unavailable_count'] = sum(case['text_status'] == 'unavailable' for case in found.values())
-        self.actions.append({'tool':'courtlistener_search','detail':f"Searched CourtListener with fixed filters; examined {len(visited)} page(s), retained {len(found)} distinct candidates."})
+        self.last_search['duplicate_record_count'] = len(found) - len(distinct)
+        self.actions.append({'tool':'courtlistener_search','detail':f"Searched CourtListener with fixed filters; examined {len(visited)} page(s), retained {len(distinct)} decision candidates from {len(found)} source records after conservative duplicate grouping."})
         return [{**case, 'score': float(len(ordered)-index)}
                 for index, case in enumerate(ordered[:limit])]
 

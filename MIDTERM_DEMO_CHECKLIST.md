@@ -1,14 +1,14 @@
 # Midpoint Video and Working Repository
 
-The requested deliverables are a short video and a working repository. This is a proposed readiness checklist, not the official course rubric. Confirm deadlines, length, format, access, and whether local execution suffices.
+The requested deliverables are a short video and a working repository. The user supplied the updated video requirements on 2026-11-18: approximately four minutes covering introduction, pitch, technology, code, demo, risks, and next steps. A partial prototype is acceptable. Their section durations total 4:10. Deadlines and submission mechanics still need confirmation; the additional engineering checks below are project readiness checks, not newly imposed course requirements.
 
 **Demo 1 — work in progress:** [Watch the first demo](https://youtu.be/doyNzaxG2VA). The product is still incomplete and under active development. The user supplied this video on 2026-11-14; the recording has not been independently reviewed against the checklist, and course submission is not confirmed.
 
-## Current readiness (2026-11-13)
+## Current readiness (2026-11-18)
 
-Live CourtListener discovery, a model-assisted feedback round, and a third source-search round passed on a public passenger-belongings scenario. Source excerpts, CSV, request idempotency, and restart persistence were checked; 157 backend and 7 frontend tests pass, and the production UI builds. Product scope is broader U.S. case search; the demo topic is Fourth Amendment vehicle/container searches. **Not submission-ready yet:** browser demonstration, video, and repository delivery remain open. The user confirms a reviewer is available; the walkthrough, legal-quality assessment, and broader evaluation remain planned follow-up, not completed validation. See [validation](docs/VALIDATION.md), [walkthrough](docs/MIDTERM_WALKTHROUGH.md), and [owner inputs](docs/OWNER_INPUTS.md).
+Live CourtListener discovery, a model-assisted feedback round, and a third source-search round passed on a public passenger-belongings scenario. Source excerpts, CSV, request idempotency, and restart persistence were checked. The latest backend run passed 168 tests after the budget fix; the earlier seven frontend checks and production build passed. These are recorded results, not new runs today. Demo 1 and a public repository now exist; the last verified publication was `23b459c2c5cab69327c198d76fbbe545edb8ae3c`. **Still to confirm:** coverage of the new seven-section video format, the revision demonstrated, and actual course submission. The reviewer is available, but the walkthrough, legal-quality assessment, and broader evaluation remain follow-up work. See [validation](docs/VALIDATION.md), [timed script](docs/MIDTERM_VIDEO_SCRIPT.md), and [owner inputs](docs/OWNER_INPUTS.md).
 
-Checked implementation items below reflect API/source tests, not a completed screen recording.
+Checked implementation items below reflect API/source tests. The existing recording has not been independently reviewed; do not infer that it satisfies every checkbox.
 
 ## Working slice
 
@@ -33,44 +33,55 @@ A scaffold status screen alone does not meet the working-agent target. Label fix
 - [x] Credentials, private matters, and runtime databases are excluded.
 - [x] Tests and a real integration-run record are available.
 - [x] Architecture, data provenance, limitations, attribution, and license status are documented.
-- [ ] Intended remote/access is verified; submitted commit matches the video.
+- [x] Intended public repository/access verified during the 2026-11-14 publication.
+- [ ] Record and verify that the submitted commit matches the video; do not rely on the stale local Git HEAD.
 
-## Suggested video outline
+## Required video coverage
 
-Use this approximately three-minute-and-twenty-five-second sequence only if the actual assignment allows it:
+Follow the seven supplied sections. The target is approximately four minutes; the suggested section times add to 4:10. Use the [complete script with square-bracket actions](docs/MIDTERM_VIDEO_SCRIPT.md).
 
 | Time | Content |
 |---|---|
-| 0:00–0:20 | Problem, lawyer audience, and local-first product |
-| 0:20–1:00 | Research question, supported filters, real search |
-| 1:00–1:40 | Case explanation and source passage |
-| 1:40–2:25 | Feedback, Search again, action history |
-| 2:25–2:50 | Saved cases, CSV, persistence/settings if ready |
-| 2:50–3:25 | Implementation status, limitations, next steps |
+| 0:00–0:10 | Introduction: Yinuo Zhao, individual project, Casework |
+| 0:10–0:40 | Pitch: problem, lawyer audience, why it matters |
+| 0:40–1:10 | Technology: stack, GPT-4.1 mini, source and model APIs |
+| 1:10–2:10 | Code: endpoint → agent policy/evidence validation → source adapter |
+| 2:10–3:10 | Demo: actual completed rounds, evidence, feedback, saved cases and export |
+| 3:10–3:40 | Risks: legal interpretation, retrieval gaps, source limits |
+| 3:40–4:10 | Next steps: reviewer evaluation, shortlist comparison, reliability/install checks |
 
-Prioritize the working workflow over slides. No formal A/B/C study is required by this product plan. Explain actual outcomes, including no-new-result rounds.
+- [ ] Introduction identifies the individual developer and project (10 seconds).
+- [ ] Pitch explains the problem and why it matters (30 seconds).
+- [ ] Technology identifies the actual technologies, models, and tools (30 seconds).
+- [ ] Code walkthrough shows important implementation logic (one minute).
+- [ ] Product demo shows what currently works; a partial prototype is acceptable (one minute).
+- [ ] Risks describe remaining challenges or uncertainties (30 seconds).
+- [ ] Next steps identify concrete work before final submission (30 seconds).
+
+Pre-open three code files and bookmark the functions. Show source code during the code minute and the actual interface during the demo minute. Prepared completed rounds are acceptable demonstration material when clearly labeled; they are not evidence of instantaneous live retrieval. Keep the product explicitly incomplete. No formal A/B/C study is required by this product plan.
 
 ## Next steps to explain in the recording
 
-- [ ] Mention a documented comparison with existing tools and a short relevance-review guide as planned follow-up.
-- [ ] State that a reviewer is available, with the walkthrough and findings still pending; include measuring human reading, judgment, feedback, and correction effort.
-- [ ] Explain that final assessment will use reserved questions and frozen outputs, keeping evaluation judgments separate from search-steering feedback, and will assess actual discovery of relevant contrary cases.
-- [ ] Mention the planned candidate-shortlist experiment: compare up to five versus approximately twenty candidate metadata records per model search call, retaining bounded opinion reads and provider requests. Assess relevance, new discoveries, human effort, response time, and model usage/cost.
+Use the 30-second closing section for the concrete priorities in the script:
 
-These boxes track what the video explains, not completed experiments. See the speakable line in [the walkthrough](docs/MIDTERM_WALKTHROUGH.md#next-steps-to-mention-in-the-demo) and the [development tasks](PROJECT_TODO.md#next-steps-from-faculty-feedback). These follow-up tasks are not new midpoint recording prerequisites under the current product plan. Do not present improved relevance, completed legal review, or a larger implemented shortlist as established.
+- [ ] Reviewer walkthrough: assess explanation support and actual contrary-case discovery, and measure user effort; review findings remain pending.
+- [ ] Retrieval assessment: compare five versus approximately twenty candidate metadata records with bounded opinion reads and provider requests; document the workflow's relationship to existing tools.
+- [ ] Product reliability: improve failure recovery and verify a clean installation before final submission.
 
-Optional, if recording time permits: mention **Watch this research** as a potential later extension using CourtListener email alerts or webhooks for new matches/citations. A webhook version would require a reachable receiver; no monitoring capability is implemented or required for this demo. See the [monitoring next step](PROJECT_TODO.md#potential-extension-research-monitoring).
+These boxes track what the video explains, not completed experiments. The fuller [development tasks](PROJECT_TODO.md#next-steps-from-faculty-feedback), including a relevance guide, unused questions, frozen outputs, and separation of assessment from steering feedback, remain in the plan without requiring every detail in the short closing. These follow-up tasks are not new midpoint recording prerequisites. Do not present improved relevance, completed legal review, or a larger implemented shortlist as established.
+
+Leave **Watch this research** monitoring out of the approximately four-minute script so it does not displace the seven required sections. It remains a potential later extension using CourtListener alerts or webhooks, not an implemented capability or final-submission commitment. See the [monitoring next step](PROJECT_TODO.md#potential-extension-research-monitoring).
 
 ## Submission record
 
 - Official deadline/time zone: TBD
-- Video limit and format: TBD
+- Video target and coverage: approximately four minutes; seven sections above, supplied 2026-11-18. Suggested durations total 4:10. Exact hard cap and submission/file rules are not specified in the supplied text.
 - Video URL/file: [Demo 1 — work in progress](https://youtu.be/doyNzaxG2VA). The product is still incomplete.
 - Repository URL and branch: [inorrr/agentic-legal-research](https://github.com/inorrr/agentic-legal-research), `main`.
 - Demonstrated commit: TBD
-- Verified setup/check commands: README installation, pytest (157 passed), frontend test:transport (3 passed), test:source (4 passed), npm run build; local PDF and live CourtListener integration records in docs/VALIDATION.md. Browser test remains blocked at launch in this environment.
+- Verified setup/check commands: README installation, pytest (latest recorded run: 168 passed), frontend test:transport (3 passed), test:source (4 passed), npm run build; local PDF and live CourtListener integration records in docs/VALIDATION.md. These are earlier recorded checks; automated browser execution remains unverified.
 - Actual source coverage: CourtListener U.S. case search within user filters; specific Supreme Court/federal circuit choices or all available U.S. courts, including state courts. Six official Supreme Court PDFs remain an independent local demo. Neither source establishes exhaustive/current law.
-- Known missing verification/deliverables: independent browser/video review, additional live questions and pagination, professional review, fresh-checkout installation of the current revision, license selection, publication of current local changes, and confirmation that the submitted commit matches the video.
+- Known missing verification/deliverables: review/revision of the video against all seven sections, additional live questions and pagination, professional review, fresh-checkout installation, license selection, publication of any subsequent edits, and confirmation that the submitted commit matches the video.
 - Submission channel/confirmation: TBD
 
 See [PROJECT_TODO.md](PROJECT_TODO.md) for the full plan.

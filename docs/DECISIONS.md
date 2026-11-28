@@ -17,8 +17,8 @@
 - Broader coverage and live pagination checks. CourtListener authentication and actual limits are verified; public-distribution/product-access arrangements remain unresolved. See docs/DATA_SOURCE.md.
 - Reviewer walkthrough and findings; the user confirms a reviewer is available. Record relevant expertise and completed assessment before claiming professional validation.
 - Broader model evidence quality, feedback-driven repeat rounds, and cost evaluation. Initial model choice, credential integration, and live checks are complete as recorded below.
-- License (MIT proposed), application remote, release/install packaging.
-- Official midpoint/final deadlines, video duration, submission rules.
+- License (MIT proposed), release/install packaging, and local Git synchronization with the published application remote.
+- Official midpoint/final deadlines and submission rules. The approximately four-minute video target and seven required sections were supplied on 2026-11-18.
 
 ## Superseded
 
@@ -47,3 +47,59 @@ The user rejected six cases as sufficient product coverage. Implemented live Cou
 Keep **Fourth Amendment warrantless vehicle and container searches** as the midpoint demonstration/evaluation topic. The purse, arrested-driver, and motorcycle examples provide repeatable questions; they are not product restrictions. The six original Supreme Court PDFs remain fixtures and a local fallback. This supersedes earlier first-release wording that confined the entire product to one topic and six cases.
 
 CourtListener credentials and account limits are verified. Three live rounds, including a model-assisted feedback round, returned additional case identities. Exact text, export, idempotency, and server-restart persistence passed. Browser demonstration and professional assessment remain pending. Source quotas, incomplete opinions, and unverified subsequent treatment remain explicit limitations.
+
+## Updated midpoint video requirements — 2026-11-18
+
+Follow the user's supplied format: introduction 10 seconds, pitch 30 seconds, technology 30 seconds, code one minute, demo one minute, risks 30 seconds, and next steps 30 seconds. These allocations sum to 4:10 for an approximately four-minute video; a partial prototype is acceptable. This supersedes the earlier proposed 3:25 outline and unknown-duration notes. The project remains individual, so introduce Yinuo Zhao as the developer rather than inventing a team.
+
+Use three code areas: the search endpoint, agent policy/evidence validation, and CourtListener adapter. Keep the product demonstration to one minute using clearly identified completed rounds or honestly edited live waits. Do not imply that a changed query proves better legal relevance. The existing Demo 1 link stays labeled incomplete and has not been reviewed for compliance with this new format. See [MIDTERM_VIDEO_SCRIPT.md](MIDTERM_VIDEO_SCRIPT.md); deadlines and submission mechanics remain unconfirmed.
+
+
+## Final validation priorities — 2026-11-26
+
+The user accepted a focused revision in response to the latest faculty feedback. Keep the product architecture and scope. Promote the existing reviewer, candidate-list comparison, installation, and failure-handling work from midpoint next steps to core final-delivery tasks. Defer additional product features while this work is completed.
+
+Prepare three fresh synthetic questions plus an optional fourth; obtain reviewer approval and an independent reference set of supporting cases, relevant contrary cases, and irrelevant look-alikes. Compare first-five versus up-to-twenty candidates from the same frozen ordered source snapshot. The human shortlist task allows up to three fixed case selections/opinion openings per version, alternates version order, and records useful discoveries, known misses, contrary cases, and effort. Reference cases and review labels are not search inputs, and known-reference misses are not comprehensive recall.
+
+Keep the human comparison distinct from paired agent runs: five/twenty refers to candidate metadata, while three is a separate agent opinion-reading/final-output bound. Actual paired agent outputs and source passages are needed for explanation-support assessment; a reviewer packet without those outputs does not establish agent-quality improvement. Freeze inputs and outputs before final assessment and identify later diagnostic reading separately.
+
+Test README installation from a clean checkout of the stated revision and a simulated source outage on an uncached browser request. Record retained work, visible error, and recovery, distinguishing manual browser observations, automated browser checks, HTTP checks, and unit tests. Open the final presentation with a revealing observed comparison and actual passage, then summarize all questions, including ties or failures. The final video's duration, deadline, and submission mechanics remain unknown. See [FINAL_VALIDATION_PLAN.md](FINAL_VALIDATION_PLAN.md).
+
+
+## Reviewer intake and accepted revisions — 2026-11-27
+
+Treat the two submissions in reviews/ as reviewer feedback. The user clarified that “AI pilot” refers to Casework; do not infer AI authorship from that phrase or the CSV's original identifier. Preserve source files verbatim and document the working alias reviewer2.
+
+Adopt the exact revised wording approved by Reviewer 2 as question version 2, with the original wording archived. Reviewer 1 approved version 1; do not imply consensus on later wording or reference roles. Keep all filters, queries, budgets, and empty feedback/history unchanged. Question approval is now recorded and packet preparation can proceed without another approval round.
+
+Use Reviewer 2's 16-row reference sheet as an attributed initial set, with Reviewer 1's submitted table maintained separately. Source-check flags and disagreements remain explicit. Reference cases must not enter search prompts or be inserted into frozen lists. Reverse first-version order across the two reviewers, collect independent judgments in separate records, and discuss differences afterward. No actual walkthrough, model-explanation assessment, or candidate-list improvement is established by these preparatory submissions. See docs/REVIEW_INTAKE.md.
+
+
+## One final reviewer package — 2026-11-27
+
+The user requested consolidation of all remaining reviewer input. Preserve the original reading stage and collect its judgments before showing actual model explanations; put brief reference clarifications last. Each reviewer returns one consolidated response, with HTML exports only when that option is used. Record all six actual paired-run outcomes, including the partial token-limit failure; do not rerun for more favorable results.
+
+The user then supplied existing qualitative interface feedback from both reviewers: they like the core components and recommend less unnecessary text and clearer key actions. Remove the repeat interface walkthrough from reviewer requirements. Record the feedback as owner-reported without invented timings/transcripts, and plan UI simplification after preserving the evaluation baseline. Developer installation/failure checks remain separate. This is the last planned human assessment package; missing or ambiguous answers may require a short clarification.
+
+
+## Reviewer collection closed with complete Reviewer 2 evidence — 2026-11-27
+
+The owner has ended reviewer collection and supplied the complete Reviewer 2 response as the sole final submission. Reviewer 1's final assessment remains unavailable. No follow-up, replacement review, recruitment, or new interface task is required.
+
+Use all 18 Part A ratings, ten explanation assessments, and seven qualified reference responses. Preserve labels and separate source-check flags; some reviewer quotations/metadata need corrections, and reference PDF inspection is not established. Keep exact quote integrity distinct from explanation support. No final agreement score, comprehensive recall, causal effort benefit, or general list-size winner is justified.
+
+Keep the five-candidate default: both conditions yielded 8/9 reviewer-relevant selections, with different authorities on the delayed-search question. Prioritize faithful explanations and targeted evidence before widening the shortlist; then address duplicate decisions, finalization within budgets, and UI clarity. New product revisions receive developer checks without implying further reviewer validation. The final can lead with the Q3 authority comparison and Griffin source-versus-explanation mismatch. Complete remaining installation and visible simulated-outage checks independently of reviewer availability.
+
+## Post-review product hardening and evidence boundaries — 2026-11-27
+
+Retain five metadata candidates per search. Improve available context and claim-to-source associations before widening the list. New analysis points separate source accounts from analyst comparisons, carry same-case evidence references and attribution, and retain `legal_support_status=not_verified`. Structural checks and exact quotations must not be described as semantic entailment or legal validation.
+
+Group duplicate decisions only where court/date/full caption/shared citation agree and opinion types are compatible; keep original records and separate opinions intact. Repeated reads and completion reserves operate inside existing budgets. Preserve every original paired run and the complete reviewer response.
+
+Use the supplied interface feedback to simplify controls and previews while retaining visible provider disclosures. Verify the product directly in a disposable browser workspace. Record simulated source failures as simulations, HTTP assertions separately from visual observations, and blocked automated browser launch as blocked.
+
+Because local Git metadata does not identify all current edits, the new installation check uses an explicitly hashed working-tree source copy with fresh dependencies and corpus downloads. It cannot substitute for the eventual authorized published-commit checkout. Third-party notices and documented existing-tool comparisons are complete; choosing a project license, final publication, and coursework submission remain owner decisions.
+
+## Final delivery scope — 2026-11-28
+
+Apply the user's confirmed final requirements: push the completed implementation and all build/run dependencies, explain product/setup/design/external resources in README, and target about 3½ minutes covering problem, technology, code, a working demo, and risks. Preserve the midpoint recording separately. The owner authorizes the public repository update and final URL placement in roster K15 once a real final recording URL exists; retain J15 and leave H15 unchanged. No deadline is inferred. Original reviewer submissions and working reference/intake records remain local, with public attributed findings. License choice remains pending and no license is silently applied.

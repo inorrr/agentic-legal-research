@@ -24,3 +24,24 @@ export function isCourtListenerCase(item: CaseResult) {
   return item.retrieval_mode?.startsWith('courtlistener') || item.id.startsWith('cl-')
     || item.passages.some(passage => passage.section_number !== undefined);
 }
+
+export function sourcePreview(item: CaseResult, limit = 220) {
+  const passage = item.passages.find(entry => entry.text.trim());
+  if (!passage) return null;
+  const original = passage.text.trim();
+  const clipped = original.slice(0, limit);
+  const wordEnd = clipped.lastIndexOf(' ');
+  // Use only an exact source substring, never a generated synopsis or metadata.
+  const text = original.length > limit && wordEnd > limit / 2 ? clipped.slice(0, wordEnd).trimEnd() : clipped;
+  return { text, truncated: text.length < original.length, location: passageLocation(passage).label };
+}
+
+export function searchReadinessHint(options: Parameters<typeof canSearch>[0]) {
+  if (options.source === 'courtlistener') {
+    if (!options.courtlistenerAvailable) return 'CourtListener is not configured. Complete local token setup and restart the app.';
+    if (!options.consentSource) return 'Allow CourtListener access to enable search.';
+  } else if (!options.corpusCount) return 'Import the local opinions to enable search.';
+  if (options.useModel && !options.agentAvailable) return 'AI access is unavailable. Turn off AI assistance to use keyword search.';
+  if (options.useModel && !options.consentModel) return 'Allow OpenAI access, or turn off AI assistance.';
+  return '';
+}

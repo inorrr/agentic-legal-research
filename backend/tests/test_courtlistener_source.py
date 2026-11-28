@@ -74,6 +74,83 @@ def test_search_is_lazy_and_metadata_does_not_become_source_evidence(tmp_path):
         adapter.close()
 
 
+def duplicate_pair():
+    first, alias = case(1), case(2)
+    first.update(caseName='JJV v. State', citation=['17 So. 3d 881'])
+    alias.update(caseName='J.J.V. v. State', citation=['17 So.3d 881', '2009 WL 2949303'])
+    return first, alias
+
+
+def test_duplicate_decisions_do_not_consume_two_candidate_slots(tmp_path):
+    requests = []
+    first, alias = duplicate_pair()
+
+    def handler(request):
+        requests.append(request.url.path)
+        if request.url.path.endswith('/search/'):
+            return httpx.Response(200, json=page([first, alias, *[case(i) for i in range(3, 7)]]))
+        assert request.url.path.endswith('/opinions/1002/')
+        return httpx.Response(200, json=opinion(2))
+
+    adapter = source(tmp_path, handler)
+    try:
+        found = search(adapter)
+        assert [item['id'] for item in found] == ['cl-101', 'cl-103', 'cl-104', 'cl-105', 'cl-106']
+        assert found[0]['duplicate_records'][0]['id'] == 'cl-102'
+        assert adapter.last_search['duplicate_record_count'] == 1
+        assert adapter.metrics['api_requests'] == 1
+        # Grouping must never rebind a separately requested source identity.
+        full_alias = adapter.get_case('cl-102')
+        assert full_alias['id'] == 'cl-102'
+        assert full_alias['cluster_id'] == 102
+        assert full_alias['opinion_id'] == 1002
+        assert len(requests) == 2
+    finally:
+        adapter.close()
+
+
+def test_alias_of_previous_result_is_not_promoted_as_a_new_decision(tmp_path):
+    first, alias = duplicate_pair()
+
+    def handler(request):
+        records = [first] if request.url.params['q'] == 'first query' else [alias, case(3)]
+        return httpx.Response(200, json=page(records))
+
+    adapter = source(tmp_path, handler)
+    try:
+        assert search(adapter, query='first query')[0]['id'] == 'cl-101'
+        found = search(adapter, query='later query', excluded_ids={'cl-101'})
+        assert [item['id'] for item in found] == ['cl-103', 'cl-102']
+        assert found[1]['previously_seen_decision'] is True
+        assert adapter.metrics['api_requests'] == 2
+    finally:
+        adapter.close()
+
+
+def test_available_duplicate_is_preferred_without_transferring_opinion_text(tmp_path):
+    first, alias = duplicate_pair()
+
+    def handler(request):
+        if request.url.path.endswith('/search/'):
+            return httpx.Response(200, json=page([first, alias]))
+        if request.url.path.endswith('/opinions/1001/'):
+            return httpx.Response(200, json=opinion(text=' ', kind='020lead'))
+        return httpx.Response(200, json=opinion(2))
+
+    adapter = source(tmp_path, handler)
+    try:
+        assert search(adapter)[0]['id'] == 'cl-101'
+        with pytest.raises(SourceError, match='no usable opinion text'):
+            adapter.get_case('cl-101')
+        found = search(adapter)
+        assert len(found) == 1
+        assert found[0]['id'] == 'cl-102'
+        assert found[0]['duplicate_records'][0]['id'] == 'cl-101'
+        assert adapter.get_case('cl-102')['opinion_id'] == 1002
+    finally:
+        adapter.close()
+
+
 def test_reads_one_preferred_opinion_and_keeps_exact_text_sections(tmp_path):
     paths = []
     records = [case(opinions=[{'id': 2001, 'type': 'dissent'},

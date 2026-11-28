@@ -10,11 +10,20 @@ export interface Matter {
 export interface Passage {
   text: string; pdf_page?: number; section_number?: number; locator_label?: string;
   opinion_id?: number | string; source_url: string; opinion_scope: string;
+  evidence_id?: string;
+}
+export interface AnalysisPoint {
+  kind: 'case_facts' | 'court_reasoning' | 'comparison' | 'limitation';
+  text: string;
+  attribution: 'court' | 'party_argument' | 'quoted_authority' | 'syllabus' | 'separate_opinion' | 'analyst';
+  evidence_ids: string[];
 }
 export interface CaseResult {
   id: string; case_name: string; citation: string; court: string; court_name?: string; decision_date: string;
   source_url: string; summary: string; summary_kind?: string; passages: Passage[]; explanation: string;
   is_new?: boolean; explanation_kind?: string; retrieval_mode?: string; text_status?: string;
+  analysis_points?: AnalysisPoint[];
+  source_reference_status?: string; legal_support_status?: string;
 }
 export interface Feedback { relevance: 'relevant' | 'not_relevant'; reason: string }
 export interface Round {

@@ -18,3 +18,12 @@ data/*
 
 test-results/
 playwright-report/
+
+# Original reviewer submissions stay local; publish attributed summaries instead.
+reviews/*
+!reviews/README.md
+
+# Reviewer-derived working records are local; public findings are in docs/.
+examples/reviewer_evaluation/reference_cases.csv
+examples/reviewer_evaluation/reference_cases.reviewer1.json
+examples/reviewer_evaluation/review_intake.json

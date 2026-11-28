@@ -18,6 +18,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, model_validator
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 from .workspace import Workspace
+from .decision_identity import is_seen_decision
 
 ROOT = Path(__file__).resolve().parents[3]
 ALLOWED_ORIGINS = {'http://127.0.0.1:5173', 'http://localhost:5173', 'http://127.0.0.1:8000', 'http://localhost:8000'}
@@ -197,7 +198,7 @@ def create_app(data_dir: Path | None = None, ui_dir: Path | None = None, source_
                     'preferred_summary':store().settings()['preferred_summary']}, state['feedback'], seen, model=model, api_key=key)
                 result.update(source=source_name,request_id=options.request_id,id=str(uuid4()),number=len(state['rounds'])+1,created_at=now(),
                     feedback_snapshot=state['feedback'], settings_snapshot=store().settings())
-                result['results'] = [{**c,'is_new':c['id'] not in seen} for c in result['results']]
+                result['results'] = [{**c,'is_new':not is_seen_decision(c, seen)} for c in result['results']]
                 return store().round(matter_id,result)
             if source_name == 'courtlistener':
                 from .source_search import run_source_search

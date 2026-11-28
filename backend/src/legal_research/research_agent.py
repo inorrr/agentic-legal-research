@@ -6,14 +6,18 @@ validation establishes text provenance, not correctness of legal interpretation.
 from __future__ import annotations
 
 import json
+import copy
 import math
+import re
 import time
 from dataclasses import dataclass
 from datetime import date
 from types import SimpleNamespace
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
+
+from .decision_identity import is_seen_decision, same_decision
 
 
 SYSTEM = """You assist a lawyer with case discovery using the selected case source.
@@ -31,8 +35,21 @@ misattributing party arguments or separate opinions to the Court.
 Respect preferred_summary when supplied: concise means a short explanation; detailed
 means a fuller comparison within the same output limits. This affects presentation,
 not case eligibility, evidence standards, or explicit filters.
-Return at most three cases with a short explanation and one to three evidence_ids
-selected from read_case's evidence list. Do not transcribe or create quotations:
+Return at most three cases with two or three analysis_points per case. Separate
+the opinion's actual facts/reasoning from your comparison or a material limitation.
+Each point must select one to three evidence_ids from read_case; use at most three
+distinct evidence IDs per case. Include a source point (case_facts or court_reasoning)
+and an analyst point (comparison or limitation). Attribute source points explicitly:
+court, party_argument, quoted_authority, syllabus, or separate_opinion. Analyst points
+must be attributed to analyst, never presented as the court's own holding.
+Before writing, check the actual search sequence, location, timing, disposition,
+jurisdiction, and factual predicates in the delivered text. Never import the user's
+facts into the case: discussing a delayed search in another decision does not mean
+this court decided a delayed search. State missing facts or qualification as a
+limitation rather than filling gaps. Describe only what the cited passages establish;
+do not convert a conditional analogy into a categorical holding. Material differences
+belong in the comparison. A real quotation alone does not establish these conclusions.
+Do not transcribe or create quotations:
 the application copies exact original text for those IDs. Select passages that
 substantiate the explanation. Prefer the suggested majority_pdf_pages when available,
 while checking context because those pages may still mix opinion types. Evidence IDs
@@ -49,7 +66,9 @@ Search returns metadata only. Use precise legal keywords or phrases for discover
 full natural-language facts are not necessarily a useful keyword query. read_case
 fetches one identified lead/combined opinion when needed and returns query-ranked
 text sections. Supply section_numbers=[] to select up to three sections by query,
-or explicit section numbers to revisit known sections. Text-section numbers are
+including available factual and disposition context, or explicit section numbers
+to inspect other sections. Already delivered excerpts are not resent on repeat reads;
+reuse their IDs. Text-section numbers are
 application locators, never PDF pages or reporter pinpoints. Cite the opinion identity
 and respect its scope; combined opinions may include separate opinions or syllabi.
 Short procedural records, such as a denial without reasoning, do not establish a
@@ -72,6 +91,8 @@ class AgentLimits:
     output_tokens_per_call: int = 2000
     observed_token_stop: int = 24000
     context_characters: int = 120000
+    # Internal evaluation control. The product continues to use five by default.
+    candidate_limit: int = 5
 
 
 class SearchArgs(BaseModel):
@@ -92,11 +113,18 @@ class LiveReadArgs(BaseModel):
     section_numbers: list[int] = Field(max_length=3)
 
 
+class AnalysisPoint(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    kind: Literal['case_facts', 'court_reasoning', 'comparison', 'limitation']
+    text: str = Field(min_length=1, max_length=550)
+    attribution: Literal['court', 'party_argument', 'quoted_authority', 'syllabus', 'separate_opinion', 'analyst']
+    evidence_ids: list[str] = Field(min_length=1, max_length=3)
+
+
 class CaseAnswer(BaseModel):
     model_config = ConfigDict(extra='forbid')
     case_id: str = Field(min_length=1, max_length=160)
-    explanation: str = Field(min_length=1, max_length=1800)
-    evidence_ids: list[str] = Field(min_length=1, max_length=3)
+    analysis_points: list[AnalysisPoint] = Field(min_length=2, max_length=3)
 
 
 class Answer(BaseModel):
@@ -186,7 +214,11 @@ def _search_result_for_model(case: dict, *, live=False) -> dict:
 
 
 def _select_sections(case: dict, query: str, numbers: list[int]) -> list[dict]:
-    """Rank source sections locally; fetching full text is the source's job."""
+    """Select query evidence plus factual/disposition context when identifiable.
+
+    Cue matching is navigation, not verified attribution or legal interpretation.
+    Explicit section requests retain their original order and validation.
+    """
     from .corpus import terms
     sections = case.get('sections', [])
     if numbers:
@@ -200,7 +232,25 @@ def _select_sections(case: dict, query: str, numbers: list[int]) -> list[dict]:
     def order(section):
         matched = len(keywords.intersection(terms(section['text'])))
         return (-matched, section['section_number'])
-    return sorted(sections, key=order)[:3]
+    ranked = sorted(sections, key=order)
+    selected = ranked[:1]
+    # Facts and disposition can contain fewer query words than quoted rules.
+    # Include their context instead of returning three near-identical rule passages.
+    cues = (
+        r'\b(?:following facts|facts and procedural|factual background|record reveals|'
+        r'police (?:then|subsequently)|officers (?:then|subsequently)|at (?:the|that) time)\b',
+        r'\b(?:we (?:affirm|reverse|vacate|remand|conclude|hold)|'
+        r'judgment (?:is|of)|order (?:is|of)|for (?:these|the foregoing) reasons)\b',
+    )
+    for pattern in cues:
+        available = [section for section in ranked if section not in selected]
+        scored = [(len(re.findall(pattern, section['text'], re.I)), section) for section in available]
+        if scored:
+            score, section = max(scored, key=lambda item: (item[0], -order(item[1])[0], -item[1]['section_number']))
+            if score:
+                selected.append(section)
+    selected.extend(section for section in ranked if section not in selected)
+    return selected[:3]
 
 
 def _section_evidence(case_id: str, section: dict) -> list[dict]:
@@ -229,6 +279,71 @@ def _section_evidence(case_id: str, section: dict) -> list[dict]:
             'text_kind': 'source_normalized_text',
         })
     return evidence
+
+
+VALIDATION_HINTS = {
+    'invalid_answer_shape': 'Return an object containing only a cases list with at most three items.',
+    'invalid_case_shape': 'Use the required case_id and two or three analysis_points with valid kinds, attribution, text, and evidence_ids.',
+    'unknown_case': 'Use only a case_id from the delivered sources.',
+    'duplicate_case': 'Return each case_id once.',
+    'missing_source_or_comparison': 'Include a source fact/reasoning point and a separate comparison or limitation.',
+    'empty_or_duplicate_reference': 'Use nonempty text and do not repeat an evidence ID within a point.',
+    'analyst_attribution_mismatch': 'Comparison/limitation points must be analyst; source points must use a source attribution.',
+    'party_argument_as_reasoning': 'Do not label a party argument as court reasoning.',
+    'undelivered_or_wrong_case_evidence': 'Every evidence ID must have been delivered for this same case.',
+    'source_scope_attribution_mismatch': 'A known dissent, concurrence, or syllabus cannot be attributed to the court.',
+    'too_many_case_passages': 'Use at most three DISTINCT evidence IDs across all points for each case; points may share IDs.',
+    'correction_did_not_finalize': 'The correction must return a final structured answer without tool calls.',
+}
+
+
+class AnalysisValidationError(ValueError):
+    """Only fixed codes may leave the validation boundary; no model text/errors."""
+
+    def __init__(self, code):
+        self.code = code if code in VALIDATION_HINTS else 'invalid_case_shape'
+        super().__init__(self.code)
+
+
+def _validate_analysis(proposed: CaseAnswer, evidence_registry: dict[str, dict]):
+    """Bind every displayed point to delivered, same-case evidence.
+
+    These structural checks do not establish entailment or verify model-supplied
+    attribution. Clear separate-opinion metadata can reject a conflicting label;
+    mixed/unsegmented text still requires source inspection by the lawyer.
+    """
+    kinds = {point.kind for point in proposed.analysis_points}
+    if not kinds.intersection({'case_facts', 'court_reasoning'}) or not kinds.intersection({'comparison', 'limitation'}):
+        raise AnalysisValidationError('missing_source_or_comparison')
+    passages, points, used_evidence = [], [], set()
+    for point in proposed.analysis_points:
+        if not point.text.strip() or len(point.evidence_ids) != len(set(point.evidence_ids)):
+            raise AnalysisValidationError('empty_or_duplicate_reference')
+        analyst = point.kind in {'comparison', 'limitation'}
+        if analyst != (point.attribution == 'analyst'):
+            raise AnalysisValidationError('analyst_attribution_mismatch')
+        if point.kind == 'court_reasoning' and point.attribution == 'party_argument':
+            raise AnalysisValidationError('party_argument_as_reasoning')
+        for evidence_id in point.evidence_ids:
+            evidence = evidence_registry.get(evidence_id)
+            if evidence is None or evidence['case_id'] != proposed.case_id:
+                raise AnalysisValidationError('undelivered_or_wrong_case_evidence')
+            scope = str(evidence.get('opinion_scope') or '').lower()
+            if point.attribution == 'court' and scope in {
+                'dissent', 'dissenting_opinion', 'concurrence', 'concurring_opinion',
+                'separate_opinion', 'syllabus',
+            }:
+                raise AnalysisValidationError('source_scope_attribution_mismatch')
+            if evidence_id not in used_evidence:
+                used_evidence.add(evidence_id)
+                passages.append({key: value for key, value in evidence.items() if key != 'case_id'})
+        points.append(point.model_dump())
+    if len(used_evidence) > 3:
+        raise AnalysisValidationError('too_many_case_passages')
+    labels = {'case_facts':'Case facts', 'court_reasoning':'Source reasoning',
+              'comparison':'Comparison', 'limitation':'Limitation'}
+    explanation = '\n'.join(f"{labels[point.kind]}: {point.text}" for point in proposed.analysis_points)
+    return points, passages, explanation
 
 
 def _source_failure(error: Exception) -> tuple[dict, str]:
@@ -316,6 +431,8 @@ def run_research(corpus, matter, feedback, seen_ids, model, api_key, *,
     Raw provider exceptions are never returned. Model choice is explicit.
     """
     limits = limits or AgentLimits()
+    if type(limits.candidate_limit) is not int or limits.candidate_limit not in {5, 20}:
+        raise ValueError('Candidate limit must be five or twenty')
     if not model or not api_key:
         raise ValueError('Model and API credentials must be configured before agent use')
     if not (1 <= limits.model_calls <= 6 and 1 <= limits.tool_calls <= 8 and 0 < limits.seconds <= 90):
@@ -328,7 +445,13 @@ def run_research(corpus, matter, feedback, seen_ids, model, api_key, *,
     start = _clock()
     actions: list[dict] = []
     candidates: dict[str, dict] = {}
+    candidate_searches: list[dict] = []
     delivered_evidence: dict[str, dict] = {}
+    read_snapshots: dict[str, dict] = {}
+    retained_cases: dict[str, dict] = {}
+    unresolved_case_ids: set[str] = set()
+    validation_codes: list[str] = []
+    correction_messages: list[dict] | None = None
     queries: list[str] = []
     counts = {'model_calls': 0, 'tool_calls': 0, 'input_tokens': 0, 'output_tokens': 0,
               'model_cost_usd': None, 'cost_note': 'Not estimated; no verified pricing configured.'}
@@ -343,24 +466,51 @@ def run_research(corpus, matter, feedback, seen_ids, model, api_key, *,
     task['previously_seen_case_ids'] = sorted(seen_ids)
     messages: list[Any] = [{'role': 'user', 'content': json.dumps(task, ensure_ascii=False)}]
 
+    def finalization_messages():
+        # The final answer needs task + sources, not repeated tool transcripts.
+        # Keep all delivered evidence verbatim, with its identity and scope.
+        read_ids = sorted({item['case_id'] for item in delivered_evidence.values()})
+        payload = {'task': task, 'queries': queries, 'read_cases': [
+            {'case': _search_result_for_model(candidates[case_id], live=live),
+             'evidence': [item for item in delivered_evidence.values() if item['case_id'] == case_id]}
+            for case_id in read_ids],
+            'instruction': 'Finalize from these delivered source excerpts. No other source text was inspected. Classifications and comparisons remain model judgments, not verified legal conclusions.'}
+        return [{'role':'user', 'content':json.dumps(payload, ensure_ascii=False, separators=(',', ':'))}]
+
     def result(status, reason, cases=None, error=None):
+        if cases is None and retained_cases:
+            cases = list(retained_cases.values())
+            if status == 'failed':
+                status = 'partial'
+            reason += ' Previously validated case explanations are retained.'
         metrics = {**counts, 'elapsed_ms': round((_clock()-start)*1000)}
         if live:
             metrics.update({f'source_{key}': value for key, value in getattr(corpus, 'metrics', {}).items()
                             if key in {'api_requests', 'cache_hits'} and type(value) is int})
         body = {'mode': 'openai_agent', 'status': status, 'query': '\n'.join(queries),
                 'results': cases or [], 'actions': actions, 'stop_reason': reason,
-                'metrics': metrics}
+                'metrics': metrics, 'candidate_limit': limits.candidate_limit,
+                'opinion_read_limit': 3,
+                'read_case_ids': sorted({item['case_id'] for item in delivered_evidence.values()}),
+                'candidate_searches': candidate_searches}
         if live:
             body['source'] = 'courtlistener'
         if error is not None:
             body['error'] = error
         return body
 
+    def validation_result():
+        return result('partial' if retained_cases else 'failed',
+                      'Some case explanations failed source-reference checks; only validated cases are shown.'
+                      if retained_cases else 'Evidence validation failed; no model explanations were published.',
+                      list(retained_cases.values()),
+                      {'category':'evidence_validation_failed', 'validation_codes':sorted(set(validation_codes))})
+
     def source_policy():
         read_ids = {item['case_id'] for item in delivered_evidence.values()}
         unread = [case for key, case in candidates.items()
-                  if key not in read_ids and case.get('text_status') != 'unavailable']
+                  if key not in read_ids and case.get('text_status') != 'unavailable'
+                  and not any(same_decision(case, candidates[read_id]) for read_id in read_ids)]
         request_budget = getattr(corpus, 'request_budget', None) if live else None
         requests_used = getattr(corpus, 'metrics', {}).get('api_requests') if live else None
         remaining = (max(0, request_budget-requests_used)
@@ -387,13 +537,27 @@ def run_research(corpus, matter, feedback, seen_ids, model, api_key, *,
             remaining = limits.seconds - (_clock()-start)
             if remaining <= 0:
                 return result('partial', 'Round time budget exhausted; no unverified explanation published.')
-            if len(json.dumps(messages, default=_dump, ensure_ascii=False)) > limits.context_characters:
-                return result('partial', 'Context budget exhausted; no unverified explanation published.')
             if counts['input_tokens']+counts['output_tokens'] >= limits.observed_token_stop:
                 return result('partial', 'Observed token budget reached; no further model call made.')
-            counts['model_calls'] += 1
             finish_now, read_before_search, remaining_requests, _ = source_policy()
-            finish_now = finish_now or index == limits.model_calls-1
+            finish_now = finish_now or index == limits.model_calls-1 or correction_messages is not None
+            transcript_characters = len(json.dumps(messages, default=_dump, ensure_ascii=False))
+            # Reserve a response before repeated growing inputs spend the observed
+            # token allowance. This is a conservative heuristic, not a dollar cap.
+            estimated_request_tokens = (transcript_characters + len(SYSTEM) + len(LIVE_INSTRUCTIONS)) // 3 + limits.output_tokens_per_call
+            reserve_finalization = bool(delivered_evidence) and (
+                counts['input_tokens'] + counts['output_tokens'] + 2 * estimated_request_tokens >= limits.observed_token_stop
+                or transcript_characters > limits.context_characters
+                or counts['tool_calls'] >= limits.tool_calls
+                or remaining <= min(20.0, limits.seconds / 3))
+            if reserve_finalization and not finish_now:
+                actions.append({'tool':'finalization_reserve', 'detail':'Stopped further retrieval to reserve the remaining round budget for a source-linked answer.'})
+                finish_now = True
+            request_messages = (correction_messages if correction_messages is not None else
+                                finalization_messages() if finish_now and delivered_evidence else messages)
+            if len(json.dumps(request_messages, default=_dump, ensure_ascii=False)) > limits.context_characters:
+                return result('partial', 'Context budget exhausted; no unverified explanation published.')
+            counts['model_calls'] += 1
             instructions = SYSTEM + (LIVE_INSTRUCTIONS if live else '')
             if live and task.get('search_query'):
                 instructions += '\nUse the explicit search_query as your starting search query; retain court/date constraints and refine later only using evidence and feedback.'
@@ -404,7 +568,7 @@ def run_research(corpus, matter, feedback, seen_ids, model, api_key, *,
                 instructions += f'\nRemaining uncached source requests this round: {remaining_requests}. Cached reads cost no source request.'
             try:
                 response = _client.responses.create(
-                    model=model, instructions=instructions, input=messages, tools=LIVE_TOOLS if live else TOOLS,
+                    model=model, instructions=instructions, input=request_messages, tools=LIVE_TOOLS if live else TOOLS,
                     tool_choice=('none' if finish_now else {'type':'function', 'name':'read_case'}
                                  if read_before_search else 'auto'),
                     parallel_tool_calls=False, store=False, include=['reasoning.encrypted_content'],
@@ -426,6 +590,11 @@ def run_research(corpus, matter, feedback, seen_ids, model, api_key, *,
             output = _field(response, 'output', [])
             calls = [item for item in output if _field(item,'type') == 'function_call']
             if calls:
+                if correction_messages is not None:
+                    validation_codes.append('correction_did_not_finalize')
+                    actions.append({'tool':'verify_quotes', 'detail':'Correction requested tool use instead of a final answer.',
+                                    'validation_codes':['correction_did_not_finalize']})
+                    return validation_result()
                 if counts['tool_calls']+len(calls) > limits.tool_calls:
                     return result('partial', 'Tool-call budget exhausted; no unverified explanation published.')
                 messages.extend(_dump(item) for item in output)
@@ -454,9 +623,9 @@ def run_research(corpus, matter, feedback, seen_ids, model, api_key, *,
                             args = SearchArgs.model_validate_json(_field(call, 'arguments'))
                             extra = {'excluded_ids': set(seen_ids) | set(candidates)} if live else {}
                             found = corpus.search(args.query, court=matter['court'],
-                                                  date_from=matter['date_from'], date_to=matter['date_to'], limit=5, **extra)
+                                                  date_from=matter['date_from'], date_to=matter['date_to'], limit=limits.candidate_limit, **extra)
                             # The source adapter is not trusted to enforce constraints alone.
-                            found = [case for case in found if _in_scope(case,matter)][:5]
+                            found = [case for case in found if _in_scope(case,matter)][:limits.candidate_limit]
                             for case in found:
                                 if not live:
                                     case['majority_pdf_pages'] = _majority_pages(corpus.get_case(case['id']))
@@ -480,24 +649,47 @@ def run_research(corpus, matter, feedback, seen_ids, model, api_key, *,
                                         tool_result['discovery']['retry_after_seconds'] = pagination_diagnostic['retry_after_seconds']
                                     tool_result['discovery']['instruction'] = 'Discovery was incomplete. You may read available cached opinions; uncached requests remain subject to source limits.'
                                     actions.append({'tool':'source_pagination','detail':pagination_stop_reason + ' Cached opinion reads may still be available.'})
+                            # Freeze exactly the compact metadata delivered on this call;
+                            # later reads must not mutate the recorded candidate pool.
+                            candidate_searches.append({
+                                'query': args.query,
+                                'candidate_limit': limits.candidate_limit,
+                                'filters': {key: matter[key] for key in ('court', 'date_from', 'date_to')},
+                                'cases': copy.deepcopy(tool_result['cases']),
+                                'discovery': copy.deepcopy(tool_result.get('discovery', {})),
+                            })
                             actions.append({'tool':name,'detail': f'Query: {args.query}. Found {len(found)} in-scope cases; filters unchanged.'})
                         elif name == 'read_case':
                             args = (LiveReadArgs if live else ReadArgs).model_validate_json(_field(call,'arguments'))
                             if args.case_id not in candidates:
                                 raise ValueError('Case must first be found in a scoped search')
+                            read_ids = {item['case_id'] for item in delivered_evidence.values()}
+                            duplicate_of = next((case_id for case_id in read_ids if case_id != args.case_id
+                                                 and same_decision(candidates[case_id], candidates[args.case_id])), None)
+                            if duplicate_of:
+                                tool_result = {'case_id':args.case_id, 'duplicate_of':duplicate_of,
+                                               'instruction':'This metadata matches an already read decision. Use the original case ID and its delivered evidence; do not count it twice or transfer evidence to this record.'}
+                                actions.append({'tool':'duplicate_decision', 'detail':f'Skipped {args.case_id}; matching decision already read as {duplicate_of}.'})
+                                messages.append({'type':'function_call_output','call_id':_field(call,'call_id'),
+                                                 'output':json.dumps(tool_result, ensure_ascii=False, separators=(',', ':'))})
+                                continue
                             if live and candidates[args.case_id].get('text_status') == 'unavailable':
                                 from .courtlistener import SourceError
                                 raise SourceError('opinion_text_missing', 'This source record has no usable cached opinion text.')
-                            case = corpus.get_case(args.case_id)
+                            case = read_snapshots.get(args.case_id)
+                            if case is None:
+                                case = corpus.get_case(args.case_id)
                             if not case or case.get('id') != args.case_id or not _in_scope(case,matter):
                                 raise ValueError('Case is outside the matter scope')
+                            read_snapshots[args.case_id] = case
+                            existing_ids = set(delivered_evidence)
                             if live:
                                 sections, evidence = [], []
                                 for section in _select_sections(case, args.query, args.section_numbers):
                                     excerpts = _section_evidence(args.case_id, section)
                                     for excerpt in excerpts:
                                         delivered_evidence[excerpt['evidence_id']] = excerpt
-                                    evidence.extend({key: excerpt[key] for key in ('evidence_id','section_number','opinion_id','text')} for excerpt in excerpts)
+                                    evidence.extend({key: excerpt[key] for key in ('evidence_id','section_number','opinion_id','text')} for excerpt in excerpts if excerpt['evidence_id'] not in existing_ids)
                                     sections.append({key: section[key] for key in ('section_number','opinion_id','opinion_scope','source_url','locator_label')})
                                 total_characters = len(case.get('canonical_text', '')) or sum(len(section['text']) for section in case.get('sections', []))
                                 short = total_characters < 500
@@ -507,7 +699,8 @@ def run_research(corpus, matter, feedback, seen_ids, model, api_key, *,
                                 tool_result = {'case_id':args.case_id,'sections':sections,'evidence':evidence,
                                                'available_section_numbers':[section['section_number'] for section in case.get('sections', [])][:200],
                                                'total_sections':len(case.get('sections', [])), 'full_text_characters':total_characters,
-                                               'short_record':short, 'selection':'explicit_sections' if args.section_numbers else 'query_overlap',
+                                               'short_record':short, 'selection':'explicit_sections' if args.section_numbers else 'query_with_factual_and_disposition_context',
+                                               'previously_delivered_evidence_ids':[item['evidence_id'] for item in delivered_evidence.values() if item['case_id'] == args.case_id and item['evidence_id'] in existing_ids],
                                                'warning':'Exact excerpts of normalized source text. Text sections are application locators, not reporter pages. Opinion scope must be checked; short procedural records do not establish substantive holdings. Select evidence_ids, do not transcribe.'}
                                 actions.append({'tool':name,'detail':f'Read {len(sections)} text sections from {args.case_id}; {total_characters} characters in the opinion snapshot.' + (' Short source record; assess its limited substance.' if short else '')})
                             else:
@@ -519,12 +712,15 @@ def run_research(corpus, matter, feedback, seen_ids, model, api_key, *,
                                         excerpts = _page_evidence(args.case_id, item)
                                         for excerpt in excerpts:
                                             delivered_evidence[excerpt['evidence_id']] = excerpt
-                                        evidence.extend({key: excerpt[key] for key in ('evidence_id','pdf_page','text')} for excerpt in excerpts)
+                                        evidence.extend({key: excerpt[key] for key in ('evidence_id','pdf_page','text')} for excerpt in excerpts if excerpt['evidence_id'] not in existing_ids)
                                         pages.append({'pdf_page':page['pdf_page'], 'opinion_scope':item['opinion_scope'],
                                                       'source_url':item['source_url'], 'full_text_characters':len(page['text']),
                                                       'delivered_characters':len(item['text']), 'truncated':len(page['text'])>len(item['text'])})
                                 tool_result = {'case_id':args.case_id,'pages':pages,'evidence':evidence,'warning':'Exact excerpts are the only delivered page text; later text may be truncated. Unsegmented opinion types: do not assume majority reasoning. Select evidence_ids, do not transcribe.'}
                                 actions.append({'tool':name,'detail': f'Read {len(pages)} bounded PDF pages from {args.case_id}.'})
+                            if not evidence:
+                                tool_result['instruction'] = 'No new excerpts in this request. Reuse delivered evidence IDs, read different sections/pages if essential, or finalize.'
+                                actions.append({'tool':'repeat_read_guard', 'detail':f'No repeated source text or new retrieval for already delivered excerpts from {args.case_id}.'})
                         else:
                             raise ValueError('Unknown tool')
                     except (ValueError, KeyError, TypeError, ValidationError):
@@ -554,37 +750,81 @@ def run_research(corpus, matter, feedback, seen_ids, model, api_key, *,
                     messages.append({'type':'function_call_output','call_id':_field(call,'call_id'),
                                      'output':json.dumps(tool_result, ensure_ascii=False, separators=(',', ':'))})
                 continue
+            issues = []
+            raw_cases = []
             try:
-                answer = Answer.model_validate_json(_field(response, 'output_text', ''))
-                validated = []
-                used = set()
-                for proposed in answer.cases:
-                    if proposed.case_id in used or proposed.case_id not in candidates:
-                        raise ValueError('Unknown or duplicate case')
-                    case = candidates[proposed.case_id]
-                    passages = []
-                    if len(set(proposed.evidence_ids)) != len(proposed.evidence_ids):
-                        raise ValueError('Duplicate evidence reference')
-                    for evidence_id in proposed.evidence_ids:
-                        evidence = delivered_evidence.get(evidence_id)
-                        if evidence is None or evidence['case_id'] != proposed.case_id:
-                            raise ValueError('Evidence reference was not delivered for this case')
-                        # Copy source-owned text; generated strings never become quotations.
-                        passages.append({key: value for key, value in evidence.items() if key != 'case_id'})
+                answer = json.loads(_field(response, 'output_text', ''))
+                if not isinstance(answer, dict) or set(answer) != {'cases'} or not isinstance(answer['cases'], list) or len(answer['cases']) > 3:
+                    raise ValueError('Invalid envelope')
+                raw_cases = answer['cases']
+            except (ValueError, TypeError):
+                issues.append({'code':'invalid_answer_shape'})
+            used = set()
+            for case_index, raw_case in enumerate(raw_cases):
+                try:
+                    proposed = CaseAnswer.model_validate(raw_case)
+                    if proposed.case_id not in candidates:
+                        raise AnalysisValidationError('unknown_case')
+                    if proposed.case_id in used:
+                        raise AnalysisValidationError('duplicate_case')
                     used.add(proposed.case_id)
-                    validated.append({**case,'explanation':proposed.explanation,'passages':passages,
-                                      'is_new':proposed.case_id not in seen_ids,
+                    case = candidates[proposed.case_id]
+                    if any(case_id != proposed.case_id and same_decision(case, kept)
+                           for case_id, kept in retained_cases.items()):
+                        actions.append({'tool':'duplicate_decision', 'detail':f'Omitted duplicate decision record {proposed.case_id} from final results.'})
+                        continue
+                    points, passages, explanation = _validate_analysis(proposed, delivered_evidence)
+                    retained_cases[proposed.case_id] = {**case,'explanation':explanation,'analysis_points':points,'passages':passages,
+                                      'is_new':not is_seen_decision(case, seen_ids),
+                                      'source_reference_status':'checked', 'legal_support_status':'not_verified',
                                       'explanation_kind':'model_generated_source_referenced_not_legally_validated',
-                                      'treatment_status':'not_checked'})
-                actions.append({'tool':'verify_quotes','detail':f'Resolved delivered evidence references into exact source text for {len(validated)} case explanations. Legal support still requires review.'})
-                if source_diagnostic is not None:
-                    return result('partial', source_stop_reason + ' Results use only evidence read before retrieval stopped.', validated, source_diagnostic)
-                if pagination_diagnostic is not None:
-                    return result('partial', pagination_stop_reason + ' Results use the source evidence that was available; discovery was incomplete.', validated, pagination_diagnostic)
-                return result('completed', 'Agent completed its bounded research round.' if validated else 'Agent found no sufficiently supported case to present.', validated)
-            except (ValueError, TypeError, ValidationError):
-                actions.append({'tool':'verify_quotes','detail':'Rejected final output containing invalid or unread evidence.'})
-                return result('failed','Evidence validation failed; no model explanations were published.')
+                                      'treatment_status':'not_checked'}
+                    unresolved_case_ids.discard(proposed.case_id)
+                except AnalysisValidationError as error:
+                    issues.append({'item_index':case_index, 'code':error.code})
+                except (ValueError, TypeError, ValidationError):
+                    issues.append({'item_index':case_index, 'code':'invalid_case_shape'})
+                if issues and issues[-1].get('item_index') == case_index:
+                    # Only source-known IDs are safe to include in a diagnostic;
+                    # never echo an invented ID, arbitrary model text, or exception.
+                    rejected_id = raw_case.get('case_id') if isinstance(raw_case, dict) else None
+                    if isinstance(rejected_id, str) and rejected_id in candidates:
+                        issues[-1]['case_id'] = rejected_id
+                        if rejected_id not in retained_cases:
+                            unresolved_case_ids.add(rejected_id)
+            if issues:
+                codes = sorted({issue['code'] for issue in issues})
+                validation_codes.extend(codes)
+                actions.append({'tool':'verify_quotes', 'detail':'Omitted case proposals that failed source-reference or attribution-structure checks.',
+                                'validation_codes':codes, 'retained_case_count':len(retained_cases)})
+                # One correction only, using the same source text and all existing
+                # call/time/token/context limits. Never fetch new evidence to repair.
+                if correction_messages is None and delivered_evidence and index + 1 < limits.model_calls:
+                    candidate_correction = finalization_messages()
+                    candidate_correction.append({'role':'user', 'content':json.dumps({
+                        'correction_required':True, 'rejected_items':issues,
+                        'requirements':{code:VALIDATION_HINTS[code] for code in codes},
+                        'accepted_case_ids':list(retained_cases),
+                        'instruction':'Return corrected case proposals using only delivered evidence. Omit a case if support is insufficient. Do not use tools. Keep previously accepted cases or omit them; their validated versions remain retained.',
+                    }, separators=(',', ':'))})
+                    correction_characters = len(json.dumps(candidate_correction, ensure_ascii=False))
+                    estimated_tokens = (correction_characters + len(SYSTEM) + (len(LIVE_INSTRUCTIONS) if live else 0)) // 3 + limits.output_tokens_per_call
+                    if (limits.seconds - (_clock() - start) > 0 and
+                            correction_characters <= limits.context_characters and
+                            counts['input_tokens'] + counts['output_tokens'] + estimated_tokens < limits.observed_token_stop):
+                        correction_messages = candidate_correction
+                        actions.append({'tool':'correct_answer', 'detail':'Requested one correction using existing sources within the remaining round limits.'})
+                        continue
+                return validation_result()
+            validated = list(retained_cases.values())
+            actions.append({'tool':'verify_quotes','detail':f'Resolved delivered evidence references into exact source text for {len(validated)} case explanations. Legal support still requires review.'})
+            if source_diagnostic is not None:
+                return result('partial', source_stop_reason + ' Results use only evidence read before retrieval stopped.', validated, source_diagnostic)
+            if pagination_diagnostic is not None:
+                return result('partial', pagination_stop_reason + ' Results use the source evidence that was available; discovery was incomplete.', validated, pagination_diagnostic)
+            if correction_messages is not None and (not raw_cases or unresolved_case_ids):
+                return validation_result()
+            return result('completed', 'Agent completed its bounded research round.' if validated else 'Agent found no sufficiently supported case to present.', validated)
         return result('partial', 'Model-call budget exhausted; no unverified explanation published.')
     finally:
         if owned_client and _client is not None:

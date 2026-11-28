@@ -134,3 +134,27 @@ def test_cloud_round_persistence_without_network(client,monkeypatch):
     assert response.json()['mode']=='openai_agent'
     assert client.get(f'/api/matters/{mid}').json()['rounds'][0]['status']=='failed'
     assert agent.call_args.args[1]['preferred_summary']=='concise'
+
+
+def test_model_round_preserves_duplicate_decision_seen_state(client, monkeypatch):
+    """The persistence boundary must not relabel an observed alias as new."""
+    mid = matter(client)
+    path = f'/api/matters/{mid}'
+    first = client.post(path + '/search', json={}).json()
+    original = first['results'][0]
+    alias = {**original, 'id': 'synthetic-alias',
+             'duplicate_records': [{'id': original['id']}], 'is_new': False}
+    genuinely_new = {**original, 'id': 'synthetic-new', 'is_new': True}
+    monkeypatch.setenv('OPENAI_API_KEY', 'synthetic-test-not-a-key')
+    monkeypatch.setenv('OPENAI_MODEL', 'synthetic-test-model')
+    answer = {'results': [alias, genuinely_new], 'actions': [], 'query': 'test',
+              'stop_reason': 'Synthetic completed round', 'status': 'completed',
+              'mode': 'openai_agent', 'metrics': {'model_calls': 0}}
+    with patch('legal_research.research_agent.run_research', return_value=answer):
+        response = client.post(path + '/search', json={
+            'use_model': True, 'consent_external': True})
+    assert response.status_code == 200
+    assert [item['is_new'] for item in response.json()['results']] == [False, True]
+    persisted = client.get(path).json()['rounds']
+    assert persisted[0] == first
+    assert persisted[1]['results'][0]['duplicate_records'] == [{'id': original['id']}]

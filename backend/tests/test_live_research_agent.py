@@ -57,7 +57,12 @@ def read(case_id='cl-101', numbers=None):
 
 def final(case_id='cl-101', evidence='cl-101:o201:s3:e1'):
     return {'status':'completed', 'output':[], 'output_text':json.dumps({'cases':[
-        {'case_id':case_id, 'explanation':'A synthetic source-supported comparison.', 'evidence_ids':[evidence]}]})}
+        {'case_id':case_id, 'analysis_points':[
+            {'kind':'court_reasoning', 'text':'The synthetic source discusses the search.',
+             'attribution':'court', 'evidence_ids':[evidence]},
+            {'kind':'limitation', 'text':'The source does not establish the outcome on every stated fact.',
+             'attribution':'analyst', 'evidence_ids':[evidence]},
+        ]}]})}
 
 
 def run(responses, source=None, matter=None, feedback=None, seen=None, **kwargs):

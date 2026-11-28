@@ -27,15 +27,15 @@ Manifests express compatible ranges. `frontend/package-lock.json` records the np
 
 Read AGENTS.md and the latest development log. Take the next unchecked task, build one useful slice, run checks appropriate to the change, and update implementation status and log. Test behavioral boundaries such as filters, state isolation, credential handling, and exports rather than mirroring trivial implementation details.
 
-The directory is intended to become its own repository, separate from the course assignment repository mentioned in faculty feedback. Do not use that URL as the application remote. Publishing, release creation, and course submission are separate actions.
+The application has its own public repository, separate from the course assignment repository mentioned in faculty feedback. Do not use that URL as the application remote. Publishing, release creation, and course submission are separate actions.
 
-## Git initialization
+## Repository state
 
-The environment blocked writing `.git` during scaffolding. Run `git init -b main` from this directory in your local terminal before committing. No remote is configured and nothing has been published.
+The application repository is public at https://github.com/inorrr/agentic-legal-research. Local Git metadata may be stale/read-only in this environment. Do not initialize a different repository or use the course-assignment remote. Verify the intended remote and actual revision before an authorized publication; current-source fingerprints describe uncommitted work separately.
 
 ## Current checks and demo
 
-Read docs/VALIDATION.md and docs/MIDTERM_WALKTHROUGH.md. The local-PDF HTTP smoke script uses port 8011 and disposable state. Playwright tests use ports 8000/5173 and a disposable workspace with both model and CourtListener credentials removed; stop running dev servers before testing. Browser launch was blocked in this execution environment, so browser verification needs a compatible local session. Offline backend tests and frontend `test:transport` / `test:source` make no live provider calls. Do not rerun paid or quota-consuming checks merely because documentation changed.
+Read docs/VALIDATION.md and docs/MIDTERM_WALKTHROUGH.md. The local-PDF HTTP smoke script uses port 8011 and disposable state. Playwright tests use a single built-app server on port 5185 (override with CASEWORK_E2E_PORT) and a disposable workspace with both providers disabled. They do not require stopping the usual app on 5173. Automated Chromium launch was blocked on the tested Mac. Direct in-app browser checks were performed separately; see FINAL_ENGINEERING_CHECKS.md. Offline backend tests and frontend `test:transport` / `test:source` make no live provider calls. Do not rerun paid or quota-consuming checks merely because documentation changed.
 
 ## Stable local demo launch
 

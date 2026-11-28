@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "reviewer_approved_questions_pending_walkthrough",
+  "created_at": "2026-11-26",
+  "provenance": "Synthetic evaluation questions revised and approved in reviews/reviewer2.md; reviewer1 approved the original wording and the same scope. The owner clarified that AI pilot describes Casework, not reviewer authorship. No private client facts, expected case labels, or completed product assessment. Search queries and scope remain unchanged from version 1.",
+  "scope": {
+    "source": "courtlistener",
+    "court": "all",
+    "date_from": "1900-01-01",
+    "date_to": "2026-11-26"
+  },
+  "comparison": {
+    "candidate_counts": [
+      5,
+      20
+    ],
+    "agent_distinct_opinion_limit": 3,
+    "reviewer_distinct_opinion_limit": 3,
+    "reference_cases_are_search_inputs": false
+  },
+  "questions": [
+    {
+      "id": "consent_locked_briefcase",
+      "title": "General consent and a locked briefcase",
+      "required": true,
+      "question": "Which U.S. decisions help assess whether general consent to search a car for narcotics includes unlocking a briefcase with a key found in the car? Which factual distinctions limit the comparison?",
+      "facts": "During a lawful public-road traffic stop, an officer asks to search a car for narcotics. The driver voluntarily agrees without stating a limitation. A locked briefcase belonging to the driver is on the rear seat. The officer finds its key elsewhere in the car and opens it without damage. The driver neither hands over the key nor separately authorizes opening the briefcase. Assume no warrant, arrest-based search, or independently established probable cause.",
+      "research_position": "The driver argues that permission to search the car did not authorize unlocking the briefcase.",
+      "search_query": "\"consent\" AND \"vehicle\" AND (\"locked briefcase\" OR \"locked container\")",
+      "comparison_checks": [
+        "Check what the driver authorized, ownership of the briefcase, how the key was obtained, and whether opening caused damage.",
+        "Distinguish a portable briefcase from built-in compartments and consent from an independent search justification.",
+        "Assess relevant contrary reasoning as well as cases supporting the stated position."
+      ],
+      "source": "courtlistener",
+      "court": "all",
+      "date_from": "1900-01-01",
+      "date_to": "2026-11-26",
+      "synthetic": true,
+      "reviewer_approved": true,
+      "reviewer_approval_note": "Reviewer 2 approves this revised wording in reviews/reviewer2.md. Reviewer 1 approved the original wording and shared scope in reviews/reviewer1.txt; this does not assert agreement on every reference judgment. Approval recorded 2026-11-27.",
+      "initial_feedback": {},
+      "previously_seen_case_ids": [],
+      "version_order": [
+        "five",
+        "twenty"
+      ]
+    },
+    {
+      "id": "inventory_closed_box",
+      "title": "Impound inventory and a sealed box",
+      "required": true,
+      "question": "Which U.S. decisions address opening a closed container during an inventory of an impounded car? How do the inventory policy and the evidence of officers’ actual practice affect the comparison?",
+      "facts": "After a collision, the driver is taken to a hospital and the car is lawfully impounded. An officer opens a sealed cardboard box in the trunk during the inventory. The written policy directs officers to list property and is silent about opening closed containers. The officer testifies that opening containers is their own usual practice. The record says nothing further about department-wide practice or training. Assume no consent, warrant, or independently established probable cause.",
+      "research_position": "The driver argues that this inventory procedure did not justify opening the box.",
+      "search_query": "\"inventory search\" AND \"closed container\" AND (\"policy\" OR \"discretion\")",
+      "comparison_checks": [
+        "Keep lawful impoundment separate from the authority to open closed containers during an inventory.",
+        "Distinguish silence in a written policy, one officer’s usual practice, and evidence of an established department-wide routine.",
+        "Identify similar car-and-container cases that rely on a different search justification."
+      ],
+      "source": "courtlistener",
+      "court": "all",
+      "date_from": "1900-01-01",
+      "date_to": "2026-11-26",
+      "synthetic": true,
+      "reviewer_approved": true,
+      "reviewer_approval_note": "Reviewer 2 approves this revised wording in reviews/reviewer2.md. Reviewer 1 approved the original wording and shared scope in reviews/reviewer1.txt; this does not assert agreement on every reference judgment. Approval recorded 2026-11-27.",
+      "initial_feedback": {},
+      "previously_seen_case_ids": [],
+      "version_order": [
+        "twenty",
+        "five"
+      ]
+    },
+    {
+      "id": "delayed_station_search",
+      "title": "A vehicle searched the following day",
+      "required": true,
+      "question": "How do U.S. decisions assess a warrantless evidentiary search of a vehicle the morning after police tow it from a public road? Identify the federal Fourth Amendment rule and any relevant decision applying an independent state constitutional rule.",
+      "facts": "Officers lawfully stop a car on a public road. At the roadside, they have probable cause to believe it contains evidence of a robbery. They seize the car and tow it to a secure police facility. The next morning they search, for the first time and without a warrant, a compartment capable of holding that evidence. The driver did not consent. Assume no home or surrounding area is involved and no additional emergency arises at the facility.",
+      "research_position": "The driver argues that securing the car and delaying the search required the police to obtain a warrant.",
+      "search_query": "\"automobile exception\" AND (\"delayed\" OR \"police station\" OR \"impounded\")",
+      "comparison_checks": [
+        "Check when probable cause arose, where the car was first encountered, and when the first search occurred.",
+        "Identify whether the rule comes from federal law or an independent state constitution; the hypothetical does not select a state.",
+        "Distinguish a delayed evidentiary search from an inventory or search incident to arrest, and retain relevant contrary reasoning."
+      ],
+      "source": "courtlistener",
+      "court": "all",
+      "date_from": "1900-01-01",
+      "date_to": "2026-11-26",
+      "synthetic": true,
+      "reviewer_approved": true,
+      "reviewer_approval_note": "Reviewer 2 approves this revised wording in reviews/reviewer2.md. Reviewer 1 approved the original wording and shared scope in reviews/reviewer1.txt; this does not assert agreement on every reference judgment. Approval recorded 2026-11-27.",
+      "initial_feedback": {},
+      "previously_seen_case_ids": [],
+      "version_order": [
+        "five",
+        "twenty"
+      ]
+    },
+    {
+      "id": "rental_driver_challenge",
+      "title": "An unlisted driver of a rental car",
+      "required": false,
+      "question": "Which U.S. decisions address whether a driver omitted from a rental agreement may challenge a search of the vehicle? Which facts about possession or permission distinguish the decisions?",
+      "facts": "During an unexpired rental, the authorized renter gives another adult permission to drive the car. The driver has a valid license and is not listed on the agreement. Police stop the car and search its interior. The driver seeks to challenge that search. Do not assume the car was stolen or that renter permission alone establishes the answer.",
+      "research_position": "The driver argues that omission from the rental agreement alone should not prevent the challenge.",
+      "search_query": "\"rental car\" AND \"unauthorized driver\" AND \"search\"",
+      "comparison_checks": [
+        "Separate the driver’s own Fourth Amendment interest from whether police could otherwise justify the search.",
+        "Identify the active rental term, renter permission, lawful possession, and any materially different facts.",
+        "Do not treat an adverse result on different facts as necessarily contrary to the narrow stated position."
+      ],
+      "source": "courtlistener",
+      "court": "all",
+      "date_from": "1900-01-01",
+      "date_to": "2026-11-26",
+      "synthetic": true,
+      "reviewer_approved": true,
+      "reviewer_approval_note": "Reviewer 2 approves this revised wording in reviews/reviewer2.md. Reviewer 1 approved the original wording and shared scope in reviews/reviewer1.txt; this does not assert agreement on every reference judgment. Approval recorded 2026-11-27.",
+      "initial_feedback": {},
+      "previously_seen_case_ids": [],
+      "version_order": [
+        "twenty",
+        "five"
+      ]
+    }
+  ],
+  "updated_at": "2026-11-27",
+  "question_version": 2
+}
