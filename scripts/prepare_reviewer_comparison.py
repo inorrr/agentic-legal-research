@@ -2,7 +2,7 @@
 """Build an offline five-versus-twenty review packet from supplied source snapshots.
 
 No credentials, API requests, private database reads, or synthetic cases are added.
-See docs/FINAL_VALIDATION_PLAN.md before collecting data or interpreting results.
+See docs/evaluation/FINAL_VALIDATION_PLAN.md before collecting data or interpreting results.
 """
 import argparse
 import json

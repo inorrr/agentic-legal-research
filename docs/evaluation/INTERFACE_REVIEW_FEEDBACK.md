@@ -12,7 +12,7 @@ This records two reviewers' qualitative interface feedback as reported by the pr
 - **Make the next action obvious.** Give Search / Search again a clear primary position and label. Make opening supporting passages, saving a case, and exporting the saved collection easy to find.
 - **Clarify feedback versus saving.** Keep relevance judgments and collection actions visually distinct, with concise labels. A contrary case can still be relevant and worth saving.
 
-These changes are now implemented: compact search options, shorter source previews, direct Evidence/Save/Export actions, and point-to-passage inspection. Direct developer browser checks cover the local workflow and simulated source failure/recovery; see [engineering checks](FINAL_ENGINEERING_CHECKS.md). The frozen evaluation materials are unchanged. Neither reviewer has assessed the revised design, so do not describe the solution as reviewer-approved.
+These changes are now implemented: compact search options, shorter source previews, direct Evidence/Save/Export actions, and point-to-passage inspection. Direct developer browser checks cover the local workflow and simulated source failure/recovery; see [engineering checks](../validation/FINAL_ENGINEERING_CHECKS.md). The frozen evaluation materials are unchanged. Neither reviewer has assessed the revised design, so do not describe the solution as reviewer-approved.
 
 ## Effect on the final review
 

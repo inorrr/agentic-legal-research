@@ -8,9 +8,9 @@ Preparation checkpoint, 2026-11-27 (historical): two question/reference reviews 
 
 Give the reviewer the [readable question sheet](REVIEWER_QUESTIONS.md); JSON is the machine-readable source, not required reading for them.
 
-Plain-text selection packets are also available; see [the handoff](REVIEWER_HANDOFF.md#plain-text-alternative). They preserve the same lists and order. Reviewers may return the edited text instead of browser JSON; record the response format and manually map ranks to case IDs, without claiming browser interaction or automatic limit enforcement. Use one format per question and retain prior choices if changing formats. The HTML workflow below remains available unchanged.
+Plain-text selection packets are also available; see [review protocol](FINAL_REVIEW_PROTOCOL.md). They preserve the same lists and order. Reviewers may return the edited text instead of browser JSON; record the response format and manually map ranks to case IDs, without claiming browser interaction or automatic limit enforcement. Use one format per question and retain prior choices if changing formats. The HTML workflow below remains available unchanged.
 
-Use the three required [accepted questions](../examples/reviewer_evaluation/questions.json), which adopt Reviewer 2's approved revised wording. Reviewer 1 approved the original version; keep that attribution distinct. Scope remains all available U.S. courts, 1900-01-01 through 2026-11-26. No additional approval is needed to use the prepared selection packets.
+Use the three required [accepted questions](../../examples/reviewer_evaluation/questions.json), which adopt Reviewer 2's approved revised wording. Reviewer 1 approved the original version; keep that attribution distinct. Scope remains all available U.S. courts, 1900-01-01 through 2026-11-26. No additional approval is needed to use the prepared selection packets.
 
 Give each reviewer their local archive: `data/evaluation/2026-11-27/Casework_reviewer1_selection.zip` or `data/evaluation/2026-11-27/Casework_reviewer2_selection.zip`. They unzip the entire folder and open `index.html`; `START_HERE.md` explains the handback. This stage needs no installation or API credentials. `packet_manifest.json` in the same parent directory records the three snapshots and six pages. The optional fourth question has no prepared packet.
 
@@ -35,7 +35,7 @@ Both reviewers use the same frozen candidate data and question wording. Have the
 4. The HTML remains discovery-only and does not display or rate model explanations. **If actual paired agent outputs exist**, inspect `packet.json` and original passages for a separate explanation audit using the CSV. Otherwise mark explanation support not assessed. Additional reading is marked `assessed_after_budget=true` and cannot increase within-budget discoveries.
 5. Compare with the independent references: distinguish absent from pool, present but not opened, and opened but not recognized. Record newly discovered references separately from the submitted baseline.
 
-Export review JSON before closing. Use [reviewer_ratings.csv](../examples/reviewer_evaluation/reviewer_ratings.csv) as a manual summary/audit sheet, not an automatic import format. Use one row per case/version; separate rows for distinct passages must not double-count case discoveries.
+Export review JSON before closing. Use [reviewer_ratings.csv](../../examples/reviewer_evaluation/reviewer_ratings.csv) as a manual summary/audit sheet, not an automatic import format. Use one row per case/version; separate rows for distinct passages must not double-count case discoveries.
 
 ## Facilitator: add selected opinion text
 

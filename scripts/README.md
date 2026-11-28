@@ -18,7 +18,7 @@ A failed check does not remove the saved token; use the safe status/error catego
 
 Restart with Start-Casework.command or `.venv/bin/python scripts/start_local.py --open`, and use the URL it opens. Create a new matter with **CourtListener · broader U.S. case search**. Existing matters retain their original source; restarting does not silently widen their scope. The source offers all available U.S. courts or specific SCOTUS/federal-circuit filters, dates from 1600 through today, and a UI default of 1900 through today. The vehicle/container demonstration topic and six offline fixtures do not restrict live-source research questions.
 
-Source queries require the CourtListener consent checkbox. Optional model analysis additionally requires the OpenAI consent checkbox. With model assistance off, the app performs a visible keyword search and retrieves source excerpts without generating a legal interpretation. Optional search terms can refine the query. Live source/model API checks and separate direct local/simulated-outage browser checks are recorded in docs/FINAL_ENGINEERING_CHECKS.md.
+Source queries require the CourtListener consent checkbox. Optional model analysis additionally requires the OpenAI consent checkbox. With model assistance off, the app performs a visible keyword search and retrieves source excerpts without generating a legal interpretation. Optional search terms can refine the query. Live source/model API checks and separate direct local/simulated-outage browser checks are recorded in docs/validation/FINAL_ENGINEERING_CHECKS.md.
 
 The saved real-run reports are `data/live-source-checks/first-source-round.json` and `data/live-source-checks/model-feedback-round.json`. The first query reported 2,851 matches and retrieved three full case/opinion records. The model follow-up returned three new cases with nine checked excerpts in 25.2 seconds, using five model calls, four tools, four source requests, 20,942 input tokens, and 517 output tokens; export and request-idempotency checks passed. These reports are ignored local artifacts and are not bundled fixtures or a claim of legal correctness.
 
@@ -56,7 +56,7 @@ Offline verification:
 .venv/bin/python -m pytest backend/tests -q
 ```
 
-`test_courtlistener_probe.py` uses synthetic injected responses. It tests filter/identity failures, missing text, hostile pagination, credential-safe errors, and request budgets. It makes no network calls. See [DATA_SOURCE.md](../docs/DATA_SOURCE.md) for the actual live checks and blockers.
+`test_courtlistener_probe.py` uses synthetic injected responses. It tests filter/identity failures, missing text, hostile pagination, credential-safe errors, and request budgets. It makes no network calls. See [DATA_SOURCE.md](../docs/development/DATA_SOURCE.md) for the actual live checks and blockers.
 
 ## Local official-PDF corpus
 
@@ -73,16 +73,16 @@ For a developer diagnostic, add `--record-transcript` to retain actual requests 
 
 ## Current-source installation snapshot
 
-`check_release_snapshot.py --destination /tmp/casework-check/repo --manifest data/release-validation/source-manifest.json` copies explicitly allowlisted source and writes per-file/runtime SHA-256 manifests. Use an empty destination (a newly created `.venv` alone is allowed). Credentials, runtime data, raw reviews, installed dependencies, build output, and Git metadata are excluded. This creates a working-tree source copy, not a Git checkout or an installation success claim. Follow the README inside the copy, install fresh dependencies, and record the executed checks separately. See [FINAL_INSTALL_CHECK.md](../docs/FINAL_INSTALL_CHECK.md).
+`check_release_snapshot.py --destination /tmp/casework-check/repo --manifest data/release-validation/source-manifest.json` copies explicitly allowlisted source and writes per-file/runtime SHA-256 manifests. Use an empty destination (a newly created `.venv` alone is allowed). Credentials, runtime data, raw reviews, installed dependencies, build output, and Git metadata are excluded. This creates a working-tree source copy, not a Git checkout or an installation success claim. Follow the README inside the copy, install fresh dependencies, and record the executed checks separately. See [FINAL_INSTALL_CHECK.md](../docs/validation/FINAL_INSTALL_CHECK.md).
 
 ## Final evaluation preparation
 
-Begin with [the readable reviewer questions](../docs/REVIEWER_QUESTIONS.md) and [the walkthrough](../docs/REVIEWER_WALKTHROUGH.md). The active revised questions are approved; both plain-text selection submissions are received. Preserve the original questions, candidate snapshots, and submitted responses.
+Begin with [the readable reviewer questions](../docs/evaluation/REVIEWER_QUESTIONS.md) and [the walkthrough](../docs/evaluation/REVIEWER_WALKTHROUGH.md). The active revised questions are approved; both plain-text selection submissions are received. Preserve the original questions, candidate snapshots, and submitted responses.
 
 - `capture_reviewer_snapshot.py` freezes metadata with at most one uncached CourtListener request, or enriches a frozen list with up to three chosen opinion reads. It requires explicit `--allow-source-requests`, uses the existing shared quota ledger, and makes no model calls. Existing output files are never overwritten.
 - `prepare_reviewer_comparison.py` creates a local first-five/first-twenty packet from supplied source snapshots. It performs no network calls and adds no cases or judgments. Missing opinion snapshots can be requested by the reviewer and added afterward without changing the frozen task.
 - `prepare_reviewer_reading.py` builds stage-2 reading/rating bundles from normalized fixed selections and hydrated snapshots. It is offline, reads no credentials, does not add cases or infer ratings, and refuses an existing output directory. It checks packet/rank/case identity and the three-selection allowance before writing. Each reviewer receives their own selected opinion files, a plain-text ratings form, optional HTML pages, and per-question `selection_import.json` files that transcribe choices only.
-- `serve_failure_demo.py --check --report data/failure-rehearsal-http-check.json` runs a disposable local HTTP outage/recovery check. Its external transport is simulated; it never loads credentials or calls a model. See [the manual browser steps](../docs/SOURCE_FAILURE_CHECK.md).
+- `serve_failure_demo.py --check --report data/failure-rehearsal-http-check.json` runs a disposable local HTTP outage/recovery check. Its external transport is simulated; it never loads credentials or calls a model. See [the manual browser steps](../docs/validation/SOURCE_FAILURE_CHECK.md).
 
 ### Build the reading/rating bundles
 
@@ -101,7 +101,7 @@ That output directory now exists, so the same command will refuse to overwrite i
 
 The prepared directory contains `Casework_reviewer1_reading.zip`, `Casework_reviewer2_reading.zip`, reviewer subdirectories, and `reading_manifest.json`. Each bundle has `START_HERE.txt`, `reading_and_ratings.txt`, the reviewer's selected opinion snapshots, `index.html`, and question-specific HTML/packet/selection-import files. The manifest records input/file hashes. The builder leaves original selections, candidate snapshots, and earlier HTML/text packages unchanged. Source capture and bundle creation do not establish reviewer reading or legal findings.
 
-The plain-text route returns the completed ratings file. In the optional HTML route, import the supplied question-specific `selection_import.json` once before reading. It is marked as a facilitator transcription of text selections, not a browser export; openings, ratings, and times are blank. Re-importing replaces browser state, so export existing work first and never overwrite new ratings with the seed. Preserve the incomplete-checkbox and order-deviation provenance from the submitted selections. See [the handoff](../docs/REVIEWER_HANDOFF.md) for the exact reviewer instructions.
+The plain-text route returns the completed ratings file. In the optional HTML route, import the supplied question-specific `selection_import.json` once before reading. It is marked as a facilitator transcription of text selections, not a browser export; openings, ratings, and times are blank. Re-importing replaces browser state, so export existing work first and never overwrite new ratings with the seed. Preserve the incomplete-checkbox and order-deviation provenance from the submitted selections. See the [review protocol](../docs/evaluation/FINAL_REVIEW_PROTOCOL.md) for the assessment method.
 
 Current focused automated capture/evaluation/reading checks passed: 46 tests. Limited browser QA observed Reviewer 1/question 1 restoring three choices with zero openings, starting, opening/closing a supplied opinion, and showing one opening with unassessed rating fields. Browser export, offline `file://` behavior, and completed human assessments remain separate pending checks. The later paired-agent results and combined final packages are documented below.
 
@@ -133,4 +133,4 @@ The completed runs are under `data/reviewer-evaluation/2026-11-27-final/agent-ru
   --output data/reviewer-evaluation/2026-11-27-final
 ```
 
-Those final reviewer directories/ZIPs now exist; this command refuses to overwrite them. Use a new output directory for a rebuild. See [handoff](../docs/REVIEWER_HANDOFF.md), [protocol](../docs/FINAL_REVIEW_PROTOCOL.md), and [actual runs](../docs/PAIRED_AGENT_RUNS.md). Generated artifacts remain ignored. Do not include credentials, runtime databases, raw reviewer responses, or the superseded optional `app-session/` checkpoint in a package.
+Those final reviewer directories/ZIPs now exist; this command refuses to overwrite them. Use a new output directory for a rebuild. See the [review protocol](../docs/evaluation/FINAL_REVIEW_PROTOCOL.md) and [actual runs](../docs/evaluation/PAIRED_AGENT_RUNS.md). Generated artifacts remain ignored. Do not include credentials, runtime databases, raw reviewer responses, or the superseded optional `app-session/` checkpoint in a package.

@@ -32,4 +32,4 @@ Eighteen opinion records were already cached during human-packet preparation. Ca
 
 Files are under `data/reviewer-evaluation/2026-11-27-final/agent-runs/`. The predeclared plan, aggregate manifest, per-run transcripts, rounds, source snapshots, requested limits, code hashes, model identifiers, and verification report remain available. All six runs, including the partial result, are included in both final packages. Original human selections and prior snapshots remain unchanged.
 
-Reproduce with `scripts/run_reviewer_agent_comparison.py` only when a new run is needed, using explicit provider opt-ins and a new output directory. Existing results should be retained rather than overwritten. See [scripts documentation](../scripts/README.md), [final protocol](FINAL_REVIEW_PROTOCOL.md), and [handoff](REVIEWER_HANDOFF.md).
+Reproduce with `scripts/run_reviewer_agent_comparison.py` only when a new run is needed, using explicit provider opt-ins and a new output directory. Existing results should be retained rather than overwritten. See [scripts documentation](../../scripts/README.md) and the [review protocol](FINAL_REVIEW_PROTOCOL.md).

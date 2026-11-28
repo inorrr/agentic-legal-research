@@ -7,7 +7,7 @@ Start with README setup commands. Backend code uses the `src` layout and an edit
 - `backend/src/legal_research/`: API, workspace persistence, source adapters, and bounded model loop.
 - `backend/tests/`: backend behavior and adapter tests.
 - `frontend/src/`: React UI and styles.
-- `docs/`: architecture, decisions, validation notes, and handoff log.
+- `docs/`: grouped guides, planning, evaluation, validation, presentations, and faculty feedback; use the [documentation index](../README.md).
 - `data/`: ignored runtime state; only its README is tracked.
 - `scripts/`: private token setup, bounded live probes, importer, launcher, and validation utilities.
 
@@ -25,17 +25,13 @@ Manifests express compatible ranges. `frontend/package-lock.json` records the np
 
 ## Workflow
 
-Read AGENTS.md and the latest development log. Take the next unchecked task, build one useful slice, run checks appropriate to the change, and update implementation status and log. Test behavioral boundaries such as filters, state isolation, credential handling, and exports rather than mirroring trivial implementation details.
+Read the [architecture](ARCHITECTURE.md), make a focused change, and run the [checks](TESTING.md) relevant to its behavior. Update user-facing documentation when setup, capabilities, or limitations change. Test behavioral boundaries such as filters, state isolation, credential handling, and exports. Keep synthetic fixtures separate from real source captures and reviewer evidence.
 
-The application has its own public repository, separate from the course assignment repository mentioned in faculty feedback. Do not use that URL as the application remote. Publishing, release creation, and course submission are separate actions.
-
-## Repository state
-
-The application repository is public at https://github.com/inorrr/agentic-legal-research. Local Git metadata may be stale/read-only in this environment. Do not initialize a different repository or use the course-assignment remote. Verify the intended remote and actual revision before an authorized publication; current-source fingerprints describe uncommitted work separately.
+The source repository is [inorrr/agentic-legal-research](https://github.com/inorrr/agentic-legal-research). Keep credentials, personal matters, local caches, and original reviewer submissions out of commits. Report the tested revision and distinguish live integration checks from simulations.
 
 ## Current checks and demo
 
-Read docs/VALIDATION.md and docs/MIDTERM_WALKTHROUGH.md. The local-PDF HTTP smoke script uses port 8011 and disposable state. Playwright tests use a single built-app server on port 5185 (override with CASEWORK_E2E_PORT) and a disposable workspace with both providers disabled. They do not require stopping the usual app on 5173. Automated Chromium launch was blocked on the tested Mac. Direct in-app browser checks were performed separately; see FINAL_ENGINEERING_CHECKS.md. Offline backend tests and frontend `test:transport` / `test:source` make no live provider calls. Do not rerun paid or quota-consuming checks merely because documentation changed.
+The [testing guide](TESTING.md) covers automated checks and manual verification. The local-PDF HTTP smoke script uses port 8011 and disposable state. Playwright tests use a single built-app server on port 5185 (override with CASEWORK_E2E_PORT) and a disposable workspace with both providers disabled. They do not require stopping the usual app on 5173. Automated Chromium launch was blocked on the tested Mac. Direct browser checks were performed separately; see [engineering checks](../validation/FINAL_ENGINEERING_CHECKS.md). Offline backend tests and frontend `test:transport` / `test:source` make no live provider calls.
 
 ## Stable local demo launch
 

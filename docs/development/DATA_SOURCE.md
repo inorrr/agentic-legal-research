@@ -8,7 +8,7 @@ CourtListener credentials are now configured locally. The user's authenticated a
 
 The application now implements CourtListener search and lazy opinion retrieval through `backend/src/legal_research/courtlistener.py`, with a keyword-only path in `source_search.py` and source-aware model tools. **Expanded API integration has passed real source and model checks:** the first source round reported 2,851 matches for its query and retrieved three full case/opinion records; the next model-assisted round used saved feedback and returned three new cases. The reported match count describes that query, not the total size or completeness of CourtListener.
 
-The model round took 25.2 seconds with five model calls, four tool calls, four uncached source requests, 20,942 input tokens, and 517 output tokens. Nine excerpts were checked against exact stored opinion-text slices. Export and repeated-request idempotency also passed. Reports: `data/live-source-checks/first-source-round.json` and `data/live-source-checks/model-feedback-round.json`. Browser operation, broader relevance quality, and professional legal validation remain unverified; see VALIDATION.md.
+The model round took 25.2 seconds with five model calls, four tool calls, four uncached source requests, 20,942 input tokens, and 517 output tokens. Nine excerpts were checked against exact stored opinion-text slices. Export and repeated-request idempotency also passed. Reports: `data/live-source-checks/first-source-round.json` and `data/live-source-checks/model-feedback-round.json`. Browser operation, broader relevance quality, and professional legal validation remain unverified; see docs/validation/FINAL_ENGINEERING_CHECKS.md.
 
 **Current scope:** the product searches available U.S. case law within each user's court/date filters. Fourth Amendment vehicle and container searches are the selected demonstration topic. The six official PDFs support offline regression checks and a fallback demonstration; they are not a permanent topic or database restriction for CourtListener matters.
 
@@ -56,7 +56,7 @@ Dates are decision dates. PDF page counts include syllabi and separate opinions.
 | Arizona v. Gant, 556 U.S. 332 (2009); 2009-04-21 | 07-542 | [GovInfo PDF](https://www.govinfo.gov/content/pkg/USREPORTS-556/pdf/USREPORTS-556-332.pdf), 34 pages | Search incident to arrest: access to the car and evidence of the arrest offense; other exceptions remain distinct; pp. 343–344, 351 |
 | Collins v. Virginia, 584 U.S. 586 (2018); 2018-05-29 | 16-1027 | [GovInfo PDF](https://www.govinfo.gov/content/pkg/USREPORTS-584/pdf/USREPORTS-584-586.pdf), 31 pages | The automobile exception did not authorize entry into the home's curtilage to reach a motorcycle; another justification remained for remand; pp. 594–596, 601 |
 
-The initial source-viewer development used the small official-PDF collection, with **Knowles** its shortest PDF. These are authentic judicial documents, not generated case text. Machine-readable seed metadata and three original synthetic matters are in [seed_cases.json](../examples/vehicle_search/seed_cases.json) and [scenarios.json](../examples/vehicle_search/scenarios.json). Expected matches are engineering examples, not a legally reviewed answer key. **The user confirms a reviewer is available; relevant expertise and review findings remain to be recorded.**
+The initial source-viewer development used the small official-PDF collection, with **Knowles** its shortest PDF. These are authentic judicial documents, not generated case text. Machine-readable seed metadata and three original synthetic matters are in [seed_cases.json](../../examples/vehicle_search/seed_cases.json) and [scenarios.json](../../examples/vehicle_search/scenarios.json). Expected matches are engineering examples, not a legally reviewed answer key. **The user confirms a reviewer is available; relevant expertise and review findings remain to be recorded.**
 
 ## API contract and initial design notes
 
@@ -80,7 +80,7 @@ PDF extraction visibly includes broken words and OCR errors. Keep original files
 
 ## Original access-gate procedure (historical)
 
-Use [the validation script](../scripts/validate_courtlistener.py) as documented in [scripts/README.md](../scripts/README.md). It is a development probe, not an implemented application adapter. Results belong under ignored `data/`; no tokens or full opinions are included in its audit report. Offline tests use deliberately synthetic responses and must never be labeled real integration tests.
+Use [the validation script](../../scripts/validate_courtlistener.py) as documented in [scripts/README.md](../../scripts/README.md). It is a development probe, not an implemented application adapter. Results belong under ignored `data/`; no tokens or full opinions are included in its audit report. Offline tests use deliberately synthetic responses and must never be labeled real integration tests.
 
 The original next step was to run an authenticated probe from an environment with network access and a personal CourtListener token, then inspect linked text and account allowance before integrating it. That access step is now complete, and the application has passed the real source/model rounds described above. The standalone probe remains available for future installation diagnostics; the current user does not need to obtain or configure another token.
 
@@ -90,7 +90,7 @@ The six official PDFs were selected as a fallback while access was blocked. Thei
 
 The documented official-PDF fallback is now implemented. Direct Python downloads from GovInfo/LOC succeeded for all six cases: **175 PDF pages and 378,221 extracted characters**. The original PDFs and page-text index are under ignored `data/corpus/`. Reproduce with `python scripts/import_demo_corpus.py`. PDF page counts are checked against seed metadata; hashes, source URLs, exact extracted text, and conservative opinion-scope labels are retained. pypdf plus FontTools handles text extraction; no OCR text is silently repaired.
 
-Three complete synthetic matters were exercised through a real local HTTP server: retrieval, quote substring checks, feedback, repeat search, CSV export, and backend restart. See VALIDATION.md. This historical check closed the local fallback data path only; later CourtListener validation is recorded above. It did not establish pagination coverage or legal quality. The earlier DNS observation describes that earlier probe, not an assertion that current outbound access fails.
+Three complete synthetic matters were exercised through a real local HTTP server: retrieval, quote substring checks, feedback, repeat search, CSV export, and backend restart. See docs/validation/FINAL_ENGINEERING_CHECKS.md. This historical check closed the local fallback data path only; later CourtListener validation is recorded above. It did not establish pagination coverage or legal quality. The earlier DNS observation describes that earlier probe, not an assertion that current outbound access fails.
 
 ## Expansion priority and renewed access check — 2026-11-13
 

@@ -11,8 +11,8 @@ Yinuo Zhao is the individual project author. OpenAI ChatGPT/Codex assisted with 
 | Material | Source / use | Distribution and provenance |
 |---|---|---|
 | CourtListener case metadata and opinions | Free Law Project / CourtListener REST API; live search and opinion reading | Keep case/opinion IDs, source links, extraction method, text hashes, and locators. Full caches and evaluation source captures are local ignored data, not an application-owned dataset. |
-| Six local demo opinions | Official U.S. Reports PDFs at GovInfo and Library of Congress | [Seed metadata](examples/vehicle_search/seed_cases.json) lists each URL/date/citation. [Source documentation](docs/DATA_SOURCE.md) records scope and pinpoints. The importer downloads PDFs locally rather than bundling them into source control. |
-| Synthetic questions and fixtures | Project-authored scenarios and clearly labeled test doubles | [Vehicle scenarios](examples/vehicle_search/scenarios.json); [reviewer questions](examples/reviewer_evaluation/). Do not pass synthetic source responses off as judicial records. |
+| Six local demo opinions | Official U.S. Reports PDFs at GovInfo and Library of Congress | [Seed metadata](examples/vehicle_search/seed_cases.json) lists each URL/date/citation. [Source documentation](docs/development/DATA_SOURCE.md) records scope and pinpoints. The importer downloads PDFs locally rather than bundling them into source control. |
+| Synthetic questions and fixtures | Project-authored scenarios and clearly labeled test doubles | [Vehicle scenarios](examples/vehicle_search/scenarios.json); [reviewer questions](examples/reviewer_evaluation). Do not pass synthetic source responses off as judicial records. |
 | Reviewer/faculty feedback | User-supplied submissions | Preserve attribution and original wording; they are evaluation evidence, not independently established legal truth. Do not assume that including them grants rights to unrelated materials mentioned in them. |
 | Optional model access | Official OpenAI Python SDK; user-configured external service | SDK license below concerns software only. Model access, data handling, and usage charges are separate service terms. Never redistribute credentials. |
 | UI styling | Project CSS, system font stack | No web font files or external font download are configured in the current stylesheet. Listing Inter/Georgia/system families does not bundle or license those fonts. |
@@ -20,7 +20,7 @@ Yinuo Zhao is the individual project author. OpenAI ChatGPT/Codex assisted with 
 
 [GovInfo's reuse policy](https://www.govinfo.gov/about/policies) distinguishes government works from embedded third-party material. [Library of Congress guidance](https://www.loc.gov/legal/security-copyright-and-privacy/understanding-copyright/) calls for item-level rights assessment. Do not infer that every item hosted by either institution is unrestricted. These policies were consulted November 27, 2026; the collection-specific LOC rights page returned 403 during this check, so no new collection-level permission is inferred.
 
-[CourtListener's terms](https://wiki.free.law/c/terms/courtlistener/courtlistenercom-terms-of-service-and-policies), consulted November 27, 2026, govern service access separately from the code. Do not share tokens, evade limits, or suggest Free Law Project verified generated analysis. Product/team access arrangements remain qualified in [release readiness](docs/RELEASE_READINESS.md).
+[CourtListener's terms](https://wiki.free.law/c/terms/courtlistener/courtlistenercom-terms-of-service-and-policies), consulted November 27, 2026, govern service access separately from the code. Do not share tokens, evade limits, or suggest Free Law Project verified generated analysis. Each installation needs its own appropriate access; a working personal token does not establish product/team distribution arrangements.
 
 ## Python application and test dependencies
 

@@ -91,7 +91,7 @@ Keep the five-candidate default. This sample does not justify changing it or pro
 4. **Clearer interface and previews:** reduce repetition, make search/evidence/save/export obvious, and expose factual/doctrinal distinctions through concise source-backed previews. Retain necessary disclosures and error guidance.
 5. **Final engineering verification:** complete installation of the intended final revision and visible simulated outage/recovery checks. Separate browser, HTTP, and automated evidence. Do not imply reviewers tested later changes.
 
-No more reviewer work is required. See [FINAL_DEMO_OUTLINE.md](FINAL_DEMO_OUTLINE.md).
+Reviewer collection is closed. The findings above reflect the completed assessment and its stated limits.
 
 ## Reproducibility
 

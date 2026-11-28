@@ -4,7 +4,7 @@ Updated November 27, 2026: **reviewer collection is closed at the owner's direct
 
 ## Execution status and original order of work
 
-Current implementation/check status is maintained in [PROJECT_TODO.md](../PROJECT_TODO.md) and [FINAL_ENGINEERING_CHECKS.md](FINAL_ENGINEERING_CHECKS.md). The numbered plan and reviewer procedures below preserve the agreed method; they are not instructions to reopen collection.
+Current technical verification is recorded in [engineering checks](../validation/FINAL_ENGINEERING_CHECKS.md) and [published-checkout results](../validation/FINAL_PUBLISHED_CHECK.md). The numbered plan and reviewer procedures below preserve the agreed method; they are not instructions to reopen collection.
 
 1. Preserve and summarize the evidence actually received, keeping missing judgments and unresolved reference distinctions explicit. Do not wait for another reviewer or silently complete missing fields.
 2. Keep the five-candidate default. Address unsupported factual application and attribution in explanations, duplicate decision records, repeated reads/finalization under existing budgets, source-backed metadata previews, and the requested interface simplification. Preserve original evaluation runs; later engineering checks belong to the revised version.
@@ -15,7 +15,7 @@ The sections below preserve the original planned method and evidence definitions
 
 ## 1. Questions and reference cases
 
-The [accepted questions](../examples/reviewer_evaluation/questions.json) cover general consent and a locked briefcase, an impound inventory and a sealed box, and a delayed search at a police facility. An unlisted rental-driver question is optional. Reviewer 1 approved the original wording; the canonical file now uses Reviewer 2's approved revisions. Do not describe the revised wording as separately approved by both reviewers. The revisions clarify key use and ownership, individual versus departmental inventory practice, federal versus state constitutional grounds, and an active rental term.
+The [accepted questions](../../examples/reviewer_evaluation/questions.json) cover general consent and a locked briefcase, an impound inventory and a sealed box, and a delayed search at a police facility. An unlisted rental-driver question is optional. Reviewer 1 approved the original wording; the canonical file now uses Reviewer 2's approved revisions. Do not describe the revised wording as separately approved by both reviewers. The revisions clarify key use and ownership, individual versus departmental inventory practice, federal versus state constitutional grounds, and an active rental term.
 
 Keep the accepted scope identical across both versions: all available U.S. courts, 1900-01-01 through 2026-11-26. Relevance within this exploratory scope does not establish binding authority. Put the stated research position in both versions' context; the main app does not yet have a separate position field. Candidate capture and metadata packet preparation are complete for these approved questions; reference reconciliation continues separately.
 
@@ -41,7 +41,7 @@ Use the same frozen questions, candidate data, and reading allowances for both r
 
 ## 3. Review and decision
 
-Use [REVIEWER_WALKTHROUGH.md](REVIEWER_WALKTHROUGH.md) and [reviewer_ratings.csv](../examples/reviewer_evaluation/reviewer_ratings.csv). After both discovery tasks, perform the explanation/reference audit manually. The HTML is discovery-only; optional validated agent outputs in `packet.json` are assessed separately with the CSV. Additional reading during this audit is marked `assessed_after_budget=true` and cannot increase discoveries within the allowance.
+Use [REVIEWER_WALKTHROUGH.md](REVIEWER_WALKTHROUGH.md) and [reviewer_ratings.csv](../../examples/reviewer_evaluation/reviewer_ratings.csv). After both discovery tasks, perform the explanation/reference audit manually. The HTML is discovery-only; optional validated agent outputs in `packet.json` are assessed separately with the CSV. Additional reading during this audit is marked `assessed_after_budget=true` and cannot increase discoveries within the allowance.
 
 | Record per question/version | Meaning |
 |---|---|
@@ -57,13 +57,13 @@ Record reviewer expertise, session date, revision, snapshot/output IDs, order, a
 
 ## 4. Installation and failure handling
 
-Use a clean checkout, new Python environment, and fresh frontend dependencies. Record revision, OS/runtime versions, README commands, failures, and fixes. Do not copy the developer's environment, configuration, database, or cache. Label a source export or patched checkout accurately. A successful test of the published revision does not verify later edits; see [FRESH_INSTALL_CHECK.md](FRESH_INSTALL_CHECK.md) for the actual installation record.
+Use a clean checkout, new Python environment, and fresh frontend dependencies. Record revision, OS/runtime versions, README commands, failures, and fixes. Do not copy the developer's environment, configuration, database, or cache. Label a source export or patched checkout accurately. A successful test of the published revision does not verify later edits; see [FRESH_INSTALL_CHECK.md](../validation/FRESH_INSTALL_CHECK.md) for the actual installation record.
 
 In a disposable workspace, use the normal UI to search, inspect evidence, give feedback, save/export, refresh, and restart. Inject a controlled CourtListener connection failure on an **uncached** request. Record the visible error/activity, preserved history and selections, absence of false success, and recovery after removing the injection. Label the outage as simulated. Do not alter production credentials or disconnect the user's device.
 
-Keep automated unit/integration tests, real local HTTP checks, automated browser checks, and manual browser observations separate. A passing build or API response is not a complete browser walkthrough. The published-revision clean checkout and simulated outage HTTP rehearsal have passed; see [FRESH_INSTALL_CHECK.md](FRESH_INSTALL_CHECK.md) and [SOURCE_FAILURE_CHECK.md](SOURCE_FAILURE_CHECK.md). Fresh installation of a hashed current-source copy and direct local/simulated-outage browser checks are now recorded in FINAL_INSTALL_CHECK.md and FINAL_ENGINEERING_CHECKS.md. The final published-commit checkout remains separate. Record consolidated results in [VALIDATION.md](VALIDATION.md).
+Keep automated unit/integration tests, real local HTTP checks, automated browser checks, and manual browser observations separate. A passing build or API response is not a complete browser walkthrough. The published-revision clean checkout and simulated outage HTTP rehearsal have passed; see [FRESH_INSTALL_CHECK.md](../validation/FRESH_INSTALL_CHECK.md) and [SOURCE_FAILURE_CHECK.md](../validation/SOURCE_FAILURE_CHECK.md). Fresh installation of a hashed current-source copy and direct local/simulated-outage browser checks are now recorded in docs/validation/FINAL_INSTALL_CHECK.md and docs/validation/FINAL_ENGINEERING_CHECKS.md. The later genuine published-commit checkout is documented separately in [FINAL_PUBLISHED_CHECK.md](../validation/FINAL_PUBLISHED_CHECK.md).
 
-Limited reviewer-page browser checks on November 27 covered both landing pages and five/twenty navigation. A later check imported Reviewer 1's consent choices, started that version, displayed JJV's frozen opinion, and observed the opening count change from zero to one with ratings unassessed. This was developer QA, not a reviewer session. That reviewer-page check did not establish export or direct local-file behavior. Later direct main-app local-search and simulated-outage browser observations are recorded separately in FINAL_ENGINEERING_CHECKS.md; they do not imply reviewer-page file/export coverage.
+Limited reviewer-page browser checks on November 27 covered both landing pages and five/twenty navigation. A later check imported Reviewer 1's consent choices, started that version, displayed JJV's frozen opinion, and observed the opening count change from zero to one with ratings unassessed. This was developer QA, not a reviewer session. That reviewer-page check did not establish export or direct local-file behavior. Later direct main-app local-search and simulated-outage browser observations are recorded separately in docs/validation/FINAL_ENGINEERING_CHECKS.md; they do not imply reviewer-page file/export coverage.
 
 ## Existing interface feedback
 
@@ -71,4 +71,4 @@ Yinuo reports that both reviewers like the core components but want less unneces
 
 ## 5. Final account
 
-Follow [FINAL_DEMO_OUTLINE.md](FINAL_DEMO_OUTLINE.md): show one observed difference, tie, or failure; open the actual passage; explain the reviewer's judgment; then summarize every assessed question and limitations. Final length, deadline, and submission mechanics remain unconfirmed. The earlier 4:10 format belongs to the midpoint.
+Present one observed difference, tie, or failure alongside the actual source passage and the reviewer's judgment. Then summarize all assessed questions and limitations. The [final findings](FINAL_REVIEW_FINDINGS.md) follow this evidence-based reporting approach.

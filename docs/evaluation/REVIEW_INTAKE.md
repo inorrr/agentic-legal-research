@@ -19,7 +19,7 @@ Original files remain byte-for-byte unchanged. File hashes, attribution, questio
 
 ## Adopted question wording
 
-Use the wording explicitly approved by Reviewer 2 as version 2 in [questions.json](../examples/reviewer_evaluation/questions.json) and the [readable question sheet](REVIEWER_QUESTIONS.md). Reviewer 1's approval applies to the original wording, preserved in [questions.original.json](../examples/reviewer_evaluation/questions.original.json); do not describe every revision or reference label as a consensus finding.
+Use the wording explicitly approved by Reviewer 2 as version 2 in [questions.json](../../examples/reviewer_evaluation/questions.json) and the [readable question sheet](REVIEWER_QUESTIONS.md). Reviewer 1's approval applies to the original wording, preserved in [questions.original.json](../../examples/reviewer_evaluation/questions.original.json); do not describe every revision or reference label as a consensus finding.
 
 | Question | Incorporated clarification |
 |---|---|
@@ -66,7 +66,7 @@ The original reference submissions have not been silently corrected or relabeled
 
 ## Prepared reviewer packets — initial checkpoint
 
-Three real CourtListener metadata requests returned twenty candidate records per required question, with no model calls. Six offline pages and two reviewer archives were generated under `data/evaluation/2026-11-27/`. Both people receive identical frozen data with opposite first-version orders. See [REVIEWER_HANDOFF.md](REVIEWER_HANDOFF.md) for the exact files and message to send. These are selection-stage packets: selected opinion text will be captured after each person returns their choices.
+Three real CourtListener metadata requests returned twenty candidate records per required question, with no model calls. Six offline pages and two reviewer archives were generated under `data/evaluation/2026-11-27/`. The two selection-stage packets used identical frozen data with opposite assigned first-version orders. Selected opinion text was captured after choices were returned. See [the review protocol](FINAL_REVIEW_PROTOCOL.md) for the assessment method and [selection findings](SELECTION_REVIEW.md) for observed order deviations.
 
 The browser check observed both landing pages and the first question's five/twenty switch. It did not enter choices or ratings or complete a review. The packets currently have no result snippets or full opinion snapshots. Potential duplicate source records were flagged without changing the frozen lists; twenty records does not necessarily mean twenty distinct decisions. The local packet manifest records these limits, hashes, source usage, and archive checks.
 

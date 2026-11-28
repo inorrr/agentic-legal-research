@@ -2,7 +2,7 @@
 
 Updated 2026-11-27. These fictional tasks use the revised wording approved by Reviewer 2. Reviewer 1 approved the original wording and the same scope. The three required questions and optional fourth are ready for candidate capture; the hands-on assessment has not yet happened.
 
-Search scope for both versions: **all available U.S. courts, January 1, 1900 through November 26, 2026**. The active machine-readable version is [questions.json](../examples/reviewer_evaluation/questions.json). Original wording is preserved in [questions.original.json](../examples/reviewer_evaluation/questions.original.json).
+Search scope for both versions: **all available U.S. courts, January 1, 1900 through November 26, 2026**. The active machine-readable version is [questions.json](../../examples/reviewer_evaluation/questions.json). Original wording is preserved in [questions.original.json](../../examples/reviewer_evaluation/questions.original.json).
 
 This sheet contains no expected case answers. Keep reference judgments with the evaluator, outside the search inputs. Record each reviewer’s independent decisions before comparing their findings.
 

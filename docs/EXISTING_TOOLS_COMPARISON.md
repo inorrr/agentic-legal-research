@@ -21,7 +21,7 @@ Agentic, citation-backed legal research already exists. Casework's defensible co
 
 “Local-first” describes the workspace's execution and persistence, not offline operation or a blanket confidentiality advantage. Casework's original code and documentation are open source under MIT; third-party materials and external services retain their own terms. Do not pitch Casework as a free replacement with Harvey's coverage, governance, integrations, or citator capabilities.
 
-The project's strongest demonstration is the evaluated workflow and its limits: equal relevant-case counts from the two candidate-list sizes, different selected contrary authorities, and an explanation that changed a material fact despite authentic quotations. See [final findings](FINAL_REVIEW_FINDINGS.md). No competitor was run on those questions, so these observations cannot support competitor comparisons.
+The project's strongest demonstration is the evaluated workflow and its limits: equal relevant-case counts from the two candidate-list sizes, different selected contrary authorities, and an explanation that changed a material fact despite authentic quotations. See [final findings](evaluation/FINAL_REVIEW_FINDINGS.md). No competitor was run on those questions, so these observations cannot support competitor comparisons.
 
 ## Official sources
 
@@ -33,4 +33,4 @@ All accessed November 27, 2026. Capabilities can change.
 - **C1:** [CourtListener Legal Search API](https://wiki.free.law/c/courtlistener/help/api/rest/v4/search): source search, filters, result metadata, keyword/semantic modes.
 - **C2:** [CourtListener Notes](https://wiki.free.law/c/courtlistener/help/general/using-notes-to-annotate-content): saving and annotating decisions and other source items.
 - **C3:** [CourtListener Alerts](https://wiki.free.law/c/courtlistener/help/alerts/): search, docket, and citation notifications.
-- **C4:** [CourtListener terms and policies](https://wiki.free.law/c/terms/courtlistener/courtlistenercom-terms-of-service-and-policies), terms marked modified August 5, 2026. See the distribution qualification in [release readiness](RELEASE_READINESS.md).
+- **C4:** [CourtListener terms and policies](https://wiki.free.law/c/terms/courtlistener/courtlistenercom-terms-of-service-and-policies), terms marked modified August 5, 2026. Source/service access remains separate from Casework's code license; see [third-party notices](../THIRD_PARTY_NOTICES.md).

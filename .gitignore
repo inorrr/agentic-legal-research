@@ -1,4 +1,6 @@
 .DS_Store
+# Local agent context and internal project records are not public documentation.
+/AGENTS.md
 .env
 .env.*
 !.env.example

@@ -2,7 +2,7 @@
 
 November 28 update: implementation `33d373d` is published and its [clean Git checkout](FINAL_PUBLISHED_CHECK.md) passed. The fingerprints and diagnostic findings below preserve the preceding engineering checkpoint.
 
-Updated November 27, 2026. These changes follow the [frozen reviewer findings](FINAL_REVIEW_FINDINGS.md). The original candidate lists, source captures, six agent runs, and reviewer submissions remain unchanged. No further reviewer input is requested, and the revised product has not received a new reviewer assessment.
+Updated November 27, 2026. These changes follow the [frozen reviewer findings](../evaluation/FINAL_REVIEW_FINDINGS.md). The original candidate lists, source captures, six agent runs, and reviewer submissions remain unchanged. No further reviewer input is requested, and the revised product has not received a new reviewer assessment.
 
 ## Implemented changes
 
@@ -53,7 +53,7 @@ The recorded follow-up completed with three results, nine analysis points, and s
 | Backend suite in fresh environment | 289 passed, including interruption/restart and grounding/correction behavior; one existing TestClient/HTTPX deprecation warning |
 | Frontend unit checks | Nine passed |
 | Production build | Passed; repeated after the final one-line card-preview change |
-| Installation/launcher/import | Passed within the scope recorded in FINAL_INSTALL_CHECK.md |
+| Installation/launcher/import | Passed within the scope recorded in docs/validation/FINAL_INSTALL_CHECK.md |
 | Independent code review | No blocking regression after the adapter-scope and UI-label fixes; mixed-PDF attribution remains a known limitation |
 | Artifact preservation | Canonical complete reviewer response, all 96 baseline files, and both final ZIPs unchanged |
 | Credential scan | Zero configured credential matches across 123 prospective source/docs/review files; zero matches in the 115-file installation copy |
@@ -63,6 +63,6 @@ The final runtime-source SHA-256 is `346265caeb4d8ae4f9cce3cc15a7e91c247bee1b1cb
 ## Verification limits and remaining release tasks
 
 - Automated Playwright tests could not start a page because macOS denied Chromium's process bootstrap. No automated browser-workflow pass is claimed. Direct browser observations above are separate.
-- The owner selected the [MIT License](../LICENSE) on November 28, 2026. [Release readiness](RELEASE_READINESS.md) records the separate source-access/distribution qualifications.
-- Published-implementation checkout verification is complete; final video recording and roster submission remain separate.
+- The owner selected the [MIT License](../../LICENSE) on November 28, 2026. [Third-party notices](../../THIRD_PARTY_NOTICES.md) record the separate source-access/distribution qualifications.
+- Published-implementation checkout verification is complete; see [the clean-checkout report](FINAL_PUBLISHED_CHECK.md).
 - Broader retrieval/citator coverage, automatic memory, webhooks, and extra providers remain deferred.

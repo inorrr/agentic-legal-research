@@ -47,7 +47,7 @@ Use a new directory and follow the checked-out README. Do not reuse the current 
 
 Run the installation/import/check commands above. Use the normal launcher and its printed URL; choose a free explicit port only when necessary. A missing source connection or installation dependency should be recorded as a failed or blocked step, not replaced by copied local assets.
 
-The **manual browser walkthrough remains separate**: open the fresh app, create a matter, run the local demo search, inspect a passage, give feedback, start another round, save/export a case, restart, and confirm the history remains. Record the browser/version and observed result. HTTP 200 responses and automated tests do not complete that walkthrough. Follow [the final validation plan](FINAL_VALIDATION_PLAN.md) for the separate simulated CourtListener outage check.
+The **manual browser walkthrough remains separate**: open the fresh app, create a matter, run the local demo search, inspect a passage, give feedback, start another round, save/export a case, restart, and confirm the history remains. Record the browser/version and observed result. HTTP 200 responses and automated tests do not complete that walkthrough. Follow [the final validation plan](../evaluation/FINAL_VALIDATION_PLAN.md) for the separate simulated CourtListener outage check.
 
 ## Limits and next action
 

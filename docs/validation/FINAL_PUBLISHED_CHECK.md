@@ -35,7 +35,7 @@ The importer and dependency installers used network access. There were **zero mo
 
 ## Commands and evidence
 
-The installation followed the [README](../README.md): fresh venv, locked Python install, editable backend, `npm ci`, corpus import, backend/frontend tests, production build, HTTP smoke, failure rehearsal, and the normal launcher. The launcher's browser-opening flag was omitted for this HTTP check; this does not claim a new rendered-browser session.
+The installation followed the [README](../../README.md): fresh venv, locked Python install, editable backend, `npm ci`, corpus import, backend/frontend tests, production build, HTTP smoke, failure rehearsal, and the normal launcher. The launcher's browser-opening flag was omitted for this HTTP check; this does not claim a new rendered-browser session.
 
 Exact command arrays, exit codes, durations, environment identifiers, checkout/lock hashes, and scoped reports are retained locally under `data/release-validation/published-check/`. `report.json` consolidates the checks. These local records are separate from the publicly documented results and are not required to run the app.
 
@@ -47,4 +47,3 @@ The published tree was compared file-by-file against the audited publication man
 - This clean install did not test fresh API-key onboarding, live CourtListener/model access, or semantic legal accuracy. Prior integration checks retain their own dates and scope.
 - Mixed majority/concurrence PDF attribution remains a known model error. Exact quotations and passing tests do not validate legal conclusions or current law.
 - Credential scanning covers the published file contents and the two configured development credentials. An attempt to expand the shallow clone's history failed with a connection reset; no complete-history or video credential audit is claimed.
-- No final recording URL exists yet. Repository publication is complete; the final video and roster K15 submission remain separate in [FINAL_SUBMISSION.md](FINAL_SUBMISSION.md).

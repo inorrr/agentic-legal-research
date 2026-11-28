@@ -4,9 +4,9 @@ Casework is a local case-research workspace for lawyers. Enter a question and fa
 
 The course-project implementation supports live CourtListener search and optional OpenAI assistance. It also includes a reproducible six-case local demo. **It remains a prototype: authentic source passages do not guarantee correct legal interpretation or current law.**
 
-[Demo 1 — incomplete early prototype](https://youtu.be/doyNzaxG2VA) · [Final video script — about 3½ minutes](docs/FINAL_VIDEO_SCRIPT.md) · [Engineering checks](docs/FINAL_ENGINEERING_CHECKS.md)
+[Demo 1 — incomplete early prototype](https://youtu.be/doyNzaxG2VA) · [Documentation](docs/README.md) · [Engineering checks](docs/validation/FINAL_ENGINEERING_CHECKS.md)
 
-The final recording has not yet been supplied. Demo 1 is retained as a historical recording, not presented as the final submission.
+Demo 1 shows an earlier prototype and does not represent every current capability.
 
 ## What you can do
 
@@ -79,7 +79,7 @@ Put your actual key after `OPENAI_API_KEY=` in the local file; do not paste it i
 
 The default is **five metadata candidates per model search**, at most three distinct opinions read, and at most three final results. A round allows six model calls, eight tool calls, a 90-second deadline, and token/context guards. One correction may repair invalid structured output using already delivered sources within the remaining budget. Valid cases survive a partial failure. These limits do not guarantee completion or a hard dollar cap.
 
-CourtListener allows up to four uncached requests per round in this implementation. A conservative persistent limiter tracks 5/minute, 50/hour, and 125/day; provider responses take precedence. Search pages and confirmed missing-text responses are cached for 24 hours. Positive opinion snapshots persist without automatic refresh. Deleting a matter does not clear the shared source cache. See [architecture](docs/ARCHITECTURE.md) for details.
+CourtListener allows up to four uncached requests per round in this implementation. A conservative persistent limiter tracks 5/minute, 50/hour, and 125/day; provider responses take precedence. Search pages and confirmed missing-text responses are cached for 24 hours. Positive opinion snapshots persist without automatic refresh. Deleting a matter does not clear the shared source cache. See [architecture](docs/development/ARCHITECTURE.md) for details.
 
 No vector database, training pipeline, automatic cross-matter memory, or multi-agent framework is required. Explicit display/summary settings are the implemented personalization.
 
@@ -121,9 +121,9 @@ npm run test:e2e
 
 They build the app and use a disposable server on port 5185, with providers disabled and the local corpus imported. Override the port with `CASEWORK_E2E_PORT`. Automated Chromium bootstrap was blocked in the development environment; direct browser observations are recorded separately and are not an automated browser pass.
 
-**Recorded evidence:** Published implementation `33d373d` passed a clean Git-checkout installation, 289 backend tests, nine frontend checks, production build, six fresh PDF imports, local HTTP scenarios, simulated outage/recovery, and launcher checks. Separate direct browser checks covered search, feedback, saving, export, and persistence. See [engineering checks](docs/FINAL_ENGINEERING_CHECKS.md) and [published clean-checkout verification](docs/FINAL_PUBLISHED_CHECK.md) for tested revisions and limitations.
+**Recorded evidence:** Published implementation `33d373d` passed a clean Git-checkout installation, 289 backend tests, nine frontend checks, production build, six fresh PDF imports, local HTTP scenarios, simulated outage/recovery, and launcher checks. Separate direct browser checks covered search, feedback, saving, export, and persistence. See [engineering checks](docs/validation/FINAL_ENGINEERING_CHECKS.md) and [published clean-checkout verification](docs/validation/FINAL_PUBLISHED_CHECK.md) for tested revisions and limitations.
 
-The frozen five-versus-twenty comparison has six real agent attempts, including one token-limit failure. Two reviewers supplied preparation/selection feedback; only one completed the final assessment. Both human conditions yielded 8/9 relevant selections; the evidence does not establish a general list-size winner. [Final findings](docs/FINAL_REVIEW_FINDINGS.md) distinguish reviewer judgments, exact quotation checks, and source qualifications.
+The frozen five-versus-twenty comparison has six real agent attempts, including one token-limit failure. Two reviewers supplied preparation/selection feedback; only one completed the final assessment. Both human conditions yielded 8/9 relevant selections; the evidence does not establish a general list-size winner. [Final findings](docs/evaluation/FINAL_REVIEW_FINDINGS.md) distinguish reviewer judgments, exact quotation checks, and source qualifications.
 
 ## Main limitations
 
@@ -135,13 +135,22 @@ The frozen five-versus-twenty comparison has six real agent attempts, including 
 
 ## Project map and documentation
 
-- `backend/src/legal_research/`: API, SQLite workspace, source adapters, decision identity, and bounded model loop.
-- `frontend/src/`: workspace, source inspector, settings, and browser transport.
-- `scripts/`: launcher, corpus importer, configuration, validation, and optional evaluation tooling.
-- `examples/`: public synthetic scenarios, seed metadata, and review templates.
-- `data/`: local generated state; only its README is distributed.
+```text
+backend/             API, agent, source adapters, persistence, and tests
+frontend/            Browser interface and frontend tests
+scripts/             Setup, launcher, evaluation, and validation tools
+examples/            Synthetic questions, seed metadata, and templates
+docs/
+  development/       Architecture, developer guide, data sources, and testing
+  evaluation/        Reviewer methods and findings
+  validation/        Installation, test, and failure-check reports
+reviews/             Local-only reviewer submissions; public README only
+data/                Local generated files and runtime state; ignored
+```
 
-[Development guide](docs/DEVELOPMENT.md) · [Architecture](docs/ARCHITECTURE.md) · [Checklist](PROJECT_TODO.md) · [Final delivery requirements](docs/FINAL_SUBMISSION.md) · [Final video script](docs/FINAL_VIDEO_SCRIPT.md) · [Validation history](docs/VALIDATION.md) · [Existing-tools comparison](docs/EXISTING_TOOLS_COMPARISON.md)
+Use the [documentation index](docs/README.md) to find a guide or report. The public root contains the README, license/attribution notices, launcher, and configuration.
+
+[Development guide](docs/development/DEVELOPMENT.md) · [Architecture](docs/development/ARCHITECTURE.md) · [Testing](docs/development/TESTING.md) · [Review findings](docs/evaluation/FINAL_REVIEW_FINDINGS.md) · [Existing-tools comparison](docs/EXISTING_TOOLS_COMPARISON.md)
 
 ## License
 
