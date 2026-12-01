@@ -1,5 +1,10 @@
-# Local Runtime Data
+# Local runtime data
 
-Future SQLite databases and permitted source caches belong here during development. All contents except this README are ignored by Git. Do not store API keys here. No database or case corpus is created by the scaffold. Use public/synthetic examples for demonstrations.
+Casework stores local application state and generated artifacts here by default. All contents except this README are ignored by Git. `LEGAL_RESEARCH_DATA_DIR` can select a different application data directory. Keep API keys in the private backend configuration, not in this directory, and use public or synthetic examples for demonstrations.
 
-The standalone CourtListener probe writes local audit JSON here. Reports contain configuration/network status and, if retrieval succeeds, public case metadata and text hashes/lengths; no tokens or full opinion text. The 2026-11-13 anonymous diagnostic recorded DNS failure, and the authenticated check recorded a missing token without making a request. Neither is a passing integration run. Shareable seed metadata and synthetic scenarios live under examples/vehicle_search/.
+- `workspace.sqlite3` stores matters, round history, feedback, preferences, and saved cases.
+- `courtlistener-cache.sqlite3` stores query-bearing search records, opinion snapshots, and the shared source-request ledger. Deleting a matter does not delete this cache.
+- `corpus/` contains the official PDFs and extracted text downloaded by the demo importer.
+- Local validation reports, captured evaluation materials, presentation files, and private project archives also remain under ignored data paths. They are not distributed with the source release or required for the offline automated tests.
+
+Original reviewer submissions are preserved separately under local `reviews/`. Public findings and technical results are linked from the [documentation index](../docs/README.md). Shareable seed metadata and synthetic scenarios are in [examples/vehicle_search/](../examples/vehicle_search/).

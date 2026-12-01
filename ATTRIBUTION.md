@@ -6,7 +6,7 @@ Original Casework code and documentation are covered by the [MIT License](LICENS
 
 OpenAI ChatGPT/Codex assisted with brainstorming, documentation, architecture, application implementation, source integration, tests, and debugging. [Engineering checks](docs/validation/FINAL_ENGINEERING_CHECKS.md) document the technical verification; they are not professional legal validation.
 
-Used libraries include React, TypeScript, Vite, FastAPI, Pydantic, HTTPX, pytest, python-dotenv, and Python's SQLite module. The OpenAI SDK adapter and CourtListener application adapter are implemented and live-verified on a public synthetic scenario. pypdf and FontTools support official-PDF extraction. Playwright supports browser tests (launch blocked in this environment). Record resolved versions and their licenses with dependency locks before release.
+Used libraries include React, TypeScript, Vite, FastAPI, Pydantic, HTTPX, pytest, python-dotenv, and Python's SQLite module. The OpenAI SDK adapter and CourtListener application adapter are implemented and live-verified on a public synthetic scenario. pypdf and FontTools support official-PDF extraction. Playwright supports browser tests (launch blocked in this environment). Resolved application/test versions are recorded in the [Python lockfile](backend/requirements-dev.lock) and [npm lockfile](frontend/package-lock.json); dependency licenses and source notices are summarized in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 Sources consulted for technical planning:
 
@@ -16,7 +16,7 @@ Sources consulted for technical planning:
 - OpenAI credential guidance: https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety
 - OpenAI billing: https://help.openai.com/en/articles/9039756-managing-billing-for-chatgpt-and-the-api-platform
 
-Provenance and reuse terms must be recorded for each dataset, fixture, excerpt, and external code contribution. An application license does not license third-party data. No third-party application code was copied into this scaffold.
+Provenance and reuse terms must be recorded for each dataset, fixture, excerpt, and external code contribution. An application license does not license third-party data. No third-party application code was copied into this project.
 
 During the initial 2026-11-13 source investigation, ChatGPT/Codex assisted with primary-source inspection, topic selection, an access probe, and synthetic offline tests. Six factual seed records link to official U.S. Reports PDFs at GovInfo/Library of Congress; three demonstration scenarios are original synthetic examples. Their provenance and limitations are recorded in docs/development/DATA_SOURCE.md and examples/vehicle_search/. No commercial headnotes, redistributed full-text dataset, credentials, or expert legal labels were added to distributable project content.
 

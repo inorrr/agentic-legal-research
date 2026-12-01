@@ -2,7 +2,7 @@
 
 ## Save and check a CourtListener token
 
-**Current project status:** token setup is complete. The initial authenticated probe returned 20 results and one linked 31-character record. Subsequent application checks retrieved full opinions and passed a feedback-driven model round, exact-text verification, export, and request-idempotency checks. Do not rerun setup merely to use the app. Browser and professional legal validation remain open. The setup instructions below are for a fresh installation or intentional credential replacement.
+**Recorded project status:** CourtListener setup and live source/model application checks are complete. Direct browser checks covered local search, feedback, saving, export, persistence, and simulated source failure/recovery; automated Chromium launch was blocked. One reviewer completed the detailed final assessment, and both reviewers supplied preparatory reviews, selections, and qualitative interface feedback reported by the owner. These checks do not establish comprehensive legal accuracy or validate the later product changes. See [engineering checks](../docs/validation/FINAL_ENGINEERING_CHECKS.md) and [review findings](../docs/evaluation/FINAL_REVIEW_FINDINGS.md). The setup instructions below are for a fresh installation or intentional credential replacement; an already configured installation does not need setup repeated.
 
 In a new local Terminal window, run from the project root:
 
@@ -77,7 +77,7 @@ For a developer diagnostic, add `--record-transcript` to retain actual requests 
 
 ## Final evaluation preparation
 
-Begin with [the readable reviewer questions](../docs/evaluation/REVIEWER_QUESTIONS.md) and [the walkthrough](../docs/evaluation/REVIEWER_WALKTHROUGH.md). The active revised questions are approved; both plain-text selection submissions are received. Preserve the original questions, candidate snapshots, and submitted responses.
+These sections document the archived evaluation method and tooling. Reviewer collection is closed. The original reviewer submissions and captured snapshots are local inputs excluded from the source release; the example commands below require those inputs. See [the readable reviewer questions](../docs/evaluation/REVIEWER_QUESTIONS.md) and [the walkthrough](../docs/evaluation/REVIEWER_WALKTHROUGH.md). Both plain-text selection submissions were received. Preserve the original questions, candidate snapshots, and submitted responses.
 
 - `capture_reviewer_snapshot.py` freezes metadata with at most one uncached CourtListener request, or enriches a frozen list with up to three chosen opinion reads. It requires explicit `--allow-source-requests`, uses the existing shared quota ledger, and makes no model calls. Existing output files are never overwritten.
 - `prepare_reviewer_comparison.py` creates a local first-five/first-twenty packet from supplied source snapshots. It performs no network calls and adds no cases or judgments. Missing opinion snapshots can be requested by the reviewer and added afterward without changing the frozen task.
@@ -103,7 +103,7 @@ The prepared directory contains `Casework_reviewer1_reading.zip`, `Casework_revi
 
 The plain-text route returns the completed ratings file. In the optional HTML route, import the supplied question-specific `selection_import.json` once before reading. It is marked as a facilitator transcription of text selections, not a browser export; openings, ratings, and times are blank. Re-importing replaces browser state, so export existing work first and never overwrite new ratings with the seed. Preserve the incomplete-checkbox and order-deviation provenance from the submitted selections. See the [review protocol](../docs/evaluation/FINAL_REVIEW_PROTOCOL.md) for the assessment method.
 
-Current focused automated capture/evaluation/reading checks passed: 46 tests. Limited browser QA observed Reviewer 1/question 1 restoring three choices with zero openings, starting, opening/closing a supplied opinion, and showing one opening with unassessed rating fields. Browser export, offline `file://` behavior, and completed human assessments remain separate pending checks. The later paired-agent results and combined final packages are documented below.
+At the reading-package preparation checkpoint, 46 focused automated capture/evaluation/reading checks passed. Limited browser QA observed Reviewer 1/question 1 restoring three choices with zero openings, starting, opening/closing a supplied opinion, and showing one opening with unassessed rating fields. That checkpoint did not establish packet-browser export or offline `file://` behavior. The later [final findings](../docs/evaluation/FINAL_REVIEW_FINDINGS.md) record Reviewer 2's completed detailed assessment and the absence of Reviewer 1's final assessment; collection is closed. The paired-agent results and archived combined packages are documented below.
 
 The ordinary app retains the five-candidate default. Controlled human shortlist review, paired agent evaluation, exact quotation checks, legal explanation support, and browser observations are separate evidence categories.
 
@@ -134,3 +134,7 @@ The completed runs are under `data/reviewer-evaluation/2026-11-27-final/agent-ru
 ```
 
 Those final reviewer directories/ZIPs now exist; this command refuses to overwrite them. Use a new output directory for a rebuild. See the [review protocol](../docs/evaluation/FINAL_REVIEW_PROTOCOL.md) and [actual runs](../docs/evaluation/PAIRED_AGENT_RUNS.md). Generated artifacts remain ignored. Do not include credentials, runtime databases, raw reviewer responses, or the superseded optional `app-session/` checkpoint in a package.
+
+## Archived midpoint presentation builder
+
+`build_midterm_deck.py` preserves the local-only builder for the earlier Demo 1 slides. It is not part of application setup, build, or tests. It requires `deck_notes.json`, `demo_evidence.json`, and `casework_ui.png` under the selected presentation directory (by default `data/presentation/`); these local inputs are omitted from the source release. It also requires the extra presentation dependencies `python-pptx`, `reportlab`, `Pillow`, and `PyMuPDF`, plus the macOS system fonts referenced in the script. A normal source checkout and application dependency install do not reproduce that archived deck.

@@ -1,6 +1,6 @@
 # Questions for the Reviewer
 
-Updated 2026-11-27. These fictional tasks use the revised wording approved by Reviewer 2. Reviewer 1 approved the original wording and the same scope. The three required questions and optional fourth are ready for candidate capture; the hands-on assessment has not yet happened.
+Questions last revised November 27, 2026. These fictional tasks use the revised wording approved by Reviewer 2. Reviewer 1 approved the original wording and the same scope. Both reviewers completed selections for the three required questions; Reviewer 2 completed the detailed final assessment. The optional fourth question was not included. Reviewer collection is closed; this sheet preserves the assessment questions and does not request further input. See [final findings](FINAL_REVIEW_FINDINGS.md).
 
 Search scope for both versions: **all available U.S. courts, January 1, 1900 through November 26, 2026**. The active machine-readable version is [questions.json](../../examples/reviewer_evaluation/questions.json). Original wording is preserved in [questions.original.json](../../examples/reviewer_evaluation/questions.original.json).
 
@@ -23,7 +23,7 @@ This sheet contains no expected case answers. Keep reference judgments with the 
 - Assess relevant contrary reasoning as well as cases supporting the stated position.
 
 - [x] Revised wording approved in Reviewer 2’s submission.
-- [ ] Complete the controlled candidate-list task and return the review export.
+- [x] Candidate selections received from both reviewers.
 
 ## 2. Impound inventory and a sealed box — required
 
@@ -42,7 +42,7 @@ This sheet contains no expected case answers. Keep reference judgments with the 
 - Identify similar car-and-container cases that rely on a different search justification.
 
 - [x] Revised wording approved in Reviewer 2’s submission.
-- [ ] Complete the controlled candidate-list task and return the review export.
+- [x] Candidate selections received from both reviewers.
 
 ## 3. A vehicle searched the following day — required
 
@@ -61,7 +61,7 @@ This sheet contains no expected case answers. Keep reference judgments with the 
 - Distinguish a delayed evidentiary search from an inventory or search incident to arrest, and retain relevant contrary reasoning.
 
 - [x] Revised wording approved in Reviewer 2’s submission.
-- [ ] Complete the controlled candidate-list task and return the review export.
+- [x] Candidate selections received from both reviewers.
 
 ## 4. An unlisted driver of a rental car — optional
 
@@ -80,4 +80,4 @@ This sheet contains no expected case answers. Keep reference judgments with the 
 - Do not treat an adverse result on different facts as necessarily contrary to the narrow stated position.
 
 - [x] Revised wording approved in Reviewer 2’s submission.
-- [ ] Complete the controlled candidate-list task and return the review export.
+- Optional task not included in the completed assessment.

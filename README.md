@@ -4,9 +4,9 @@ Casework is a local case-research workspace for lawyers. Enter a question and fa
 
 The course-project implementation supports live CourtListener search and optional OpenAI assistance. It also includes a reproducible six-case local demo. **It remains a prototype: authentic source passages do not guarantee correct legal interpretation or current law.**
 
-[Demo 1 — incomplete early prototype](https://youtu.be/doyNzaxG2VA) · [Documentation](docs/README.md) · [Engineering checks](docs/validation/FINAL_ENGINEERING_CHECKS.md)
+[Install and run](#install-and-run) · [Final project demo](https://youtu.be/wnmmn35DRI8) · [Documentation](docs/README.md) · [Engineering checks](docs/validation/FINAL_ENGINEERING_CHECKS.md)
 
-Demo 1 shows an earlier prototype and does not represent every current capability.
+[Demo 1 — incomplete early prototype](https://youtu.be/doyNzaxG2VA) is retained as a historical recording and does not represent every current capability.
 
 ## What you can do
 
@@ -21,7 +21,11 @@ There is no product limit on user-started rounds. Each round has a work budget, 
 
 ## Install and run
 
-Requires Python 3.12+ and Node.js 22.12+ with npm. Verification used macOS arm64, Python 3.14, and Node 22.20; other platforms have not been independently verified. The commands below use a macOS/Linux shell.
+Requires Git, Python 3.12+, and Node.js 22.12+ with npm. Verification used macOS arm64, Python 3.14, and Node 22.20; other platforms have not been independently verified. The commands below use a macOS/Linux terminal.
+
+### First-time setup — no API key needed
+
+Run these commands in order. Installation and the demo import require internet access; the imported local demo can then run without provider credentials.
 
 ```bash
 git clone https://github.com/inorrr/agentic-legal-research.git
@@ -36,9 +40,19 @@ python3 scripts/start_local.py --open
 
 The importer downloads six official U.S. Reports PDFs from GovInfo/Library of Congress into ignored `data/corpus/`. This local mode needs no API key and makes no model requests. Choose a synthetic example, create the matter, and select **Search collection**.
 
-The launcher builds the frontend and serves UI/API together on loopback, starting at `http://127.0.0.1:5173`. If occupied, it chooses the next free port through 5183; use the printed URL. Keep the terminal open. Ctrl+C stops the app without deleting research. After dependencies are installed, macOS users can also double-click `Start-Casework.command`. Select a port with `--port 5175` if needed.
+The last command builds the frontend, starts the UI/API together, and opens your browser. The address starts at `http://127.0.0.1:5173`; if occupied, the launcher chooses the next free port through 5183. **Use the URL printed in the terminal. Keep that terminal open while using Casework.**
 
-If the browser says the app is unreachable, restart the launcher and choose **Retry connection** or refresh. A browser tab can outlive its server.
+### Start again after installation
+
+Open a terminal in the cloned `agentic-legal-research` folder and run:
+
+```bash
+python3 scripts/start_local.py --open
+```
+
+On macOS, you can also double-click `Start-Casework.command` in that folder. Press **Ctrl+C** in the server terminal to stop; your saved research remains on this device. You do not need to reinstall dependencies or import the demo on every launch.
+
+If the browser says the app is unreachable, restart the launcher and choose **Retry connection** or refresh. A browser tab can outlive its server. If startup reports missing dependencies, finish the first-time setup above. If every default port is occupied, choose another with `python3 scripts/start_local.py --open --port 5184`.
 
 ### Optional: live CourtListener search
 

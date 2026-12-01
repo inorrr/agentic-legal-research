@@ -1,6 +1,6 @@
 # Case sources, coverage, and access validation
 
-Validation date: **2026-11-13**. This records source inspection and engineering checks, not professional legal validation.
+Initial source-validation date: **2026-11-13**. Later browser and reviewer findings are linked below. This document records source inspection and engineering checks, not comprehensive legal validation.
 
 ## Latest status — broader source integration
 
@@ -8,7 +8,7 @@ CourtListener credentials are now configured locally. The user's authenticated a
 
 The application now implements CourtListener search and lazy opinion retrieval through `backend/src/legal_research/courtlistener.py`, with a keyword-only path in `source_search.py` and source-aware model tools. **Expanded API integration has passed real source and model checks:** the first source round reported 2,851 matches for its query and retrieved three full case/opinion records; the next model-assisted round used saved feedback and returned three new cases. The reported match count describes that query, not the total size or completeness of CourtListener.
 
-The model round took 25.2 seconds with five model calls, four tool calls, four uncached source requests, 20,942 input tokens, and 517 output tokens. Nine excerpts were checked against exact stored opinion-text slices. Export and repeated-request idempotency also passed. Reports: `data/live-source-checks/first-source-round.json` and `data/live-source-checks/model-feedback-round.json`. Browser operation, broader relevance quality, and professional legal validation remain unverified; see docs/validation/FINAL_ENGINEERING_CHECKS.md.
+The model round took 25.2 seconds with five model calls, four tool calls, four uncached source requests, 20,942 input tokens, and 517 output tokens. Nine excerpts were checked against exact stored opinion-text slices. Export and repeated-request idempotency also passed. Reports: `data/live-source-checks/first-source-round.json` and `data/live-source-checks/model-feedback-round.json`. Later direct browser checks covered the local workflow, simulated source failure/recovery, and recorded model-output playback; automated Chromium launch was blocked. See [engineering checks](../validation/FINAL_ENGINEERING_CHECKS.md) for their scope. Broader retrieval quality, legal correctness, and current-law validity remain unestablished.
 
 **Current scope:** the product searches available U.S. case law within each user's court/date filters. Fourth Amendment vehicle and container searches are the selected demonstration topic. The six official PDFs support offline regression checks and a fallback demonstration; they are not a permanent topic or database restriction for CourtListener matters.
 
@@ -56,7 +56,7 @@ Dates are decision dates. PDF page counts include syllabi and separate opinions.
 | Arizona v. Gant, 556 U.S. 332 (2009); 2009-04-21 | 07-542 | [GovInfo PDF](https://www.govinfo.gov/content/pkg/USREPORTS-556/pdf/USREPORTS-556-332.pdf), 34 pages | Search incident to arrest: access to the car and evidence of the arrest offense; other exceptions remain distinct; pp. 343–344, 351 |
 | Collins v. Virginia, 584 U.S. 586 (2018); 2018-05-29 | 16-1027 | [GovInfo PDF](https://www.govinfo.gov/content/pkg/USREPORTS-584/pdf/USREPORTS-584-586.pdf), 31 pages | The automobile exception did not authorize entry into the home's curtilage to reach a motorcycle; another justification remained for remand; pp. 594–596, 601 |
 
-The initial source-viewer development used the small official-PDF collection, with **Knowles** its shortest PDF. These are authentic judicial documents, not generated case text. Machine-readable seed metadata and three original synthetic matters are in [seed_cases.json](../../examples/vehicle_search/seed_cases.json) and [scenarios.json](../../examples/vehicle_search/scenarios.json). Expected matches are engineering examples, not a legally reviewed answer key. **The user confirms a reviewer is available; relevant expertise and review findings remain to be recorded.**
+The initial source-viewer development used the small official-PDF collection, with **Knowles** its shortest PDF. These are authentic judicial documents, not generated case text. Machine-readable seed metadata and three original synthetic matters are in [seed_cases.json](../../examples/vehicle_search/seed_cases.json) and [scenarios.json](../../examples/vehicle_search/scenarios.json). Expected matches are engineering examples, not a legally reviewed answer key. Both reviewers' self-reported experience and Reviewer 2's detailed final assessment are recorded in [final findings](../evaluation/FINAL_REVIEW_FINDINGS.md); both reviewers' owner-reported qualitative feedback is recorded in [interface feedback](../evaluation/INTERFACE_REVIEW_FEEDBACK.md). Collection is closed, and neither reviewer assessed the later product changes.
 
 ## API contract and initial design notes
 

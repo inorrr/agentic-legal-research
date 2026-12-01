@@ -7,8 +7,9 @@ Start with README setup commands. Backend code uses the `src` layout and an edit
 - `backend/src/legal_research/`: API, workspace persistence, source adapters, and bounded model loop.
 - `backend/tests/`: backend behavior and adapter tests.
 - `frontend/src/`: React UI and styles.
-- `docs/`: grouped guides, planning, evaluation, validation, presentations, and faculty feedback; use the [documentation index](../README.md).
-- `data/`: ignored runtime state; only its README is tracked.
+- `docs/`: public development guides, evaluation methods/findings, and validation reports; use the [documentation index](../README.md).
+- `data/`: ignored runtime state and local generated evidence; only its README is tracked. Internal planning, presentation notes, development history, and original faculty feedback remain in private local archives.
+- `reviews/`: preserved local reviewer submissions; only its public README is tracked.
 - `scripts/`: private token setup, bounded live probes, importer, launcher, and validation utilities.
 
 Add `api/`, `domain/`, `storage/`, `sources/`, `providers/`, and `agent/` modules as their behavior is implemented rather than creating empty abstractions. Keep retrieval/model adapters injectable for offline tests. Never label mocked adapter output as live data.
