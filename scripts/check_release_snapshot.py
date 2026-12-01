@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ROOT_FILES = {
     '.env.example', '.gitignore', 'ATTRIBUTION.md', 'LICENSE',
     'README.md', 'Start-Casework.command', 'THIRD_PARTY_NOTICES.md', 'reviews/README.md',
+    'docs/assets/casework-opening-screen.jpg',
 }
 TREE_SUFFIXES = {
     'backend': {'.py', '.toml', '.lock', '.cjs', '.json'},

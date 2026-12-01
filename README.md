@@ -8,6 +8,10 @@ The course-project implementation supports live CourtListener search and optiona
 
 [Demo 1 — incomplete early prototype](https://youtu.be/doyNzaxG2VA) is retained as a historical recording and does not represent every current capability.
 
+![Casework opening screen with the new-matter form and synthetic example selector](docs/assets/casework-opening-screen.jpg)
+
+*Opening screen in local demo mode.*
+
 ## What you can do
 
 1. Create a matter with a research question, facts, source, and court/date filters.
